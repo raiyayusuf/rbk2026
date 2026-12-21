@@ -5,10 +5,12 @@
 
 "use client";
 
-import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
+/* ============================================
+   PROPS INTERFACE
+   ============================================ */
 interface FAQItemProps {
   question: string;
   answer: string;
@@ -16,6 +18,9 @@ interface FAQItemProps {
   onToggle: () => void;
 }
 
+/* ============================================
+   FAQ ITEM COMPONENT
+   ============================================ */
 export default function FAQItem({
   question,
   answer,
@@ -28,23 +33,37 @@ export default function FAQItem({
       whileHover={{ x: 4 }}
       transition={{ duration: 0.2 }}
     >
+      {/* FAQ Trigger */}
       <button
         onClick={onToggle}
-        className="flex items-center justify-between w-full py-4 text-left transition-colors hover:text-rabiku-blue group"
+        className="flex items-center justify-between w-full py-4 text-left transition-colors group"
       >
-        <span className="text-md font-medium text-gray-800 pr-4 group-hover:text-rabiku-blue transition-colors">
+        {/* Question Text */}
+        <span
+          className={`
+            text-md font-medium pr-4 transition-colors
+            ${
+              isOpen
+                ? "text-rabiku-blue"
+                : "text-gray-800 group-hover:text-rabiku-blue"
+            }
+          `}
+        >
           {question}
         </span>
+
+        {/* Chevron Icon */}
         <ChevronDown
           size={18}
-          className={`shrink-0 text-gray-400 transition-all duration-300 ${
+          className={`shrink-0 transition-all duration-300 ${
             isOpen
               ? "rotate-180 text-rabiku-blue"
-              : "group-hover:text-rabiku-blue"
+              : "text-gray-400 group-hover:text-rabiku-blue"
           }`}
         />
       </button>
 
+      {/* Answer Content */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
