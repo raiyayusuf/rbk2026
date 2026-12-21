@@ -19,22 +19,22 @@ export default function HomePage() {
       <Hero />
 
       {/* Section Themes */}
-      <section id="themes" className="scroll-mt-20 md:scroll-mt-24">
+      <section id="themes" className="scroll-mt-2 md:scroll-mt-4">
         <Themes />
       </section>
 
       {/* Section Benefits (Tentang) */}
-      <section id="benefits" className="scroll-mt-20 md:scroll-mt-24">
+      <section id="benefits" className="scroll-mt-2 md:scroll-mt-4">
         <Benefits />
       </section>
 
       {/* Section Testimonials */}
-      <section id="testimonials" className="scroll-mt-20 md:scroll-mt-24">
+      <section id="testimonials" className="scroll-mt-2 md:scroll-mt-4">
         <Testimonials />
       </section>
 
       {/* Section FAQ */}
-      <section id="faq" className="scroll-mt-20 md:scroll-mt-24">
+      <section id="faq" className="scroll-mt-8 md:scroll-mt-8">
         <FAQ />
       </section>
 
