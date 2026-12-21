@@ -51,7 +51,6 @@ next-env.d.ts
 # ============================================
 # PRISMA
 # ============================================
-/src/generated/prisma
 prisma/*.db
 prisma/*.db-journal
 prisma/migrations/dev.db*
