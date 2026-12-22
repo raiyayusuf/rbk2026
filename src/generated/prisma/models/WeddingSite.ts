@@ -15,8 +15,8 @@ import type * as Prisma from "../internal/prismaNamespace"
 /**
  * Model WeddingSite
  * ============================================
- *    WEDDING SITE
- *    ============================================
+ * WEDDING SITE
+ * ============================================
  */
 export type WeddingSiteModel = runtime.Types.Result.DefaultSelection<Prisma.$WeddingSitePayload>
 
@@ -55,6 +55,9 @@ export type WeddingSiteMinAggregateOutputType = {
   coverImage: string | null
   quote: string | null
   loveStory: string | null
+  galleryImages: string | null
+  eventSchedule: string | null
+  bankAccounts: string | null
   donationLink: string | null
   themeSlug: string | null
   songUrl: string | null
@@ -84,6 +87,9 @@ export type WeddingSiteMaxAggregateOutputType = {
   coverImage: string | null
   quote: string | null
   loveStory: string | null
+  galleryImages: string | null
+  eventSchedule: string | null
+  bankAccounts: string | null
   donationLink: string | null
   themeSlug: string | null
   songUrl: string | null
@@ -155,6 +161,9 @@ export type WeddingSiteMinAggregateInputType = {
   coverImage?: true
   quote?: true
   loveStory?: true
+  galleryImages?: true
+  eventSchedule?: true
+  bankAccounts?: true
   donationLink?: true
   themeSlug?: true
   songUrl?: true
@@ -184,6 +193,9 @@ export type WeddingSiteMaxAggregateInputType = {
   coverImage?: true
   quote?: true
   loveStory?: true
+  galleryImages?: true
+  eventSchedule?: true
+  bankAccounts?: true
   donationLink?: true
   themeSlug?: true
   songUrl?: true
@@ -332,9 +344,9 @@ export type WeddingSiteGroupByOutputType = {
   coverImage: string | null
   quote: string | null
   loveStory: string | null
-  galleryImages: runtime.JsonValue | null
-  eventSchedule: runtime.JsonValue | null
-  bankAccounts: runtime.JsonValue | null
+  galleryImages: string | null
+  eventSchedule: string | null
+  bankAccounts: string | null
   donationLink: string | null
   themeSlug: string
   songUrl: string | null
@@ -387,9 +399,9 @@ export type WeddingSiteWhereInput = {
   coverImage?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
   quote?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
   loveStory?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
-  galleryImages?: Prisma.JsonNullableFilter<"WeddingSite">
-  eventSchedule?: Prisma.JsonNullableFilter<"WeddingSite">
-  bankAccounts?: Prisma.JsonNullableFilter<"WeddingSite">
+  galleryImages?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
+  eventSchedule?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
+  bankAccounts?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
   donationLink?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
   themeSlug?: Prisma.StringFilter<"WeddingSite"> | string
   songUrl?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
@@ -457,9 +469,9 @@ export type WeddingSiteWhereUniqueInput = Prisma.AtLeast<{
   coverImage?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
   quote?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
   loveStory?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
-  galleryImages?: Prisma.JsonNullableFilter<"WeddingSite">
-  eventSchedule?: Prisma.JsonNullableFilter<"WeddingSite">
-  bankAccounts?: Prisma.JsonNullableFilter<"WeddingSite">
+  galleryImages?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
+  eventSchedule?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
+  bankAccounts?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
   donationLink?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
   themeSlug?: Prisma.StringFilter<"WeddingSite"> | string
   songUrl?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
@@ -530,9 +542,9 @@ export type WeddingSiteScalarWhereWithAggregatesInput = {
   coverImage?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
   quote?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
   loveStory?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
-  galleryImages?: Prisma.JsonNullableWithAggregatesFilter<"WeddingSite">
-  eventSchedule?: Prisma.JsonNullableWithAggregatesFilter<"WeddingSite">
-  bankAccounts?: Prisma.JsonNullableWithAggregatesFilter<"WeddingSite">
+  galleryImages?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
+  eventSchedule?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
+  bankAccounts?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
   donationLink?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
   themeSlug?: Prisma.StringWithAggregatesFilter<"WeddingSite"> | string
   songUrl?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
@@ -561,9 +573,9 @@ export type WeddingSiteCreateInput = {
   coverImage?: string | null
   quote?: string | null
   loveStory?: string | null
-  galleryImages?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  eventSchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  bankAccounts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  galleryImages?: string | null
+  eventSchedule?: string | null
+  bankAccounts?: string | null
   donationLink?: string | null
   themeSlug: string
   songUrl?: string | null
@@ -594,9 +606,9 @@ export type WeddingSiteUncheckedCreateInput = {
   coverImage?: string | null
   quote?: string | null
   loveStory?: string | null
-  galleryImages?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  eventSchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  bankAccounts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  galleryImages?: string | null
+  eventSchedule?: string | null
+  bankAccounts?: string | null
   donationLink?: string | null
   themeSlug: string
   songUrl?: string | null
@@ -625,9 +637,9 @@ export type WeddingSiteUpdateInput = {
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   loveStory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  galleryImages?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  eventSchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  bankAccounts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  galleryImages?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventSchedule?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccounts?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   donationLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   themeSlug?: Prisma.StringFieldUpdateOperationsInput | string
   songUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -658,9 +670,9 @@ export type WeddingSiteUncheckedUpdateInput = {
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   loveStory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  galleryImages?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  eventSchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  bankAccounts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  galleryImages?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventSchedule?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccounts?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   donationLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   themeSlug?: Prisma.StringFieldUpdateOperationsInput | string
   songUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -690,9 +702,9 @@ export type WeddingSiteCreateManyInput = {
   coverImage?: string | null
   quote?: string | null
   loveStory?: string | null
-  galleryImages?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  eventSchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  bankAccounts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  galleryImages?: string | null
+  eventSchedule?: string | null
+  bankAccounts?: string | null
   donationLink?: string | null
   themeSlug: string
   songUrl?: string | null
@@ -721,9 +733,9 @@ export type WeddingSiteUpdateManyMutationInput = {
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   loveStory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  galleryImages?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  eventSchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  bankAccounts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  galleryImages?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventSchedule?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccounts?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   donationLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   themeSlug?: Prisma.StringFieldUpdateOperationsInput | string
   songUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -753,9 +765,9 @@ export type WeddingSiteUncheckedUpdateManyInput = {
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   loveStory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  galleryImages?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  eventSchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  bankAccounts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  galleryImages?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventSchedule?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccounts?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   donationLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   themeSlug?: Prisma.StringFieldUpdateOperationsInput | string
   songUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -832,6 +844,9 @@ export type WeddingSiteMaxOrderByAggregateInput = {
   coverImage?: Prisma.SortOrder
   quote?: Prisma.SortOrder
   loveStory?: Prisma.SortOrder
+  galleryImages?: Prisma.SortOrder
+  eventSchedule?: Prisma.SortOrder
+  bankAccounts?: Prisma.SortOrder
   donationLink?: Prisma.SortOrder
   themeSlug?: Prisma.SortOrder
   songUrl?: Prisma.SortOrder
@@ -861,6 +876,9 @@ export type WeddingSiteMinOrderByAggregateInput = {
   coverImage?: Prisma.SortOrder
   quote?: Prisma.SortOrder
   loveStory?: Prisma.SortOrder
+  galleryImages?: Prisma.SortOrder
+  eventSchedule?: Prisma.SortOrder
+  bankAccounts?: Prisma.SortOrder
   donationLink?: Prisma.SortOrder
   themeSlug?: Prisma.SortOrder
   songUrl?: Prisma.SortOrder
@@ -945,9 +963,9 @@ export type WeddingSiteCreateWithoutUserInput = {
   coverImage?: string | null
   quote?: string | null
   loveStory?: string | null
-  galleryImages?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  eventSchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  bankAccounts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  galleryImages?: string | null
+  eventSchedule?: string | null
+  bankAccounts?: string | null
   donationLink?: string | null
   themeSlug: string
   songUrl?: string | null
@@ -976,9 +994,9 @@ export type WeddingSiteUncheckedCreateWithoutUserInput = {
   coverImage?: string | null
   quote?: string | null
   loveStory?: string | null
-  galleryImages?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  eventSchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  bankAccounts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  galleryImages?: string | null
+  eventSchedule?: string | null
+  bankAccounts?: string | null
   donationLink?: string | null
   themeSlug: string
   songUrl?: string | null
@@ -1023,9 +1041,9 @@ export type WeddingSiteUpdateWithoutUserInput = {
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   loveStory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  galleryImages?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  eventSchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  bankAccounts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  galleryImages?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventSchedule?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccounts?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   donationLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   themeSlug?: Prisma.StringFieldUpdateOperationsInput | string
   songUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1054,9 +1072,9 @@ export type WeddingSiteUncheckedUpdateWithoutUserInput = {
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   loveStory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  galleryImages?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  eventSchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  bankAccounts?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  galleryImages?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventSchedule?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccounts?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   donationLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   themeSlug?: Prisma.StringFieldUpdateOperationsInput | string
   songUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1165,9 +1183,9 @@ export type $WeddingSitePayload<ExtArgs extends runtime.Types.Extensions.Interna
     coverImage: string | null
     quote: string | null
     loveStory: string | null
-    galleryImages: runtime.JsonValue | null
-    eventSchedule: runtime.JsonValue | null
-    bankAccounts: runtime.JsonValue | null
+    galleryImages: string | null
+    eventSchedule: string | null
+    bankAccounts: string | null
     donationLink: string | null
     themeSlug: string
     songUrl: string | null
@@ -1564,9 +1582,9 @@ export interface WeddingSiteFieldRefs {
   readonly coverImage: Prisma.FieldRef<"WeddingSite", 'String'>
   readonly quote: Prisma.FieldRef<"WeddingSite", 'String'>
   readonly loveStory: Prisma.FieldRef<"WeddingSite", 'String'>
-  readonly galleryImages: Prisma.FieldRef<"WeddingSite", 'Json'>
-  readonly eventSchedule: Prisma.FieldRef<"WeddingSite", 'Json'>
-  readonly bankAccounts: Prisma.FieldRef<"WeddingSite", 'Json'>
+  readonly galleryImages: Prisma.FieldRef<"WeddingSite", 'String'>
+  readonly eventSchedule: Prisma.FieldRef<"WeddingSite", 'String'>
+  readonly bankAccounts: Prisma.FieldRef<"WeddingSite", 'String'>
   readonly donationLink: Prisma.FieldRef<"WeddingSite", 'String'>
   readonly themeSlug: Prisma.FieldRef<"WeddingSite", 'String'>
   readonly songUrl: Prisma.FieldRef<"WeddingSite", 'String'>

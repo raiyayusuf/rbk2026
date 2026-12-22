@@ -12,6 +12,9 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Lock, Mail, LogIn, AlertCircle } from "lucide-react";
 
+/* ============================================
+   LOGIN PAGE COMPONENT
+   ============================================ */
 export default function LoginPage() {
   const router = useRouter();
   const { data: session, status } = useSession();
@@ -20,19 +23,17 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // ✅ PAKE useEffect UNTUK REDIRECT
+  /* Redirect If Already Authenticated */
   useEffect(() => {
     if (status === "authenticated" && session?.user) {
-      if (session.user.role === "SUPER_ADMIN") {
-        router.push("/super-admin");
-      } else {
-        router.push("/dashboard");
-      }
+      const target =
+        session.user.role === "SUPER_ADMIN" ? "/super-admin" : "/dashboard";
+      router.replace(target);
     }
   }, [status, session, router]);
 
-  // Kalo udah login, tampilkan loading biar ga flash
-  if (status === "authenticated") {
+  /* Loading Spinner While Session Resolves */
+  if (status === "loading" || status === "authenticated") {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="w-12 h-12 border-4 border-rabiku-blue/20 border-t-rabiku-blue rounded-full animate-spin" />
@@ -40,6 +41,7 @@ export default function LoginPage() {
     );
   }
 
+  /* Submit Handler */
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
@@ -58,7 +60,7 @@ export default function LoginPage() {
         return;
       }
 
-      // Redirect akan dihandle oleh useEffect
+      /* Refresh Session After Login */
       router.refresh();
     } catch {
       setError("Terjadi kesalahan. Silakan coba lagi.");
@@ -78,6 +80,8 @@ export default function LoginPage() {
               width={180}
               height={50}
               className="h-12 w-auto"
+              priority
+              loading="eager"
             />
           </div>
           <h2 className="text-2xl font-bold text-gray-900">
@@ -88,7 +92,7 @@ export default function LoginPage() {
           </p>
         </div>
 
-        {/* Form */}
+        {/* Form Card */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -110,7 +114,10 @@ export default function LoginPage() {
                 Email
               </label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+                <Mail
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  size={18}
+                />
                 <input
                   type="email"
                   value={email}
@@ -128,7 +135,10 @@ export default function LoginPage() {
                 Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+                <Lock
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  size={18}
+                />
                 <input
                   type="password"
                   value={password}
@@ -140,7 +150,7 @@ export default function LoginPage() {
               </div>
             </div>
 
-            {/* Submit */}
+            {/* Submit Button */}
             <button
               type="submit"
               disabled={loading}
@@ -156,12 +166,24 @@ export default function LoginPage() {
               )}
             </button>
 
-            {/* Info Akun Test */}
+            {/* Demo Account Info */}
             <div className="mt-4 p-3 bg-gray-50 rounded-xl text-xs text-gray-500 text-center border border-gray-100">
               <p className="font-medium text-gray-600 mb-1">🔑 Akun Demo</p>
               <div className="space-y-0.5">
-                <p>Super Admin: <span className="font-mono text-rabiku-blue">admin@rabiku.com</span> / <span className="font-mono text-rabiku-blue">admin123</span></p>
-                <p>Customer: <span className="font-mono text-rabiku-blue">yusuf@rabiku.com</span> / <span className="font-mono text-rabiku-blue">1234</span></p>
+                <p>
+                  Super Admin:{" "}
+                  <span className="font-mono text-rabiku-blue">
+                    admin@rabiku.com
+                  </span>{" "}
+                  / <span className="font-mono text-rabiku-blue">admin123</span>
+                </p>
+                <p>
+                  Customer:{" "}
+                  <span className="font-mono text-rabiku-blue">
+                    yusuf@rabiku.com
+                  </span>{" "}
+                  / <span className="font-mono text-rabiku-blue">1234</span>
+                </p>
               </div>
             </div>
           </form>

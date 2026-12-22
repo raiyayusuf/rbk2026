@@ -15,8 +15,8 @@ import type * as Prisma from "../internal/prismaNamespace"
 /**
  * Model User
  * ============================================
- *    USER
- *    ============================================
+ * USER
+ * ============================================
  */
 export type UserModel = runtime.Types.Result.DefaultSelection<Prisma.$UserPayload>
 

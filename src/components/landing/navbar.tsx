@@ -231,6 +231,7 @@ export default function Navbar() {
                 height={45}
                 className="h-9 w-auto object-contain"
                 priority
+                loading="eager"
               />
             </Link>
 

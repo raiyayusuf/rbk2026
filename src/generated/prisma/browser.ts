@@ -20,14 +20,14 @@ export * from './enums';
 /**
  * Model User
  * ============================================
- *    USER
- *    ============================================
+ * USER
+ * ============================================
  */
 export type User = Prisma.UserModel
 /**
  * Model WeddingSite
  * ============================================
- *    WEDDING SITE
- *    ============================================
+ * WEDDING SITE
+ * ============================================
  */
 export type WeddingSite = Prisma.WeddingSiteModel

@@ -1,78 +1,76 @@
 /* ============================================
    src/proxy.ts
-   PROXY - RABIKU.COM
+   PROXY / MIDDLEWARE - RABIKU.COM
    ============================================ */
 
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
 
-export async function proxy(request: NextRequest) {
+/* ============================================
+   PUBLIC ROUTES
+   ============================================ */
+const publicRoutes = [
+  "/",
+  "/login",
+  "/review",
+  "/review/thank-you",
+  "/_next",
+  "/favicon.ico",
+  "/apple-icon.png",
+  "/icon0.svg",
+  "/icon1.png",
+  "/manifest.json",
+];
+
+const publicPrefixes = ["/_next", "/logo", "/dummy-image", "/web-app-manifest"];
+
+const reservedRoutes = ["login", "review", "dashboard", "super-admin", "api"];
+
+/* ============================================
+   PROXY HANDLER
+   ============================================ */
+export default async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // EXCLUDE API AUTH ROUTE
+  /* Exclude API Auth Route */
   if (pathname.startsWith("/api/auth")) {
     return NextResponse.next();
   }
 
+  /* Get Session Token */
   const token = await getToken({
     req: request,
     secret: process.env.NEXTAUTH_SECRET,
   });
 
-  // Public routes (ga perlu login)
-  const publicRoutes = [
-    "/",
-    "/login",
-    "/review",
-    "/review/thank-you",
-    "/_next",
-    "/favicon.ico",
-    "/apple-icon.png",
-    "/icon0.svg",
-    "/icon1.png",
-    "/manifest.json",
-  ];
+  /* Public Route Check */
+  const isPublicRoute =
+    publicRoutes.includes(pathname) ||
+    publicPrefixes.some((prefix) => pathname.startsWith(prefix));
 
-  const isPublicRoute = publicRoutes.some(
-    (route) =>
-      pathname === route ||
-      pathname.startsWith("/_next") ||
-      pathname.startsWith("/logo") ||
-      pathname.startsWith("/dummy-image") ||
-      pathname.startsWith("/web-app-manifest"),
-  );
-
-  // DETECT HALAMAN WEDDING (/[slug])
-  const reservedRoutes = ["login", "review", "dashboard", "super-admin", "api"];
+  /* Wedding Slug Detection */
   const segments = pathname.split("/").filter(Boolean);
   const isWeddingPage =
     segments.length === 1 && !reservedRoutes.includes(segments[0]);
 
-  // Kalo udah login dan ke /login → redirect
-  if (token && pathname === "/login") {
-    if (token.role === "SUPER_ADMIN") {
-      return NextResponse.redirect(new URL("/super-admin", request.url));
-    }
-    return NextResponse.redirect(new URL("/dashboard", request.url));
-  }
-
-  // Kalo belum login dan mau ke protected route
+  /* Redirect Guest To Login */
   if (!token && !isPublicRoute && !isWeddingPage) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("callbackUrl", pathname);
     return NextResponse.redirect(loginUrl);
   }
 
-  // Super Admin only
+  /* Super Admin Guard */
   if (pathname.startsWith("/super-admin") && token?.role !== "SUPER_ADMIN") {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 
-  // Admin only (customer)
+  /* Dashboard Guard */
+  const allowedRoles = ["ADMIN", "SUPER_ADMIN"];
   if (
     pathname.startsWith("/dashboard") &&
-    !["ADMIN", "SUPER_ADMIN"].includes(token?.role as string)
+    !allowedRoles.includes(token?.role as string)
   ) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
@@ -80,8 +78,11 @@ export async function proxy(request: NextRequest) {
   return NextResponse.next();
 }
 
+/* ============================================
+   MATCHER CONFIGURATION
+   ============================================ */
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

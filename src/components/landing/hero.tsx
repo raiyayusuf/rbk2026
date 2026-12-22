@@ -94,6 +94,7 @@ export default function Hero() {
                   src="/dummy-image/image-dummy-potrait.png"
                   alt="Wedding Theme"
                   fill
+                  priority
                   loading="eager"
                   sizes="(max-width: 768px) 50vw, 33vw"
                   className="object-cover"
