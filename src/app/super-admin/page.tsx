@@ -7,15 +7,55 @@
 
 import { useSession, signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
-import { Construction, LogOut, Shield, Users, Palette, Music } from "lucide-react";
+import { useEffect, useState, useCallback } from "react";
+import {
+  LogOut,
+  Shield,
+  Users,
+  Palette,
+  Music,
+  Plus,
+  X,
+  Loader2,
+  Mail,
+  Lock,
+  User as UserIcon,
+  AlertCircle,
+  CheckCircle2,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+/* ============================================
+   TYPES
+   ============================================ */
+interface Customer {
+  id: string;
+  email: string;
+  name: string;
+  role: string;
+  createdAt: string;
+}
+
+/* ============================================
+   SUPER ADMIN DASHBOARD COMPONENT
+   ============================================ */
 export default function SuperAdminPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
 
+  const [customers, setCustomers] = useState<Customer[]>([]);
+  const [loadingList, setLoadingList] = useState(true);
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [formEmail, setFormEmail] = useState("");
+  const [formPassword, setFormPassword] = useState("");
+  const [formName, setFormName] = useState("");
+  const [formError, setFormError] = useState("");
+  const [formSuccess, setFormSuccess] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  /* Redirect Guard */
   useEffect(() => {
     if (status === "unauthenticated") {
       router.push("/login");
@@ -25,6 +65,95 @@ export default function SuperAdminPage() {
     }
   }, [status, session, router]);
 
+  /* Fetch Customer List */
+  const fetchCustomers = useCallback(async () => {
+    setLoadingList(true);
+    try {
+      const res = await fetch("/api/admin/users");
+      if (res.ok) {
+        const data = await res.json();
+        setCustomers(data);
+      }
+    } catch (error) {
+      console.error("Fetch customers error:", error);
+    } finally {
+      setLoadingList(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (status === "authenticated" && session?.user?.role === "SUPER_ADMIN") {
+      fetchCustomers();
+    }
+  }, [status, session, fetchCustomers]);
+
+  /* Reset Form */
+  const resetForm = () => {
+    setFormEmail("");
+    setFormPassword("");
+    setFormName("");
+    setFormError("");
+    setFormSuccess("");
+  };
+
+  /* Open Modal */
+  const openModal = () => {
+    resetForm();
+    setIsModalOpen(true);
+  };
+
+  /* Close Modal */
+  const closeModal = () => {
+    if (submitting) return;
+    setIsModalOpen(false);
+    resetForm();
+  };
+
+  /* Submit Create Customer */
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormError("");
+    setFormSuccess("");
+    setSubmitting(true);
+
+    try {
+      const res = await fetch("/api/admin/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: formEmail,
+          password: formPassword,
+          name: formName,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setFormError(data.error || "Gagal membuat customer");
+        setSubmitting(false);
+        return;
+      }
+
+      setFormSuccess(`Customer "${data.name}" berhasil dibuat!`);
+      setFormEmail("");
+      setFormPassword("");
+      setFormName("");
+      await fetchCustomers();
+
+      setTimeout(() => {
+        setIsModalOpen(false);
+        setFormSuccess("");
+      }, 1200);
+    } catch (error) {
+      console.error("Submit error:", error);
+      setFormError("Terjadi kesalahan. Silakan coba lagi.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  /* Loading State */
   if (status === "loading") {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -45,6 +174,8 @@ export default function SuperAdminPage() {
               width={140}
               height={40}
               className="h-8 w-auto"
+              priority
+              loading="eager"
             />
             <span className="text-xs bg-rabiku-pink/10 text-rabiku-pink px-2 py-0.5 rounded-full font-medium">
               Super Admin
@@ -69,18 +200,22 @@ export default function SuperAdminPage() {
       <div className="max-w-7xl mx-auto px-6 py-12">
         <div className="flex items-center gap-3 mb-6">
           <Shield className="text-rabiku-pink" size={28} />
-          <h1 className="text-2xl font-bold text-gray-900">Super Admin Dashboard</h1>
+          <h1 className="text-2xl font-bold text-gray-900">
+            Super Admin Dashboard
+          </h1>
         </div>
 
-        {/* Cards */}
+        {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
           <div className="bg-white rounded-xl p-4 border border-gray-100 flex items-center gap-4">
             <div className="p-3 bg-rabiku-blue/10 rounded-xl">
               <Users className="text-rabiku-blue" size={24} />
             </div>
             <div>
-              <p className="text-2xl font-bold text-gray-900">2</p>
-              <p className="text-sm text-gray-500">Total User</p>
+              <p className="text-2xl font-bold text-gray-900">
+                {customers.length}
+              </p>
+              <p className="text-sm text-gray-500">Total Customer</p>
             </div>
           </div>
           <div className="bg-white rounded-xl p-4 border border-gray-100 flex items-center gap-4">
@@ -103,41 +238,241 @@ export default function SuperAdminPage() {
           </div>
         </div>
 
-        {/* Under Construction */}
-        <div className="bg-white rounded-2xl shadow-xl p-12 text-center border border-gray-100">
-          <div className="flex flex-col items-center">
-            <div className="relative">
-              <Construction size={80} className="text-yellow-500 animate-bounce" />
+        {/* Customer List */}
+        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+          {/* Header */}
+          <div className="flex items-center justify-between p-6 border-b border-gray-100">
+            <div>
+              <h2 className="text-lg font-bold text-gray-900">
+                Manajemen Customer
+              </h2>
+              <p className="text-sm text-gray-500 mt-0.5">
+                Daftar akun customer yang bisa login ke dashboard
+              </p>
             </div>
-            <h2 className="text-2xl font-bold text-gray-800 mt-6">
-              Halaman Sedang Dalam Pengembangan
-            </h2>
-            <p className="text-gray-500 mt-2 max-w-md">
-              Super Admin dashboard akan segera hadir dengan fitur-fitur lengkap untuk mengelola semua website pernikahan.
-            </p>
-            <div className="mt-6 flex items-center gap-2 text-sm text-gray-400">
-              <span className="inline-block w-2 h-2 bg-yellow-500 rounded-full animate-pulse" />
-              <span>Mohon tunggu update selanjutnya</span>
-            </div>
+            <button
+              onClick={openModal}
+              className="flex items-center gap-2 px-4 py-2.5 bg-rabiku-blue text-white text-sm font-semibold rounded-xl hover:bg-rabiku-blue-dark transition-colors"
+            >
+              <Plus size={18} />
+              <span>Tambah Customer</span>
+            </button>
           </div>
-        </div>
 
-        {/* Info Akun */}
-        <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-white rounded-xl p-4 border border-gray-100">
-            <p className="text-xs text-gray-400">Nama</p>
-            <p className="text-sm font-medium text-gray-800">{session?.user?.name || "-"}</p>
-          </div>
-          <div className="bg-white rounded-xl p-4 border border-gray-100">
-            <p className="text-xs text-gray-400">Email</p>
-            <p className="text-sm font-medium text-gray-800">{session?.user?.email || "-"}</p>
-          </div>
-          <div className="bg-white rounded-xl p-4 border border-gray-100">
-            <p className="text-xs text-gray-400">Role</p>
-            <p className="text-sm font-medium text-gray-800">{session?.user?.role || "-"}</p>
-          </div>
+          {/* Table */}
+          {loadingList ? (
+            <div className="flex items-center justify-center py-16">
+              <Loader2 className="animate-spin text-rabiku-blue" size={32} />
+            </div>
+          ) : customers.length === 0 ? (
+            <div className="text-center py-16 px-6">
+              <Users className="mx-auto text-gray-300" size={48} />
+              <p className="text-gray-500 mt-4 font-medium">
+                Belum ada customer
+              </p>
+              <p className="text-sm text-gray-400 mt-1">
+                Klik "Tambah Customer" untuk membuat akun baru
+              </p>
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="bg-gray-50 border-b border-gray-100">
+                  <tr>
+                    <th className="text-left px-6 py-3 font-semibold text-gray-600">
+                      Nama
+                    </th>
+                    <th className="text-left px-6 py-3 font-semibold text-gray-600">
+                      Email
+                    </th>
+                    <th className="text-left px-6 py-3 font-semibold text-gray-600">
+                      Role
+                    </th>
+                    <th className="text-left px-6 py-3 font-semibold text-gray-600">
+                      Dibuat
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {customers.map((customer) => (
+                    <tr
+                      key={customer.id}
+                      className="border-b border-gray-50 last:border-0 hover:bg-gray-50/50 transition-colors"
+                    >
+                      <td className="px-6 py-4 font-medium text-gray-900">
+                        {customer.name}
+                      </td>
+                      <td className="px-6 py-4 text-gray-600">
+                        {customer.email}
+                      </td>
+                      <td className="px-6 py-4">
+                        <span className="inline-block px-2.5 py-1 text-xs font-medium bg-rabiku-blue/10 text-rabiku-blue rounded-full">
+                          {customer.role}
+                        </span>
+                      </td>
+                      <td className="px-6 py-4 text-gray-500">
+                        {new Date(customer.createdAt).toLocaleDateString(
+                          "id-ID",
+                          {
+                            day: "2-digit",
+                            month: "short",
+                            year: "numeric",
+                          },
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       </div>
+
+      {/* Modal Create Customer */}
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          {/* Overlay */}
+          <div
+            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+            onClick={closeModal}
+          />
+
+          {/* Modal Content */}
+          <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-md p-6">
+            {/* Header */}
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-bold text-gray-900">
+                Tambah Customer Baru
+              </h3>
+              <button
+                onClick={closeModal}
+                disabled={submitting}
+                className="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-50"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Error Alert */}
+              {formError && (
+                <div className="flex items-center gap-2 p-3 bg-red-50 text-red-600 rounded-xl text-sm">
+                  <AlertCircle size={18} className="shrink-0" />
+                  <span>{formError}</span>
+                </div>
+              )}
+
+              {/* Success Alert */}
+              {formSuccess && (
+                <div className="flex items-center gap-2 p-3 bg-green-50 text-green-600 rounded-xl text-sm">
+                  <CheckCircle2 size={18} className="shrink-0" />
+                  <span>{formSuccess}</span>
+                </div>
+              )}
+
+              {/* Name */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                  Nama
+                </label>
+                <div className="relative">
+                  <UserIcon
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                    size={18}
+                  />
+                  <input
+                    type="text"
+                    value={formName}
+                    onChange={(e) => setFormName(e.target.value)}
+                    placeholder="Yusuf Priatmojo"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 focus:border-rabiku-blue focus:ring-2 focus:ring-rabiku-blue/20 transition-all outline-none text-sm"
+                    required
+                    disabled={submitting}
+                  />
+                </div>
+              </div>
+
+              {/* Email */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                  Email
+                </label>
+                <div className="relative">
+                  <Mail
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                    size={18}
+                  />
+                  <input
+                    type="email"
+                    value={formEmail}
+                    onChange={(e) => setFormEmail(e.target.value)}
+                    placeholder="yusuf@example.com"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 focus:border-rabiku-blue focus:ring-2 focus:ring-rabiku-blue/20 transition-all outline-none text-sm"
+                    required
+                    disabled={submitting}
+                  />
+                </div>
+              </div>
+
+              {/* Password */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                  Password
+                </label>
+                <div className="relative">
+                  <Lock
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                    size={18}
+                  />
+                  <input
+                    type="text"
+                    value={formPassword}
+                    onChange={(e) => setFormPassword(e.target.value)}
+                    placeholder="Minimal 4 karakter"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 focus:border-rabiku-blue focus:ring-2 focus:ring-rabiku-blue/20 transition-all outline-none text-sm"
+                    required
+                    minLength={4}
+                    disabled={submitting}
+                  />
+                </div>
+                <p className="text-xs text-gray-400 mt-1">
+                  Password ditampilkan plain biar gampang dikasih ke customer
+                </p>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  disabled={submitting}
+                  className="flex-1 py-2.5 border-2 border-gray-200 text-gray-600 font-semibold rounded-xl hover:bg-gray-50 transition-colors disabled:opacity-50"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="flex-1 py-2.5 bg-rabiku-blue text-white font-semibold rounded-xl hover:bg-rabiku-blue-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 className="animate-spin" size={18} />
+                      <span>Menyimpan...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Plus size={18} />
+                      <span>Buat Akun</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

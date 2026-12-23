@@ -67,7 +67,7 @@ export default async function proxy(request: NextRequest) {
   }
 
   /* Dashboard Guard */
-  const allowedRoles = ["ADMIN", "SUPER_ADMIN"];
+  const allowedRoles = ["USER", "SUPER_ADMIN"];
   if (
     pathname.startsWith("/dashboard") &&
     !allowedRoles.includes(token?.role as string)
