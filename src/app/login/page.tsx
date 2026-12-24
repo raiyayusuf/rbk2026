@@ -9,17 +9,20 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { signIn, useSession } from "next-auth/react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { Lock, Mail, LogIn, AlertCircle } from "lucide-react";
+import { Lock, Mail, LogIn, AlertCircle, Eye, EyeOff } from "lucide-react";
 
 /* ============================================
    ANIMATION VARIANTS
    ============================================ */
+const smoothEase = [0.22, 1, 0.36, 1] as const;
+
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
+    transition: { staggerChildren: 0.2, delayChildren: 0.2 },
   },
 };
 
@@ -27,63 +30,63 @@ const formContainer = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.15, delayChildren: 0.4 },
+    transition: { staggerChildren: 0.28, delayChildren: 0.9 },
   },
 };
 
 const slideLeft = {
-  hidden: { opacity: 0, x: -40 },
+  hidden: { opacity: 0, x: -60 },
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.6, ease: "easeOut" as const },
+    transition: { duration: 1, ease: smoothEase },
   },
 };
 
 const slideRight = {
-  hidden: { opacity: 0, x: 40 },
+  hidden: { opacity: 0, x: 60 },
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.6, ease: "easeOut" as const },
+    transition: { duration: 1, ease: smoothEase },
   },
 };
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 30 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: "easeOut" as const },
+    transition: { duration: 1, ease: smoothEase },
   },
 };
 
 const formItem = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 30 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: "easeOut" as const },
+    transition: { duration: 0.9, ease: smoothEase },
   },
 };
 
 const logoPop = {
-  hidden: { opacity: 0, y: 20, scale: 0.9 },
+  hidden: { opacity: 0, y: 30, scale: 0.92 },
   visible: {
     opacity: 1,
     y: 0,
     scale: 1,
-    transition: { duration: 0.7, ease: "easeOut" as const, delay: 0.2 },
+    transition: { duration: 1.1, ease: smoothEase, delay: 1.2 },
   },
 };
 
 const blobFloat = (delay = 0) => ({
   animate: {
-    y: [0, -20, 0],
-    x: [0, 10, 0],
-    scale: [1, 1.05, 1],
+    y: [0, -15, 0],
+    x: [0, 8, 0],
+    scale: [1, 1.04, 1],
     transition: {
-      duration: 8,
+      duration: 12,
       repeat: Infinity,
       ease: "easeInOut" as const,
       delay,
@@ -99,6 +102,7 @@ export default function LoginPage() {
   const { data: session, status } = useSession();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -157,15 +161,15 @@ export default function LoginPage() {
 
       {/* Background Blob - Biru Kanan Bawah (Animated) */}
       <motion.div
-        {...blobFloat(1.2)}
+        {...blobFloat(1.5)}
         className="absolute -bottom-64 -right-64 w-200 h-200 bg-rabiku-blue/45 rounded-full blur-3xl pointer-events-none"
       />
 
       {/* Glass Card */}
       <motion.div
-        initial={{ opacity: 0, y: 30, scale: 0.98 }}
+        initial={{ opacity: 0, y: 40, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
+        transition={{ duration: 1, ease: smoothEase }}
         className="relative z-10 w-full max-w-5xl rounded-3xl backdrop-blur-xl bg-white/40 border border-white/60 shadow-2xl shadow-rabiku-blue/10 overflow-hidden"
       >
         <motion.div
@@ -207,6 +211,7 @@ export default function LoginPage() {
                 <motion.div
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, ease: smoothEase }}
                   className="flex items-center gap-2 p-3 bg-red-50 text-red-600 rounded-xl text-sm"
                 >
                   <AlertCircle size={18} className="shrink-0" />
@@ -219,9 +224,9 @@ export default function LoginPage() {
                 <label className="block text-sm font-medium text-gray-700 mb-1.5">
                   Email
                 </label>
-                <div className="relative">
+                <div className="relative group">
                   <Mail
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-rabiku-blue transition-colors"
                     size={18}
                   />
                   <input
@@ -229,7 +234,7 @@ export default function LoginPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="admin@rabiku.com"
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 bg-white/70 focus:border-rabiku-blue focus:ring-2 focus:ring-rabiku-blue/20 transition-all outline-none"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-gray-300 bg-white/70 focus:border-rabiku-blue transition-all outline-none"
                     required
                   />
                 </div>
@@ -240,19 +245,29 @@ export default function LoginPage() {
                 <label className="block text-sm font-medium text-gray-700 mb-1.5">
                   Password
                 </label>
-                <div className="relative">
+                <div className="relative group">
                   <Lock
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-rabiku-blue transition-colors"
                     size={18}
                   />
                   <input
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 bg-white/70 focus:border-rabiku-blue focus:ring-2 focus:ring-rabiku-blue/20 transition-all outline-none"
+                    className="w-full pl-10 pr-10 py-3 rounded-xl border-2 border-gray-300 bg-white/70 focus:border-rabiku-blue transition-all outline-none"
                     required
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-rabiku-blue transition-colors focus:outline-none"
+                    aria-label={
+                      showPassword ? "Sembunyikan password" : "Lihat password"
+                    }
+                  >
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
                 </div>
               </motion.div>
 
@@ -263,7 +278,7 @@ export default function LoginPage() {
                   whileTap={{ scale: 0.98 }}
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3 bg-rabiku-blue text-white font-semibold rounded-xl hover:bg-rabiku-blue-dark transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus:outline-none"
+                  className="w-full py-3 bg-rabiku-blue text-white font-semibold rounded-xl hover:bg-rabiku-blue-dark transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 px-1 focus:outline-none"
                 >
                   {loading ? (
                     <span className="inline-block w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -283,15 +298,21 @@ export default function LoginPage() {
             variants={logoPop}
             className="lg:col-span-2 flex items-center justify-center pt-2 pb-8 px-8"
           >
-            <Image
-              src="/logo/logo-rabiku-text-color.png"
-              alt="Rabiku.com"
-              width={200}
-              height={55}
-              className="h-14 w-auto"
-              priority
-              loading="eager"
-            />
+            <Link
+              href="/"
+              className="inline-flex items-center justify-center transition-transform duration-300 hover:scale-105 active:scale-95 focus:outline-none"
+              aria-label="Kembali ke beranda"
+            >
+              <Image
+                src="/logo/logo-rabiku-text-color.png"
+                alt="Rabiku.com"
+                width={200}
+                height={55}
+                className="h-14 w-auto"
+                priority
+                loading="eager"
+              />
+            </Link>
           </motion.div>
         </motion.div>
       </motion.div>
