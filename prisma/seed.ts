@@ -35,30 +35,30 @@ async function main() {
   /* Super Admin */
   const adminPassword = await bcrypt.hash("admin123", 10);
   const admin = await prisma.user.upsert({
-    where: { email: "admin@rabiku.com" },
+    where: { username: "admin" },
     update: {},
     create: {
-      email: "admin@rabiku.com",
+      username: "admin",
       password: adminPassword,
       name: "Super Admin",
       role: "SUPER_ADMIN",
     },
   });
-  console.log("✅ Super Admin:", admin.email);
+  console.log("✅ Super Admin:", admin.username);
 
   /* Dummy Customer */
   const customerPassword = await bcrypt.hash("1234", 10);
   const customer = await prisma.user.upsert({
-    where: { email: "yusuf@rabiku.com" },
+    where: { username: "yusuf" },
     update: { role: "USER" },
     create: {
-      email: "yusuf@rabiku.com",
+      username: "yusuf",
       password: customerPassword,
       name: "Yusuf",
       role: "USER",
     },
   });
-  console.log("✅ Customer:", customer.email);
+  console.log("✅ Customer:", customer.username);
 
   console.log("🌱 Done!");
 }

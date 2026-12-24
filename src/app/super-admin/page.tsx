@@ -17,9 +17,8 @@ import {
   Plus,
   X,
   Loader2,
-  Mail,
-  Lock,
   User as UserIcon,
+  Lock,
   AlertCircle,
   CheckCircle2,
 } from "lucide-react";
@@ -31,7 +30,7 @@ import Link from "next/link";
    ============================================ */
 interface Customer {
   id: string;
-  email: string;
+  username: string;
   name: string;
   role: string;
   createdAt: string;
@@ -48,7 +47,7 @@ export default function SuperAdminPage() {
   const [loadingList, setLoadingList] = useState(true);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [formEmail, setFormEmail] = useState("");
+  const [formUsername, setFormUsername] = useState("");
   const [formPassword, setFormPassword] = useState("");
   const [formName, setFormName] = useState("");
   const [formError, setFormError] = useState("");
@@ -89,7 +88,7 @@ export default function SuperAdminPage() {
 
   /* Reset Form */
   const resetForm = () => {
-    setFormEmail("");
+    setFormUsername("");
     setFormPassword("");
     setFormName("");
     setFormError("");
@@ -121,7 +120,7 @@ export default function SuperAdminPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email: formEmail,
+          username: formUsername,
           password: formPassword,
           name: formName,
         }),
@@ -136,7 +135,7 @@ export default function SuperAdminPage() {
       }
 
       setFormSuccess(`Customer "${data.name}" berhasil dibuat!`);
-      setFormEmail("");
+      setFormUsername("");
       setFormPassword("");
       setFormName("");
       await fetchCustomers();
@@ -283,7 +282,7 @@ export default function SuperAdminPage() {
                       Nama
                     </th>
                     <th className="text-left px-6 py-3 font-semibold text-gray-600">
-                      Email
+                      Username
                     </th>
                     <th className="text-left px-6 py-3 font-semibold text-gray-600">
                       Role
@@ -303,7 +302,7 @@ export default function SuperAdminPage() {
                         {customer.name}
                       </td>
                       <td className="px-6 py-4 text-gray-600">
-                        {customer.email}
+                        {customer.username}
                       </td>
                       <td className="px-6 py-4">
                         <span className="inline-block px-2.5 py-1 text-xs font-medium bg-rabiku-blue/10 text-rabiku-blue rounded-full">
@@ -393,21 +392,21 @@ export default function SuperAdminPage() {
                 </div>
               </div>
 
-              {/* Email */}
+              {/* Username */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                  Email
+                  Username
                 </label>
                 <div className="relative">
-                  <Mail
+                  <UserIcon
                     className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
                     size={18}
                   />
                   <input
-                    type="email"
-                    value={formEmail}
-                    onChange={(e) => setFormEmail(e.target.value)}
-                    placeholder="yusuf@example.com"
+                    type="text"
+                    value={formUsername}
+                    onChange={(e) => setFormUsername(e.target.value)}
+                    placeholder="yusuf"
                     className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 focus:border-rabiku-blue focus:ring-2 focus:ring-rabiku-blue/20 transition-all outline-none text-sm"
                     required
                     disabled={submitting}

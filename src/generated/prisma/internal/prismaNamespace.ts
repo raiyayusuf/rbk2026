@@ -578,7 +578,7 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 export const UserScalarFieldEnum = {
   id: 'id',
-  email: 'email',
+  username: 'username',
   password: 'password',
   name: 'name',
   role: 'role',
@@ -634,7 +634,7 @@ export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 export const UserOrderByRelevanceFieldEnum = {
   id: 'id',
-  email: 'email',
+  username: 'username',
   password: 'password',
   name: 'name'
 } as const

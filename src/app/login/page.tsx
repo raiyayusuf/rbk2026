@@ -11,7 +11,7 @@ import { signIn, useSession } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Lock, Mail, LogIn, AlertCircle, Eye, EyeOff } from "lucide-react";
+import { User, Lock, LogIn, AlertCircle, Eye, EyeOff } from "lucide-react";
 
 /* ============================================
    ANIMATION VARIANTS
@@ -100,7 +100,7 @@ const blobFloat = (delay = 0) => ({
 export default function LoginPage() {
   const router = useRouter();
   const { data: session, status } = useSession();
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
@@ -132,13 +132,13 @@ export default function LoginPage() {
 
     try {
       const result = await signIn("credentials", {
-        email,
+        username,
         password,
         redirect: false,
       });
 
       if (result?.error) {
-        setError("Email atau password salah");
+        setError("Username atau password salah");
         setLoading(false);
         return;
       }
@@ -193,7 +193,7 @@ export default function LoginPage() {
               variants={fadeUp}
               className="text-gray-500 text-base mt-3 max-w-md"
             >
-              Masukkan email dan password untuk mengakses dashboard
+              Masukkan username dan password untuk mengakses dashboard
             </motion.p>
           </motion.div>
 
@@ -219,21 +219,21 @@ export default function LoginPage() {
                 </motion.div>
               )}
 
-              {/* Email (Item 1) */}
+              {/* Username (Item 1) */}
               <motion.div variants={formItem}>
                 <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                  Email
+                  Username
                 </label>
                 <div className="relative group">
-                  <Mail
+                  <User
                     className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-rabiku-blue transition-colors"
                     size={18}
                   />
                   <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@rabiku.com"
+                    type="text"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    placeholder="admin"
                     className="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-gray-300 bg-white/70 focus:border-rabiku-blue transition-all outline-none"
                     required
                   />

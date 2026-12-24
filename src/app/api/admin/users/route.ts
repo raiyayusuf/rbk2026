@@ -34,7 +34,7 @@ export async function GET() {
     where: { role: "USER" },
     select: {
       id: true,
-      email: true,
+      username: true,
       name: true,
       role: true,
       createdAt: true,
@@ -56,12 +56,12 @@ export async function POST(req: Request) {
   }
 
   try {
-    const { email, password, name } = await req.json();
+    const { username, password, name } = await req.json();
 
     /* Validate Input */
-    if (!email || !password || !name) {
+    if (!username || !password || !name) {
       return NextResponse.json(
-        { error: "Email, password, dan nama wajib diisi" },
+        { error: "Username, password, dan nama wajib diisi" },
         { status: 400 },
       );
     }
@@ -73,13 +73,13 @@ export async function POST(req: Request) {
       );
     }
 
-    /* Check Email Unique */
+    /* Check Username Unique */
     const existing = await prisma.user.findUnique({
-      where: { email },
+      where: { username },
     });
     if (existing) {
       return NextResponse.json(
-        { error: "Email sudah terdaftar" },
+        { error: "Username sudah terdaftar" },
         { status: 409 },
       );
     }
@@ -90,14 +90,14 @@ export async function POST(req: Request) {
     /* Create User */
     const user = await prisma.user.create({
       data: {
-        email,
+        username,
         password: hashedPassword,
         name,
         role: "USER",
       },
       select: {
         id: true,
-        email: true,
+        username: true,
         name: true,
         role: true,
         createdAt: true,

@@ -19,24 +19,24 @@ export const authOptions: NextAuthOptions = {
     CredentialsProvider({
       name: "credentials",
       credentials: {
-        email: { label: "Email", type: "email" },
+        username: { label: "Username", type: "text" },
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) {
-          throw new Error("Email dan password wajib diisi");
+        if (!credentials?.username || !credentials?.password) {
+          throw new Error("Username dan password wajib diisi");
         }
 
-        // Cari user di database
+        /* Cari User Di Database */
         const user = await prisma.user.findUnique({
-          where: { email: credentials.email },
+          where: { username: credentials.username },
         });
 
         if (!user) {
-          throw new Error("Email tidak terdaftar");
+          throw new Error("Username tidak terdaftar");
         }
 
-        // Cek password
+        /* Cek Password */
         const isValid = await bcrypt.compare(
           credentials.password,
           user.password,
@@ -48,9 +48,9 @@ export const authOptions: NextAuthOptions = {
 
         return {
           id: user.id,
-          email: user.email,
           name: user.name,
           role: user.role,
+          username: user.username,
         };
       },
     }),
@@ -61,6 +61,7 @@ export const authOptions: NextAuthOptions = {
         token.id = user.id;
         token.role = user.role as string;
         token.name = user.name as string;
+        token.username = user.username as string;
       }
       return token;
     },
@@ -69,6 +70,7 @@ export const authOptions: NextAuthOptions = {
         session.user.id = token.id as string;
         session.user.role = token.role as string;
         session.user.name = token.name as string;
+        session.user.username = token.username as string;
       }
       return session;
     },
