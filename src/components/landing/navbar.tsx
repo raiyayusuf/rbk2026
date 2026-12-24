@@ -11,6 +11,9 @@ import Image from "next/image";
 import { Menu, X, LogIn } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
+/* ============================================
+   NAVIGATION LINKS
+   ============================================ */
 const navLinks = [
   { href: "#themes", label: "Tema" },
   { href: "#benefits", label: "Tentang" },
@@ -18,6 +21,9 @@ const navLinks = [
   { href: "#faq", label: "FAQ" },
 ];
 
+/* ============================================
+   NAV BUTTON COMPONENT
+   ============================================ */
 const NavButton = ({
   children,
   mobile = false,
@@ -31,7 +37,7 @@ const NavButton = ({
       border-2 border-rabiku-blue text-rabiku-blue bg-white
       hover:bg-rabiku-blue hover:text-white hover:border-rabiku-blue
       rounded-xl font-semibold transition-all duration-200
-      focus:outline-none focus:ring-2 focus:ring-rabiku-blue/50 focus:ring-offset-2
+      focus:outline-none
       shadow-md hover:shadow-rabiku-blue/25 cursor-pointer
       ${mobile ? "w-full px-7 py-3.5 text-base min-h-12.5" : "px-7 py-3 text-sm min-h-12 min-w-30"}
     `}
@@ -40,11 +46,14 @@ const NavButton = ({
   </button>
 );
 
+/* ============================================
+   NAVBAR COMPONENT
+   ============================================ */
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeLink, setActiveLink] = useState("");
 
-  // Lock scroll when menu open
+  /* Lock Scroll When Menu Open */
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -56,12 +65,12 @@ export default function Navbar() {
     };
   }, [isOpen]);
 
-  // ============================================
-  // SCROLL SPY - DETECT ACTIVE SECTION
-  // LOGIKA: 2 INTERSECTION OBSERVER
-  // 1. Exit Observer: deteksi section yang UDAH GA KELIATAN
-  // 2. Enter Observer: deteksi section yang MULAI KELIATAN
-  // ============================================
+  /* ============================================
+     SCROLL SPY - DETECT ACTIVE SECTION
+     LOGIKA: 2 INTERSECTION OBSERVER
+     1. Exit Observer: deteksi section yang UDAH GA KELIATAN
+     2. Enter Observer: deteksi section yang MULAI KELIATAN
+     ============================================ */
   useEffect(() => {
     const setupObservers = () => {
       const sections = document.querySelectorAll("section[id]");
@@ -70,7 +79,7 @@ export default function Navbar() {
         return;
       }
 
-      // Helper: cari section sebelumnya
+      /* Helper: cari section sebelumnya */
       const getPrevSectionId = (id: string): string | null => {
         const currentIndex = navLinks.findIndex(
           (link) => link.href === `#${id}`,
@@ -81,7 +90,7 @@ export default function Navbar() {
         return null;
       };
 
-      // Helper: cari section berikutnya
+      /* Helper: cari section berikutnya */
       const getNextSectionId = (id: string): string | null => {
         const currentIndex = navLinks.findIndex(
           (link) => link.href === `#${id}`,
@@ -92,7 +101,7 @@ export default function Navbar() {
         return null;
       };
 
-      // Helper: cek apakah element keliatan di viewport
+      /* Helper: cek apakah element keliatan di viewport */
       const isElementVisible = (el: Element): boolean => {
         const rect = el.getBoundingClientRect();
         const windowHeight = window.innerHeight;
@@ -105,68 +114,68 @@ export default function Navbar() {
         );
       };
 
-      // ============================================
-      // OBSERVER 1: DETEKSI SECTION YANG UDAH GA KELIATAN
-      // ============================================
+      /* ============================================
+         OBSERVER 1: DETEKSI SECTION YANG UDAH GA KELIATAN
+         ============================================ */
       const exitObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             const id = entry.target.id;
             if (id === "hero") return;
 
-            // Kalo section ini UDAH GA KELIATAN
+            /* Kalo section ini UDAH GA KELIATAN */
             if (!entry.isIntersecting) {
               const nextSectionId = getNextSectionId(id);
               if (nextSectionId) {
                 const nextEl = document.querySelector(`#${nextSectionId}`);
                 if (nextEl && isElementVisible(nextEl)) {
-                  // Section berikutnya KELIATAN → aktif!
+                  /* Section berikutnya KELIATAN → aktif! */
                   setActiveLink(`#${nextSectionId}`);
                 }
               }
             }
           });
         },
-        { threshold: 0.1 }, // 0 = pas ilang
+        { threshold: 0.1 },
       );
 
-      // ============================================
-      // OBSERVER 2: DETEKSI SECTION YANG MULAI KELIATAN
-      // ============================================
+      /* ============================================
+         OBSERVER 2: DETEKSI SECTION YANG MULAI KELIATAN
+         ============================================ */
       const enterObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             const id = entry.target.id;
             if (id === "hero") return;
 
-            // Kalo section ini MULAI KELIATAN
+            /* Kalo section ini MULAI KELIATAN */
             if (entry.isIntersecting) {
               const prevSectionId = getPrevSectionId(id);
               if (prevSectionId) {
                 const prevEl = document.querySelector(`#${prevSectionId}`);
                 if (prevEl && !isElementVisible(prevEl)) {
-                  // Section sebelumnya UDAH GA KELIATAN → aktif!
+                  /* Section sebelumnya UDAH GA KELIATAN → aktif! */
                   setActiveLink(`#${id}`);
                 }
               } else {
-                // Kalo ga ada previous section (Tema), langsung aktif
+                /* Kalo ga ada previous section (Tema), langsung aktif */
                 setActiveLink(`#${id}`);
               }
             }
           });
         },
-        { threshold: 0.05 }, // 5% keliatan = mulai muncul
+        { threshold: 0.05 },
       );
 
-      // Observe semua section
+      /* Observe semua section */
       sections.forEach((section) => {
         exitObserver.observe(section);
         enterObserver.observe(section);
       });
 
-      // ============================================
-      // FALLBACK: SET ACTIVE AWAL
-      // ============================================
+      /* ============================================
+         FALLBACK: SET ACTIVE AWAL
+         ============================================ */
       const setInitialActive = () => {
         const sections = document.querySelectorAll("section[id]");
         for (const section of sections) {
@@ -188,7 +197,7 @@ export default function Navbar() {
         }
       };
 
-      // Jalankan fallback
+      /* Jalankan fallback */
       const initialCheck = setTimeout(setInitialActive, 200);
 
       return () => {
@@ -272,7 +281,7 @@ export default function Navbar() {
             <div className="flex items-center gap-1 md:hidden">
               <Link href="/login" className="shrink-0">
                 <button
-                  className="p-2 text-rabiku-blue hover:text-rabiku-blue-dark transition-colors"
+                  className="p-2 text-rabiku-blue hover:text-rabiku-blue-dark transition-colors focus:outline-none"
                   aria-label="Login"
                 >
                   <LogIn size={24} />
@@ -280,7 +289,7 @@ export default function Navbar() {
               </Link>
 
               <button
-                className="relative p-2 text-rabiku-blue hover:text-rabiku-blue-dark transition-colors"
+                className="relative p-2 text-rabiku-blue hover:text-rabiku-blue-dark transition-colors focus:outline-none"
                 onClick={() => setIsOpen(!isOpen)}
                 aria-label="Toggle menu"
               >
