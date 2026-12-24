@@ -233,7 +233,7 @@ export default function LoginPage() {
                     type="text"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    placeholder="admin"
+                    placeholder="yusuf-fitri"
                     className="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-gray-300 bg-white/70 focus:border-rabiku-blue transition-all outline-none"
                     required
                   />
