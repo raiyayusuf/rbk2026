@@ -305,7 +305,7 @@ export default function LoginPage() {
                 alt="Rabiku.com"
                 width={200}
                 height={55}
-                className="h-14 w-auto"
+                className="h-auto w-32"
                 priority
                 loading="eager"
               />

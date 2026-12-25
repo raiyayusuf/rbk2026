@@ -103,8 +103,8 @@ export default function Sidebar({ role = "SUPER_ADMIN" }: SidebarProps) {
             height={60}
             className={
               collapsed
-                ? "h-15 w-15 object-contain"
-                : "h-auto w-45 object-contain"
+                ? "h-auto w-10 object-contain"
+                : "h-auto w-36 object-contain"
             }
             priority
           />
