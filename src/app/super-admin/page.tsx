@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import Loading from "@/components/ui/loading";
 
 /* ============================================
    TYPES
@@ -154,11 +155,7 @@ export default function SuperAdminPage() {
 
   /* Loading State */
   if (status === "loading") {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-rabiku-blue/20 border-t-rabiku-blue rounded-full animate-spin" />
-      </div>
-    );
+    return <Loading />;
   }
 
   return (

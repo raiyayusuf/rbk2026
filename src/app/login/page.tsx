@@ -12,6 +12,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { User, Lock, LogIn, AlertCircle, Eye, EyeOff } from "lucide-react";
+import Loading from "@/components/ui/loading";
 
 /* ============================================
    ANIMATION VARIANTS
@@ -115,13 +116,9 @@ export default function LoginPage() {
     }
   }, [status, session, router]);
 
-  /* Loading Spinner While Session Resolves */
+  /* Loading Screen While Session Resolves */
   if (status === "loading" || status === "authenticated") {
-    return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-rabiku-blue/20 border-t-rabiku-blue rounded-full animate-spin" />
-      </div>
-    );
+    return <Loading />;
   }
 
   /* Submit Handler */
