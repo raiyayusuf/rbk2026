@@ -21,11 +21,13 @@ Nama Repo GitHub:
 - Alasan: Singkatan dari RaBiKu, aman dari public, ga ketauan project wedding
 
 
-2. STRUKTUR WEBSITE (3 ROLE)
+2. STRUKTUR WEBSITE (2 ROLE DI DATABASE)
 ================================================================================
+[UPDATE] Role di database kini 2: SUPER_ADMIN + USER.
+Tamu/pengunjung BUKAN role DB — mereka hanya buka /[slug] tanpa login.
 
 ┌─────────────────────────────────────────────────────────────────────────┐
-│  SUPER ADMIN (Pemilik/Pengembang)                                       │
+│  SUPER_ADMIN (Pemilik/Pengembang)                                       │
 │  - Akses: rabiku.com/super-admin                                        │
 │  - Membuat & mengelola akun customer                                    │
 │  - Menentukan tema untuk setiap customer                                │
@@ -36,7 +38,7 @@ Nama Repo GitHub:
                                     │
                                     ▼
 ┌─────────────────────────────────────────────────────────────────────────┐
-│  ADMIN (Customer / Pembeli)                                             │
+│  USER (Customer / Pembeli)                                              │
 │  - Akses: rabiku.com/login                                              │
 │  - Dashboard: rabiku.com/dashboard                                      │
 │  - Mengedit semua konten website wedding sendiri                        │
@@ -47,9 +49,8 @@ Nama Repo GitHub:
                                     │
                                     ▼
 ┌─────────────────────────────────────────────────────────────────────────┐
-│  USER (Tamu / Pengunjung)                                               │
+│  TAMU / PENGUNJUNG (Bukan Role DB — tanpa login)                        │
 │  - Akses: rabiku.com/[slug-customer]                                    │
-│  - Tidak perlu login                                                    │
 │  - Hanya bisa melihat website wedding (read-only)                       │
 │  - Bisa mengisi RSVP/Buku Tamu                                          │
 │  - Bisa melihat galeri foto & info pernikahan                           │
@@ -61,8 +62,12 @@ Nama Repo GitHub:
 
 rabiku.com                       → Halaman landing page utama
 rabiku.com/super-admin           → Dashboard Super Admin
-rabiku.com/login                 → Halaman login semua role
-rabiku.com/dashboard             → Dashboard Admin (customer)
+rabiku.com/super-admin/customers → Placeholder (Under Construction)
+rabiku.com/super-admin/themes    → Placeholder (Under Construction)
+rabiku.com/super-admin/songs     → Placeholder (Under Construction)
+rabiku.com/super-admin/settings  → Placeholder (Under Construction)
+rabiku.com/login                 → Halaman login semua role (username + password)
+rabiku.com/dashboard             → Dashboard Customer (placeholder)
 rabiku.com/[slug]                → Halaman publik website wedding customer
     Contoh: rabiku.com/yusuf-aleksia
 rabiku.com/[slug]/rsvp           → Halaman konfirmasi tamu (opsional)
@@ -103,6 +108,13 @@ Halaman utama rabiku.com adalah landing page untuk marketing, berisi:
 │     - Social media                                                      │
 │     - Copyright                                                         │
 └─────────────────────────────────────────────────────────────────────────┘
+
+[UPDATE] Implementasi saat ini:
+- Navbar fixed + blur, anchor menu (#themes, #benefits, #testimonials, #faq), tombol Masuk
+- Hero: judul + subtext + 3 gambar (1 main + 2 side desktop), skeleton mirror layout
+- Themes, Benefits, Testimonials, FAQ, Footer — sudah ada
+- WhatsApp floating button
+- Scroll offset via scroll-mt di wrapper section (page.tsx)
 
 
 5. HALAMAN WEBSITE WEDDING CUSTOMER (rabiku.com/[slug])
@@ -166,6 +178,8 @@ Setiap customer memiliki 1 halaman website wedding dengan 10 section:
 │                                                                         │
 └─────────────────────────────────────────────────────────────────────────┘
 
+[STATUS] Belum diimplementasikan (masih tahap blueprint).
+
 
 6. DASHBOARD ADMIN (Customer)
 ================================================================================
@@ -199,46 +213,19 @@ Setelah login, customer masuk ke dashboard:
 │     - Status website (Aktif/Nonaktif)                                │
 └─────────────────────────────────────────────────────────────────────────┘
 
+[UPDATE] Implementasi saat ini: layout sidebar (role USER) + topbar +
+placeholder Under Construction + info akun (Nama, Username, Role).
+Fitur edit/RSVP/pengaturan belum dikerjakan.
+
 
 7. SISTEM TEMA & DESAIN
 ================================================================================
-
-Konsep Tema:
-- 5 tema berdasarkan WARNA: Coklat, Biru, Pink, Hijau, Ungu
-- Setiap warna memiliki beberapa GAYA: Minimalis, Mewah, Rustic, Modern, Romantic
-- Total kombinasi: 5 warna × 3-5 gaya = 15-25 tema
-- Super Admin menentukan tema untuk setiap customer saat membuat akun
-- Customer TIDAK bisa mengubah tema sendiri
-
-Variasi Desain per Section:
-- Hero: 3-5 layout berbeda
-- Gallery: 3 layout (grid, masonry, carousel)
-- Thanks: 3-5 variasi ucapan
-- Total kombinasi desain: 5 warna × 3 gaya × 3 layout = 45+ desain
-
-Pengelolaan Tema:
-- Fase 1: Hardcode 5-10 template dasar (mulai jualan)
-- Fase 2: Tambah variasi layout (setelah ada 20+ customer)
-- Fase 3: Super Admin dashboard untuk kelola tema (opsional, jika scale)
+(Tetap sesuai blueprint — belum diimplementasikan)
 
 
 8. SISTEM LAGU/MUSIK
 ================================================================================
-
-Fitur Audio:
-- Floating music player di semua halaman website wedding
-- Autoplay (dengan interaksi user pertama kali)
-- Loop (repeat)
-- Customer bisa pilih lagu dari daftar yang disediakan
-- Lagu bisa dibedakan per tema (misal: tema coklat → lagu klasik/religi)
-
-Opsi Implementasi:
-- Fase 1: Customer pilih dari daftar 10-15 lagu (hardcode di database)
-- Fase 2: Customer upload MP3 sendiri (fitur premium, extra charge)
-
-Sumber Lagu:
-- Lagu bebas royalti (Artlist, SoundCloud, dll)
-- Atau embed Spotify/YouTube (tidak perlu storage sendiri)
+(Tetap sesuai blueprint — belum diimplementasikan)
 
 
 9. TECH STACK
@@ -246,9 +233,9 @@ Sumber Lagu:
 
 FRONTEND:
 ─────────────────────────────────────────────────────────
-Framework      : Next.js 16 (App Router)
+Framework      : Next.js 16.2.10 (App Router) + Turbopack
 Styling        : Tailwind CSS v4
-UI Components  : Custom (tidak pakai library UI)
+UI Components  : Custom (lucide-react)
 State Management: React Context / Zustand (jika diperlukan)
 Animation      : Framer Motion
 Form           : React Hook Form + Zod
@@ -257,10 +244,13 @@ Toast/Notif    : React Hot Toast / Sonner
 BACKEND:
 ─────────────────────────────────────────────────────────
 Runtime        : Node.js (Next.js API Routes)
-ORM            : Prisma
-Database       : Neon (PostgreSQL) - Serverless
-Authentication : NextAuth.js + bcrypt
+ORM            : Prisma 7
+Database       : MySQL / MariaDB (dev: XAMPP lokal, database rabiku_db)
+                 via @prisma/adapter-mariadb + driver mariadb
+Authentication : NextAuth.js + bcryptjs
 Validation     : Zod
+Proxy/Middleware: src/proxy.ts (konvensi Next.js 16, export default)
+                  guard auth & role
 
 STORAGE (File/Asset):
 ─────────────────────────────────────────────────────────
@@ -271,7 +261,7 @@ Atau Embed     : Spotify / YouTube
 DEPLOYMENT & HOSTING:
 ─────────────────────────────────────────────────────────
 Hosting        : Vercel (serverless)
-Database       : Neon (PostgreSQL) - terintegrasi dengan Vercel
+Database       : MySQL/MariaDB (sesuai DATABASE_URL)
 Domain         : rabiku.com (custom domain ke Vercel)
 SSL            : Otomatis dari Vercel
 
@@ -288,6 +278,7 @@ Type Checking  : TypeScript (strict mode)
 ================================================================================
 
 Primary         : #1659A0 (Rabiku Blue)
+Secondary       : #FD6572 (Rabiku Pink)
 Background      : #FFFFFF (Putih)
 Text            : #1A1A1A (Hitam)
 Variasi         : Opacity (5%, 10%, 20%, 40%, 60%, 80%, 100%)
@@ -297,91 +288,40 @@ Tailwind        : bg-rabiku-blue/10, text-rabiku-blue/60, dst
 11. DATABASE SCHEMA (Konsep)
 ================================================================================
 
-TABEL USER:
-─────────────────────────────────────────────────────────
-- id (PK, cuid)
-- email (unique)
-- password (hash bcrypt)
-- name
-- role (SUPER_ADMIN, ADMIN)
-- createdAt
-- updatedAt
+[UPDATE] Implementasi aktual di schema.prisma:
 
-TABEL WEDDING_SITE:
-─────────────────────────────────────────────────────────
-- id (PK, cuid)
-- userId (FK ke User, unique → 1 admin = 1 website)
-- slug (unique, contoh: 'yusuf-aleksia')
+model User {
+  id          String   @id @default(cuid())
+  username    String   @unique        ← ganti dari email
+  password    String   (hash bcrypt)
+  name        String
+  role        Role     @default(USER)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  weddingSite WeddingSite?
+  @@map("users")
+}
 
-- // KONTEN (semua bisa diedit admin)
-- groomName
-- brideName
-- groomPhoto (URL Cloudinary)
-- bridePhoto (URL Cloudinary)
-- groomParents (JSON: ayah, ibu)
-- brideParents (JSON: ayah, ibu)
-- weddingDate (DateTime)
-- weddingTime (String)
-- venueName
-- venueAddress
-- loveStory (Text)
-- coverImage (URL)
-- galleryImages (JSON Array of URLs)
-- customMessage (Text)
+model WeddingSite {
+  id, userId (unique FK), slug (unique),
+  groomName, brideName, groomFullName, brideFullName,
+  groomParents, brideParents, groomInstagram?, brideInstagram?,
+  weddingDate, weddingTime, venueName, venueAddress,
+  coverImage?, quote?, loveStory?,
+  galleryImages?, eventSchedule?, bankAccounts?, donationLink?,
+  themeSlug, songUrl?,
+  isActive, expiredDate?, views,
+  createdAt, updatedAt,
+  user relation,
+  @@map("wedding_sites")
+}
 
-- // RANGKAIAN ACARA (JSON Array)
-- eventSchedule (JSON: [{time, title, description}])
+enum Role { SUPER_ADMIN, USER }
 
-- // KADO / REKENING (JSON Array)
-- bankAccounts (JSON: [{bankName, accountNumber, accountHolder}])
-- donationLink (String)
-
-- // THEMA (ditentukan Super Admin)
-- theme (Enum: COKLAT, BIRU, PINK, HIJAU, UNGU)
-- themeStyle (Enum: MINIMALIS, MEWAH, RUSTIC, MODERN, ROMANTIC)
-
-- // LAGU
-- songId (FK ke tabel Song)
-- customSongUrl (String, opsional untuk custom upload)
-
-- // STATUS
-- isActive (Boolean)
-- expiredDate (DateTime)
-- views (Int, counter)
-- createdAt
-- updatedAt
-
-TABEL SONG (Daftar lagu default):
-─────────────────────────────────────────────────────────
-- id (PK, cuid)
-- title
-- artist
-- url (Cloudinary / Spotify embed)
-- duration
-- theme (Enum, opsional: lagu khusus tema tertentu)
-- isActive (Boolean)
-
-TABEL RSVP (Buku Tamu):
-─────────────────────────────────────────────────────────
-- id (PK, cuid)
-- weddingSiteId (FK ke WeddingSite)
-- guestName
-- guestPhone (opsional)
-- guestEmail (opsional)
-- attendance (Boolean: hadir/tidak)
-- totalGuests (Int, default 1)
-- message (Text, opsional)
-- createdAt
-
-TABEL TESTIMONIAL (Untuk landing page):
-─────────────────────────────────────────────────────────
-- id (PK, cuid)
-- weddingSiteId (FK ke WeddingSite)
-- customerName
-- customerPhoto (opsional)
-- review (Text)
-- rating (Int, 1-5)
-- isActive (Boolean)
+RENCANA (belum ada di schema):
+- Song (daftar lagu default)
+- RSVP (buku tamu)
+- Testimonial (landing page — saat ini hardcode di constants)
 
 
 12. FITUR UTAMA & PRIORITAS
@@ -390,61 +330,28 @@ TABEL TESTIMONIAL (Untuk landing page):
 MUST HAVE (MVP - Fase 1):
 ─────────────────────────────────────────────────────────
 ✅ Landing page rabiku.com
-✅ Super Admin dashboard (create user, set tema, aktif/nonaktif)
-✅ Admin dashboard (edit konten)
-✅ Halaman publik website wedding (10 section)
-✅ Sistem login (Super Admin & Admin)
-✅ 5 tema warna dasar (hardcode)
-✅ Music player dengan daftar lagu default
-✅ RSVP / Buku Tamu
-✅ Upload gambar (Cloudinary)
-✅ Sistem expired date
-✅ Responsive mobile
-
-NICE TO HAVE (Fase 2):
-─────────────────────────────────────────────────────────
-🔲 Multiple layout per section
-🔲 Customer bisa upload lagu sendiri
-🔲 Export RSVP ke Excel/PDF
-🔲 Statistik pengunjung website
-🔲 Fitur custom domain (customer beli domain sendiri)
-🔲 Payment gateway otomatis (Midtrans/Xendit)
-🔲 Fitur trial 3 hari sebelum bayar
-🔲 WhatsApp integration (broadcast ke tamu)
-🔲 Multi-language (Indonesia/English)
-
-FUTURE (Fase 3):
-─────────────────────────────────────────────────────────
-⭐ Drag & drop page builder
-⭐ Custom CSS per website
-⭐ Template marketplace (customer jual template)
-⭐ AI-generated content (bantu tulis kata-kata)
-⭐ Mobile App untuk tamu
+✅ Sistem login (Super Admin & Customer) — username + password
+✅ Super Admin dashboard (create user + list customer)
+✅ API admin users (GET/POST, guard SUPER_ADMIN)
+✅ Guard auth/role via proxy.ts
+✅ Loading screen (logo jump), 404 & 500 custom
+✅ Sidebar admin/customer (notch curve + collapse)
+✅ Placeholder Under Construction (beberapa menu)
+✅ Skeleton hero
+✅ Responsive mobile dasar
+⬜ Super Admin: set tema, aktif/nonaktif, expired (belum)
+⬜ Customer dashboard: edit konten, RSVP, pengaturan (belum)
+⬜ Halaman publik website wedding 10 section (belum)
+⬜ 5 tema warna dasar (belum)
+⬜ Music player + daftar lagu (belum)
+⬜ RSVP / Buku Tamu (belum)
+⬜ Upload gambar (Cloudinary) (belum)
+⬜ Sistem expired date (belum)
 
 
 13. KONSEP BISNIS & ONBOARDING
 ================================================================================
-
-Alur Pembelian:
-─────────────────────────────────────────────────────────
-1. Customer (Yusuf) chat WhatsApp ke admin
-2. Admin jelaskan paket & harga
-3. Customer transfer via QRIS
-4. Admin cek pembayaran (manual)
-5. Admin buat akun di Super Admin dashboard
-   - Isi: nama, email, password, pilih tema
-6. Admin kasih tahu customer: "Silakan login di rabiku.com/login"
-7. Customer login dan mulai edit website
-8. Website aktif sesuai durasi sewa (2-3 bulan)
-9. Admin bisa extend/disable dari Super Admin
-
-Harga Paket (estimasi):
-─────────────────────────────────────────────────────────
-- Paket Basic   : Rp 250.000 (2 bulan, 1 tema, lagu default)
-- Paket Premium : Rp 500.000 (3 bulan, pilih tema, custom lagu)
-- Paket Custom  : Rp 750.000 (3 bulan, semua fitur + custom design)
-
-Catatan: Harga bisa disesuaikan, ini hanya estimasi awal.
+(Tetap sesuai blueprint — harga, alur WA → QRIS → buat akun → login)
 
 
 14. HALAMAN YANG PERLU DIBUAT
@@ -452,77 +359,47 @@ Catatan: Harga bisa disesuaikan, ini hanya estimasi awal.
 
 HALAMAN PUBLIK (Tanpa Login):
 ─────────────────────────────────────────────────────────
-- /                      → Landing page Rabiku.com
-- /[slug]                → Website wedding customer (public)
-- /[slug]/rsvp           → Form RSVP (opsional, bisa di halaman yang sama)
-- /login                 → Halaman login
+- /                      → Landing page Rabiku.com          [ADA]
+- /[slug]                → Website wedding customer (public) [BELUM]
+- /[slug]/rsvp           → Form RSVP (opsional)               [BELUM]
+- /login                 → Halaman login                      [ADA]
+- not-found / error / global-error                            [ADA]
 
 HALAMAN PROTECTED (Harus Login):
 ─────────────────────────────────────────────────────────
-- /super-admin           → Dashboard Super Admin
-- /super-admin/users     → Daftar semua user
-- /super-admin/users/[id]→ Edit user (tema, expired, dll)
-- /super-admin/songs     → Kelola daftar lagu
-- /super-admin/themes    → Kelola tema (jika dynamic)
+- /super-admin           → Dashboard Super Admin              [ADA]
+- /super-admin/customers → Placeholder                        [ADA - UC]
+- /super-admin/themes    → Placeholder                        [ADA - UC]
+- /super-admin/songs     → Placeholder                        [ADA - UC]
+- /super-admin/settings  → Placeholder                        [ADA - UC]
+- /super-admin/users/[id]→ Edit user (tema, expired, dll)     [BELUM]
 
-- /dashboard             → Dashboard Admin (customer)
-- /dashboard/edit        → Edit website (inline editing)
-- /dashboard/guests      → Daftar tamu RSVP
-- /dashboard/settings    → Pengaturan (ganti lagu, dll)
+- /dashboard             → Dashboard Customer (placeholder)   [ADA - UC]
+- /dashboard/edit        → Edit website                       [BELUM]
+- /dashboard/guests      → Daftar tamu RSVP                   [BELUM]
+- /dashboard/settings    → Pengaturan                         [BELUM]
 
 API ENDPOINTS:
 ─────────────────────────────────────────────────────────
-- /api/auth/login
-- /api/auth/logout
-- /api/auth/session
+- /api/auth/[...nextauth] → NextAuth                          [ADA]
+- /api/admin/users        → GET list + POST create (SUPER_ADMIN) [ADA]
 
-- /api/users (CRUD, Super Admin only)
-- /api/users/[id]
-
-- /api/wedding (CRUD)
-- /api/wedding/[slug]
-- /api/wedding/upload
-
-- /api/rsvp (GET, POST)
-- /api/rsvp/[id]
-
-- /api/songs (GET, Super Admin only for CRUD)
-- /api/themes (GET)
-
-- /api/upload/image (Cloudinary)
-- /api/upload/audio (Cloudinary/Firebase)
+- /api/wedding (CRUD)                                        [BELUM]
+- /api/wedding/[slug]                                        [BELUM]
+- /api/wedding/upload                                        [BELUM]
+- /api/rsvp (GET, POST)                                      [BELUM]
+- /api/rsvp/[id]                                             [BELUM]
+- /api/songs (GET, CRUD Super Admin)                         [BELUM]
+- /api/themes (GET)                                          [BELUM]
+- /api/upload/image (Cloudinary)                             [BELUM]
+- /api/upload/audio (Cloudinary/Firebase)                    [BELUM]
 
 
 15. ESTIMASI WAKTU PENGERJAAN
 ================================================================================
-
-Fase 1 - MVP (1-2 bulan):
-─────────────────────────────────────────────────────────
-- Setup project & tech stack       : 1 minggu
-- Landing page rabiku.com          : 1 minggu
-- Sistem auth (login)              : 3 hari
-- Super Admin dashboard            : 1 minggu
-- Admin dashboard (edit website)   : 1 minggu
-- Halaman publik website wedding   : 1 minggu
-- 5 tema dasar + 10 section        : 2 minggu
-- Music player + RSVP              : 1 minggu
-- Upload gambar (Cloudinary)       : 3 hari
-- Testing & bug fixing             : 1 minggu
-
-Total: ± 6-8 minggu (1-2 bulan)
-
-Fase 2 - Improvement (1 bulan):
-─────────────────────────────────────────────────────────
-- Multiple layout per section
-- Fitur upload lagu custom
-- Export RSVP
-- Statistik pengunjung
-
-Fase 3 - Scale (2-3 bulan):
-─────────────────────────────────────────────────────────
-- Payment gateway
-- Custom domain
-- Drag & drop builder
+(Tetap sesuai blueprint — sebagian MVP sudah jalan: auth, landing, super admin,
+loading/error, sidebar. Sisa MVP: dashboard customer, /[slug], tema, lagu,
+RSVP, upload, expired.)
 
 
 16. PERTIMBANGAN TEKNIS PENTING
@@ -542,13 +419,12 @@ Fase 3 - Scale (2-3 bulan):
 3. KEAMANAN:
    - Hash password dengan bcrypt
    - Validasi input dengan Zod
-   - Middleware untuk proteksi route
+   - Proteksi route via proxy.ts + session guard di API
    - Rate limiting untuk API
-   - CORS configuration
    - Environment variables untuk semua secret
 
 4. SCALABILITY:
-   - Database indexing (slug, email)
+   - Database indexing (username, slug)
    - Pagination untuk daftar user & RSVP
    - Optimasi query (jangan n+1 problem)
    - Serverless siap untuk scale otomatis (Vercel)
@@ -569,8 +445,8 @@ Catatan: Dokumentasi ini adalah blueprint awal. Detail teknis dan implementasi
 akan disesuaikan selama proses pengembangan. Semua keputusan dapat berubah
 sesuai kebutuhan dan feedback dari customer.
 
-Versi: 1.1
-Tanggal: 14 Juli 2026
-Status: Updated - Rabiku.com
-
+Versi: 1.2
+Tanggal: 26 Desember 2026
+Status: Updated - Sinkron dengan perubahan role, login username, DB MariaDB,
+        proxy.ts, dan implementasi UI (sidebar/loading/error/under-construction)
 ================================================================================
