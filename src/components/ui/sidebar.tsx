@@ -113,7 +113,7 @@ export default function Sidebar({ role = "SUPER_ADMIN" }: SidebarProps) {
 
       {/* Badan biru: cuma pojok kanan atas yang bulat, nempel sampai bawah */}
       <nav className="flex-1 overflow-y-auto overflow-x-hidden rounded-tr-[60px] bg-rabiku-blue pb-6 pt-[clamp(72px,16vh,146px)]">
-        <ul className="space-y-2">
+        <ul className="space-y-1.5">
           {menus.map(({ href, label, icon: Icon }, index) => {
             /* Menu pertama (Dashboard) harus sama persis, sisanya termasuk sub-halaman */
             const active =
@@ -127,16 +127,16 @@ export default function Sidebar({ role = "SUPER_ADMIN" }: SidebarProps) {
                   title={collapsed ? label : undefined}
                   aria-label={label}
                   aria-current={active ? "page" : undefined}
-                  className={`relative ml-4.5 flex h-16 items-center gap-5 rounded-l-full pl-6.5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rabiku-pink ${
+                  className={`relative ml-4.5 flex h-14 items-center gap-4 rounded-l-full pl-5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rabiku-pink ${
                     active
                       ? "bg-white font-bold text-rabiku-blue"
                       : "font-medium text-white/80 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   {active && <Curve position="top" />}
-                  <Icon size={32} strokeWidth={1.5} className="shrink-0" />
+                  <Icon size={24} strokeWidth={1.5} className="shrink-0" />
                   {!collapsed && (
-                    <span className="whitespace-nowrap text-lg">{label}</span>
+                    <span className="whitespace-nowrap text-base">{label}</span>
                   )}
                   {active && <Curve position="bottom" />}
                 </Link>
