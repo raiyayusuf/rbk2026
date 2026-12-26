@@ -5,10 +5,10 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
 import { Users, Globe, Clock, Wallet, Plus } from "lucide-react";
 import Loading from "@/components/ui/loading";
+import AddCustomerModal from "@/components/modals/add-customer-modal";
 
 /* ============================================
    TYPES
@@ -101,12 +101,18 @@ export default function SuperAdminPage() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [failed, setFailed] = useState(false);
 
-  useEffect(() => {
+  const [open, setOpen] = useState(false);
+
+  const fetchStats = useCallback(() => {
     fetch("/api/admin/stats")
       .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
       .then(setStats)
       .catch(() => setFailed(true));
   }, []);
+
+  useEffect(() => {
+    fetchStats();
+  }, [fetchStats]);
 
   if (failed)
     return (
@@ -132,12 +138,12 @@ export default function SuperAdminPage() {
       {/* Page Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-        <Link
-          href="/super-admin/customers"
+        <button
+          onClick={() => setOpen(true)}
           className="flex items-center gap-2 rounded-xl bg-rabiku-blue px-4 py-2.5 text-sm font-semibold text-white hover:bg-rabiku-blue-dark"
         >
           <Plus size={18} /> Tambah Customer
-        </Link>
+        </button>
       </div>
 
       {/* Stats Cards */}
@@ -168,6 +174,13 @@ export default function SuperAdminPage() {
           empty="Belum ada customer"
         />
       </div>
+
+      {open && (
+        <AddCustomerModal
+          onClose={() => setOpen(false)}
+          onCreated={fetchStats}
+        />
+      )}
     </div>
   );
 }

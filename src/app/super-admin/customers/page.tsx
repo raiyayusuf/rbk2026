@@ -6,7 +6,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Users, Plus, X, Loader2 } from "lucide-react";
+import { Users, Plus, Loader2 } from "lucide-react";
+import AddCustomerModal from "@/components/modals/add-customer-modal";
 
 /* ============================================
    TYPES & CONSTANTS
@@ -19,14 +20,6 @@ interface Customer {
   createdAt: string;
 }
 
-const emptyForm = { name: "", username: "", password: "" };
-
-const fields = [
-  { key: "name", label: "Nama", placeholder: "Yusuf Priatmojo" },
-  { key: "username", label: "Username", placeholder: "yusuf" },
-  { key: "password", label: "Password", placeholder: "Minimal 4 karakter" },
-] as const;
-
 const card =
   "bg-white rounded-2xl border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.08)]";
 
@@ -37,9 +30,6 @@ export default function SuperAdminCustomersPage() {
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
-  const [form, setForm] = useState(emptyForm);
-  const [error, setError] = useState("");
-  const [submitting, setSubmitting] = useState(false);
   const [listError, setListError] = useState(false);
 
   /* Fetch customer list */
@@ -59,38 +49,6 @@ export default function SuperAdminCustomersPage() {
   useEffect(() => {
     fetchCustomers();
   }, [fetchCustomers]);
-
-  const closeModal = () => {
-    if (submitting) return;
-    setOpen(false);
-    setForm(emptyForm);
-    setError("");
-  };
-
-  /* Create customer */
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-    setSubmitting(true);
-
-    try {
-      const res = await fetch("/api/admin/users", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      const data = await res.json();
-      if (!res.ok) return setError(data.error || "Gagal membuat customer");
-
-      await fetchCustomers();
-      setOpen(false);
-      setForm(emptyForm);
-    } catch {
-      setError("Terjadi kesalahan. Silakan coba lagi.");
-    } finally {
-      setSubmitting(false);
-    }
-  };
 
   return (
     <div className="space-y-6">
@@ -163,66 +121,11 @@ export default function SuperAdminCustomersPage() {
         )}
       </div>
 
-      {/* Modal Create Customer */}
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div
-            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-            onClick={closeModal}
-          />
-          <form
-            onSubmit={handleSubmit}
-            className="relative w-full max-w-md space-y-4 rounded-2xl bg-white p-6 shadow-2xl"
-          >
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-bold text-gray-900">
-                Tambah Customer Baru
-              </h3>
-              <button
-                type="button"
-                onClick={closeModal}
-                aria-label="Tutup"
-                className="text-gray-400 hover:text-gray-600"
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            {error && (
-              <p className="rounded-xl bg-red-50 p-3 text-sm text-red-600">
-                {error}
-              </p>
-            )}
-
-            {fields.map(({ key, label, placeholder }) => (
-              <label
-                key={key}
-                className="block text-sm font-medium text-gray-700"
-              >
-                {label}
-                <input
-                  type="text"
-                  value={form[key]}
-                  onChange={(e) => setForm({ ...form, [key]: e.target.value })}
-                  placeholder={placeholder}
-                  minLength={key === "password" ? 4 : undefined}
-                  required
-                  disabled={submitting}
-                  className="mt-1.5 w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm outline-none focus:border-rabiku-blue focus:ring-2 focus:ring-rabiku-blue/20"
-                />
-              </label>
-            ))}
-
-            <button
-              type="submit"
-              disabled={submitting}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-rabiku-blue py-2.5 font-semibold text-white hover:bg-rabiku-blue-dark disabled:opacity-50"
-            >
-              {submitting && <Loader2 className="animate-spin" size={18} />}
-              {submitting ? "Menyimpan..." : "Buat Akun"}
-            </button>
-          </form>
-        </div>
+        <AddCustomerModal
+          onClose={() => setOpen(false)}
+          onCreated={fetchCustomers}
+        />
       )}
     </div>
   );
