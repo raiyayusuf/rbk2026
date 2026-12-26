@@ -3,28 +3,12 @@
    SEED SUPER ADMIN & CUSTOMER - RABIKU.COM
    ============================================ */
 
-import { PrismaClient } from "../src/generated/prisma/client";
-import { PrismaMariaDb } from "@prisma/adapter-mariadb";
-import bcrypt from "bcryptjs";
 import "dotenv/config";
+import bcrypt from "bcryptjs";
+import { PrismaClient } from "../src/generated/prisma/client";
+import { createAdapter, isLocalDb } from "../src/lib/db-adapter";
 
-/* ============================================
-   DATABASE CONNECTION
-   ============================================ */
-const url =
-  process.env.DATABASE_URL ?? "mysql://root:@localhost:3306/rabiku_db";
-const { hostname, port, username, password, pathname } = new URL(url);
-
-const adapter = new PrismaMariaDb({
-  host: hostname,
-  port: Number(port || 3306),
-  user: decodeURIComponent(username),
-  password: decodeURIComponent(password),
-  database: pathname.replace(/^\//, ""),
-  connectionLimit: 5,
-});
-
-const prisma = new PrismaClient({ adapter });
+const prisma = new PrismaClient({ adapter: createAdapter() });
 
 /* ============================================
    MIGRATION SEEDING
@@ -32,33 +16,40 @@ const prisma = new PrismaClient({ adapter });
 async function main() {
   console.log("🌱 Seeding...");
 
+  /* Password wajib untuk database online */
+  const password =
+    process.env.SEED_ADMIN_PASSWORD ?? (isLocalDb ? "admin123" : "");
+  if (!isLocalDb && password.length < 10) {
+    throw new Error("Set SEED_ADMIN_PASSWORD minimal 10 karakter");
+  }
+
   /* Super Admin */
-  const adminPassword = await bcrypt.hash("admin123", 10);
   const admin = await prisma.user.upsert({
     where: { username: "admin" },
     update: {},
     create: {
       username: "admin",
-      password: adminPassword,
+      password: await bcrypt.hash(password, 10),
       name: "Super Admin",
       role: "SUPER_ADMIN",
     },
   });
   console.log("✅ Super Admin:", admin.username);
 
-  /* Dummy Customer */
-  const customerPassword = await bcrypt.hash("1234", 10);
-  const customer = await prisma.user.upsert({
-    where: { username: "yusuf" },
-    update: { role: "USER" },
-    create: {
-      username: "yusuf",
-      password: customerPassword,
-      name: "Yusuf",
-      role: "USER",
-    },
-  });
-  console.log("✅ Customer:", customer.username);
+  /* Customer dummy hanya lokal */
+  if (isLocalDb) {
+    const customer = await prisma.user.upsert({
+      where: { username: "yusuf" },
+      update: { role: "USER" },
+      create: {
+        username: "yusuf",
+        password: await bcrypt.hash("1234", 10),
+        name: "Yusuf",
+        role: "USER",
+      },
+    });
+    console.log("✅ Customer:", customer.username);
+  }
 
   console.log("🌱 Done!");
 }
