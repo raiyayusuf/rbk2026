@@ -104,7 +104,7 @@ export default function Sidebar({ role = "SUPER_ADMIN" }: SidebarProps) {
             className={
               collapsed
                 ? "h-auto w-10 object-contain"
-                : "h-auto w-36 object-contain"
+                : "h-auto w-32 object-contain"
             }
             priority
           />
@@ -112,7 +112,7 @@ export default function Sidebar({ role = "SUPER_ADMIN" }: SidebarProps) {
       </div>
 
       {/* Badan biru: cuma pojok kanan atas yang bulat, nempel sampai bawah */}
-      <nav className="flex-1 overflow-y-auto overflow-x-hidden rounded-tr-[60px] bg-rabiku-blue pb-6 pt-[clamp(72px,16vh,146px)]">
+      <nav className="flex-1 overflow-y-auto overflow-x-hidden rounded-tr-[60px] bg-rabiku-blue pb-6 pt-[clamp(72px,16vh,346px)]">
         <ul className="space-y-1.5">
           {menus.map(({ href, label, icon: Icon }, index) => {
             /* Menu pertama (Dashboard) harus sama persis, sisanya termasuk sub-halaman */
