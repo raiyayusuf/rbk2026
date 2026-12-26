@@ -107,3 +107,9 @@ Thumbs.db
 *.temp
 tmp/
 temp/
+
+
+# ============================================
+# DATABASE BACKUP (BERISI DATA AKUN)
+# ============================================
+backup*.sql

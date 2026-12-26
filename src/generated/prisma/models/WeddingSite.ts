@@ -329,18 +329,18 @@ export type WeddingSiteGroupByOutputType = {
   id: string
   userId: string
   slug: string
-  groomName: string
-  brideName: string
-  groomFullName: string
-  brideFullName: string
-  groomParents: string
-  brideParents: string
+  groomName: string | null
+  brideName: string | null
+  groomFullName: string | null
+  brideFullName: string | null
+  groomParents: string | null
+  brideParents: string | null
   groomInstagram: string | null
   brideInstagram: string | null
-  weddingDate: Date
-  weddingTime: string
-  venueName: string
-  venueAddress: string
+  weddingDate: Date | null
+  weddingTime: string | null
+  venueName: string | null
+  venueAddress: string | null
   coverImage: string | null
   quote: string | null
   loveStory: string | null
@@ -384,18 +384,18 @@ export type WeddingSiteWhereInput = {
   id?: Prisma.StringFilter<"WeddingSite"> | string
   userId?: Prisma.StringFilter<"WeddingSite"> | string
   slug?: Prisma.StringFilter<"WeddingSite"> | string
-  groomName?: Prisma.StringFilter<"WeddingSite"> | string
-  brideName?: Prisma.StringFilter<"WeddingSite"> | string
-  groomFullName?: Prisma.StringFilter<"WeddingSite"> | string
-  brideFullName?: Prisma.StringFilter<"WeddingSite"> | string
-  groomParents?: Prisma.StringFilter<"WeddingSite"> | string
-  brideParents?: Prisma.StringFilter<"WeddingSite"> | string
+  groomName?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
+  brideName?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
+  groomFullName?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
+  brideFullName?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
+  groomParents?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
+  brideParents?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
   groomInstagram?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
   brideInstagram?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
-  weddingDate?: Prisma.DateTimeFilter<"WeddingSite"> | Date | string
-  weddingTime?: Prisma.StringFilter<"WeddingSite"> | string
-  venueName?: Prisma.StringFilter<"WeddingSite"> | string
-  venueAddress?: Prisma.StringFilter<"WeddingSite"> | string
+  weddingDate?: Prisma.DateTimeNullableFilter<"WeddingSite"> | Date | string | null
+  weddingTime?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
+  venueName?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
+  venueAddress?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
   coverImage?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
   quote?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
   loveStory?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
@@ -417,18 +417,18 @@ export type WeddingSiteOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   slug?: Prisma.SortOrder
-  groomName?: Prisma.SortOrder
-  brideName?: Prisma.SortOrder
-  groomFullName?: Prisma.SortOrder
-  brideFullName?: Prisma.SortOrder
-  groomParents?: Prisma.SortOrder
-  brideParents?: Prisma.SortOrder
+  groomName?: Prisma.SortOrderInput | Prisma.SortOrder
+  brideName?: Prisma.SortOrderInput | Prisma.SortOrder
+  groomFullName?: Prisma.SortOrderInput | Prisma.SortOrder
+  brideFullName?: Prisma.SortOrderInput | Prisma.SortOrder
+  groomParents?: Prisma.SortOrderInput | Prisma.SortOrder
+  brideParents?: Prisma.SortOrderInput | Prisma.SortOrder
   groomInstagram?: Prisma.SortOrderInput | Prisma.SortOrder
   brideInstagram?: Prisma.SortOrderInput | Prisma.SortOrder
-  weddingDate?: Prisma.SortOrder
-  weddingTime?: Prisma.SortOrder
-  venueName?: Prisma.SortOrder
-  venueAddress?: Prisma.SortOrder
+  weddingDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  weddingTime?: Prisma.SortOrderInput | Prisma.SortOrder
+  venueName?: Prisma.SortOrderInput | Prisma.SortOrder
+  venueAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   coverImage?: Prisma.SortOrderInput | Prisma.SortOrder
   quote?: Prisma.SortOrderInput | Prisma.SortOrder
   loveStory?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -454,18 +454,18 @@ export type WeddingSiteWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.WeddingSiteWhereInput | Prisma.WeddingSiteWhereInput[]
   OR?: Prisma.WeddingSiteWhereInput[]
   NOT?: Prisma.WeddingSiteWhereInput | Prisma.WeddingSiteWhereInput[]
-  groomName?: Prisma.StringFilter<"WeddingSite"> | string
-  brideName?: Prisma.StringFilter<"WeddingSite"> | string
-  groomFullName?: Prisma.StringFilter<"WeddingSite"> | string
-  brideFullName?: Prisma.StringFilter<"WeddingSite"> | string
-  groomParents?: Prisma.StringFilter<"WeddingSite"> | string
-  brideParents?: Prisma.StringFilter<"WeddingSite"> | string
+  groomName?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
+  brideName?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
+  groomFullName?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
+  brideFullName?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
+  groomParents?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
+  brideParents?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
   groomInstagram?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
   brideInstagram?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
-  weddingDate?: Prisma.DateTimeFilter<"WeddingSite"> | Date | string
-  weddingTime?: Prisma.StringFilter<"WeddingSite"> | string
-  venueName?: Prisma.StringFilter<"WeddingSite"> | string
-  venueAddress?: Prisma.StringFilter<"WeddingSite"> | string
+  weddingDate?: Prisma.DateTimeNullableFilter<"WeddingSite"> | Date | string | null
+  weddingTime?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
+  venueName?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
+  venueAddress?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
   coverImage?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
   quote?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
   loveStory?: Prisma.StringNullableFilter<"WeddingSite"> | string | null
@@ -487,18 +487,18 @@ export type WeddingSiteOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   slug?: Prisma.SortOrder
-  groomName?: Prisma.SortOrder
-  brideName?: Prisma.SortOrder
-  groomFullName?: Prisma.SortOrder
-  brideFullName?: Prisma.SortOrder
-  groomParents?: Prisma.SortOrder
-  brideParents?: Prisma.SortOrder
+  groomName?: Prisma.SortOrderInput | Prisma.SortOrder
+  brideName?: Prisma.SortOrderInput | Prisma.SortOrder
+  groomFullName?: Prisma.SortOrderInput | Prisma.SortOrder
+  brideFullName?: Prisma.SortOrderInput | Prisma.SortOrder
+  groomParents?: Prisma.SortOrderInput | Prisma.SortOrder
+  brideParents?: Prisma.SortOrderInput | Prisma.SortOrder
   groomInstagram?: Prisma.SortOrderInput | Prisma.SortOrder
   brideInstagram?: Prisma.SortOrderInput | Prisma.SortOrder
-  weddingDate?: Prisma.SortOrder
-  weddingTime?: Prisma.SortOrder
-  venueName?: Prisma.SortOrder
-  venueAddress?: Prisma.SortOrder
+  weddingDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  weddingTime?: Prisma.SortOrderInput | Prisma.SortOrder
+  venueName?: Prisma.SortOrderInput | Prisma.SortOrder
+  venueAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   coverImage?: Prisma.SortOrderInput | Prisma.SortOrder
   quote?: Prisma.SortOrderInput | Prisma.SortOrder
   loveStory?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -527,18 +527,18 @@ export type WeddingSiteScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"WeddingSite"> | string
   userId?: Prisma.StringWithAggregatesFilter<"WeddingSite"> | string
   slug?: Prisma.StringWithAggregatesFilter<"WeddingSite"> | string
-  groomName?: Prisma.StringWithAggregatesFilter<"WeddingSite"> | string
-  brideName?: Prisma.StringWithAggregatesFilter<"WeddingSite"> | string
-  groomFullName?: Prisma.StringWithAggregatesFilter<"WeddingSite"> | string
-  brideFullName?: Prisma.StringWithAggregatesFilter<"WeddingSite"> | string
-  groomParents?: Prisma.StringWithAggregatesFilter<"WeddingSite"> | string
-  brideParents?: Prisma.StringWithAggregatesFilter<"WeddingSite"> | string
+  groomName?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
+  brideName?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
+  groomFullName?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
+  brideFullName?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
+  groomParents?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
+  brideParents?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
   groomInstagram?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
   brideInstagram?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
-  weddingDate?: Prisma.DateTimeWithAggregatesFilter<"WeddingSite"> | Date | string
-  weddingTime?: Prisma.StringWithAggregatesFilter<"WeddingSite"> | string
-  venueName?: Prisma.StringWithAggregatesFilter<"WeddingSite"> | string
-  venueAddress?: Prisma.StringWithAggregatesFilter<"WeddingSite"> | string
+  weddingDate?: Prisma.DateTimeNullableWithAggregatesFilter<"WeddingSite"> | Date | string | null
+  weddingTime?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
+  venueName?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
+  venueAddress?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
   coverImage?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
   quote?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
   loveStory?: Prisma.StringNullableWithAggregatesFilter<"WeddingSite"> | string | null
@@ -558,18 +558,18 @@ export type WeddingSiteScalarWhereWithAggregatesInput = {
 export type WeddingSiteCreateInput = {
   id?: string
   slug: string
-  groomName: string
-  brideName: string
-  groomFullName: string
-  brideFullName: string
-  groomParents: string
-  brideParents: string
+  groomName?: string | null
+  brideName?: string | null
+  groomFullName?: string | null
+  brideFullName?: string | null
+  groomParents?: string | null
+  brideParents?: string | null
   groomInstagram?: string | null
   brideInstagram?: string | null
-  weddingDate: Date | string
-  weddingTime: string
-  venueName: string
-  venueAddress: string
+  weddingDate?: Date | string | null
+  weddingTime?: string | null
+  venueName?: string | null
+  venueAddress?: string | null
   coverImage?: string | null
   quote?: string | null
   loveStory?: string | null
@@ -591,18 +591,18 @@ export type WeddingSiteUncheckedCreateInput = {
   id?: string
   userId: string
   slug: string
-  groomName: string
-  brideName: string
-  groomFullName: string
-  brideFullName: string
-  groomParents: string
-  brideParents: string
+  groomName?: string | null
+  brideName?: string | null
+  groomFullName?: string | null
+  brideFullName?: string | null
+  groomParents?: string | null
+  brideParents?: string | null
   groomInstagram?: string | null
   brideInstagram?: string | null
-  weddingDate: Date | string
-  weddingTime: string
-  venueName: string
-  venueAddress: string
+  weddingDate?: Date | string | null
+  weddingTime?: string | null
+  venueName?: string | null
+  venueAddress?: string | null
   coverImage?: string | null
   quote?: string | null
   loveStory?: string | null
@@ -622,18 +622,18 @@ export type WeddingSiteUncheckedCreateInput = {
 export type WeddingSiteUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  groomName?: Prisma.StringFieldUpdateOperationsInput | string
-  brideName?: Prisma.StringFieldUpdateOperationsInput | string
-  groomFullName?: Prisma.StringFieldUpdateOperationsInput | string
-  brideFullName?: Prisma.StringFieldUpdateOperationsInput | string
-  groomParents?: Prisma.StringFieldUpdateOperationsInput | string
-  brideParents?: Prisma.StringFieldUpdateOperationsInput | string
+  groomName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brideName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groomFullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brideFullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groomParents?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brideParents?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   groomInstagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brideInstagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  weddingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  weddingTime?: Prisma.StringFieldUpdateOperationsInput | string
-  venueName?: Prisma.StringFieldUpdateOperationsInput | string
-  venueAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  weddingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weddingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   loveStory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -655,18 +655,18 @@ export type WeddingSiteUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  groomName?: Prisma.StringFieldUpdateOperationsInput | string
-  brideName?: Prisma.StringFieldUpdateOperationsInput | string
-  groomFullName?: Prisma.StringFieldUpdateOperationsInput | string
-  brideFullName?: Prisma.StringFieldUpdateOperationsInput | string
-  groomParents?: Prisma.StringFieldUpdateOperationsInput | string
-  brideParents?: Prisma.StringFieldUpdateOperationsInput | string
+  groomName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brideName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groomFullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brideFullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groomParents?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brideParents?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   groomInstagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brideInstagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  weddingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  weddingTime?: Prisma.StringFieldUpdateOperationsInput | string
-  venueName?: Prisma.StringFieldUpdateOperationsInput | string
-  venueAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  weddingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weddingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   loveStory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -687,18 +687,18 @@ export type WeddingSiteCreateManyInput = {
   id?: string
   userId: string
   slug: string
-  groomName: string
-  brideName: string
-  groomFullName: string
-  brideFullName: string
-  groomParents: string
-  brideParents: string
+  groomName?: string | null
+  brideName?: string | null
+  groomFullName?: string | null
+  brideFullName?: string | null
+  groomParents?: string | null
+  brideParents?: string | null
   groomInstagram?: string | null
   brideInstagram?: string | null
-  weddingDate: Date | string
-  weddingTime: string
-  venueName: string
-  venueAddress: string
+  weddingDate?: Date | string | null
+  weddingTime?: string | null
+  venueName?: string | null
+  venueAddress?: string | null
   coverImage?: string | null
   quote?: string | null
   loveStory?: string | null
@@ -718,18 +718,18 @@ export type WeddingSiteCreateManyInput = {
 export type WeddingSiteUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  groomName?: Prisma.StringFieldUpdateOperationsInput | string
-  brideName?: Prisma.StringFieldUpdateOperationsInput | string
-  groomFullName?: Prisma.StringFieldUpdateOperationsInput | string
-  brideFullName?: Prisma.StringFieldUpdateOperationsInput | string
-  groomParents?: Prisma.StringFieldUpdateOperationsInput | string
-  brideParents?: Prisma.StringFieldUpdateOperationsInput | string
+  groomName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brideName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groomFullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brideFullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groomParents?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brideParents?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   groomInstagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brideInstagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  weddingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  weddingTime?: Prisma.StringFieldUpdateOperationsInput | string
-  venueName?: Prisma.StringFieldUpdateOperationsInput | string
-  venueAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  weddingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weddingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   loveStory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -750,18 +750,18 @@ export type WeddingSiteUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  groomName?: Prisma.StringFieldUpdateOperationsInput | string
-  brideName?: Prisma.StringFieldUpdateOperationsInput | string
-  groomFullName?: Prisma.StringFieldUpdateOperationsInput | string
-  brideFullName?: Prisma.StringFieldUpdateOperationsInput | string
-  groomParents?: Prisma.StringFieldUpdateOperationsInput | string
-  brideParents?: Prisma.StringFieldUpdateOperationsInput | string
+  groomName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brideName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groomFullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brideFullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groomParents?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brideParents?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   groomInstagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brideInstagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  weddingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  weddingTime?: Prisma.StringFieldUpdateOperationsInput | string
-  venueName?: Prisma.StringFieldUpdateOperationsInput | string
-  venueAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  weddingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weddingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   loveStory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -925,16 +925,12 @@ export type WeddingSiteUncheckedUpdateOneWithoutUserNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.WeddingSiteUpdateToOneWithWhereWithoutUserInput, Prisma.WeddingSiteUpdateWithoutUserInput>, Prisma.WeddingSiteUncheckedUpdateWithoutUserInput>
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
 }
 
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
-}
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
 }
 
 export type IntFieldUpdateOperationsInput = {
@@ -948,18 +944,18 @@ export type IntFieldUpdateOperationsInput = {
 export type WeddingSiteCreateWithoutUserInput = {
   id?: string
   slug: string
-  groomName: string
-  brideName: string
-  groomFullName: string
-  brideFullName: string
-  groomParents: string
-  brideParents: string
+  groomName?: string | null
+  brideName?: string | null
+  groomFullName?: string | null
+  brideFullName?: string | null
+  groomParents?: string | null
+  brideParents?: string | null
   groomInstagram?: string | null
   brideInstagram?: string | null
-  weddingDate: Date | string
-  weddingTime: string
-  venueName: string
-  venueAddress: string
+  weddingDate?: Date | string | null
+  weddingTime?: string | null
+  venueName?: string | null
+  venueAddress?: string | null
   coverImage?: string | null
   quote?: string | null
   loveStory?: string | null
@@ -979,18 +975,18 @@ export type WeddingSiteCreateWithoutUserInput = {
 export type WeddingSiteUncheckedCreateWithoutUserInput = {
   id?: string
   slug: string
-  groomName: string
-  brideName: string
-  groomFullName: string
-  brideFullName: string
-  groomParents: string
-  brideParents: string
+  groomName?: string | null
+  brideName?: string | null
+  groomFullName?: string | null
+  brideFullName?: string | null
+  groomParents?: string | null
+  brideParents?: string | null
   groomInstagram?: string | null
   brideInstagram?: string | null
-  weddingDate: Date | string
-  weddingTime: string
-  venueName: string
-  venueAddress: string
+  weddingDate?: Date | string | null
+  weddingTime?: string | null
+  venueName?: string | null
+  venueAddress?: string | null
   coverImage?: string | null
   quote?: string | null
   loveStory?: string | null
@@ -1026,18 +1022,18 @@ export type WeddingSiteUpdateToOneWithWhereWithoutUserInput = {
 export type WeddingSiteUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  groomName?: Prisma.StringFieldUpdateOperationsInput | string
-  brideName?: Prisma.StringFieldUpdateOperationsInput | string
-  groomFullName?: Prisma.StringFieldUpdateOperationsInput | string
-  brideFullName?: Prisma.StringFieldUpdateOperationsInput | string
-  groomParents?: Prisma.StringFieldUpdateOperationsInput | string
-  brideParents?: Prisma.StringFieldUpdateOperationsInput | string
+  groomName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brideName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groomFullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brideFullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groomParents?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brideParents?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   groomInstagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brideInstagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  weddingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  weddingTime?: Prisma.StringFieldUpdateOperationsInput | string
-  venueName?: Prisma.StringFieldUpdateOperationsInput | string
-  venueAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  weddingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weddingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   loveStory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1057,18 +1053,18 @@ export type WeddingSiteUpdateWithoutUserInput = {
 export type WeddingSiteUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  groomName?: Prisma.StringFieldUpdateOperationsInput | string
-  brideName?: Prisma.StringFieldUpdateOperationsInput | string
-  groomFullName?: Prisma.StringFieldUpdateOperationsInput | string
-  brideFullName?: Prisma.StringFieldUpdateOperationsInput | string
-  groomParents?: Prisma.StringFieldUpdateOperationsInput | string
-  brideParents?: Prisma.StringFieldUpdateOperationsInput | string
+  groomName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brideName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groomFullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brideFullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groomParents?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brideParents?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   groomInstagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brideInstagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  weddingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  weddingTime?: Prisma.StringFieldUpdateOperationsInput | string
-  venueName?: Prisma.StringFieldUpdateOperationsInput | string
-  venueAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  weddingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  weddingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   loveStory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1168,18 +1164,18 @@ export type $WeddingSitePayload<ExtArgs extends runtime.Types.Extensions.Interna
     id: string
     userId: string
     slug: string
-    groomName: string
-    brideName: string
-    groomFullName: string
-    brideFullName: string
-    groomParents: string
-    brideParents: string
+    groomName: string | null
+    brideName: string | null
+    groomFullName: string | null
+    brideFullName: string | null
+    groomParents: string | null
+    brideParents: string | null
     groomInstagram: string | null
     brideInstagram: string | null
-    weddingDate: Date
-    weddingTime: string
-    venueName: string
-    venueAddress: string
+    weddingDate: Date | null
+    weddingTime: string | null
+    venueName: string | null
+    venueAddress: string | null
     coverImage: string | null
     quote: string | null
     loveStory: string | null

@@ -55,3 +55,10 @@ export type User = Prisma.UserModel
  * ============================================
  */
 export type WeddingSite = Prisma.WeddingSiteModel
+/**
+ * Model Payment
+ * ============================================
+ * PAYMENT
+ * ============================================
+ */
+export type Payment = Prisma.PaymentModel

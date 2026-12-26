@@ -15,10 +15,12 @@ model User {
   username    String       @unique
   password    String
   name        String
+  phone       String?
   role        Role         @default(USER)
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
   weddingSite WeddingSite?
+  payments    Payment[]
 
   @@map("users")
 }
@@ -30,18 +32,18 @@ model WeddingSite {
   id             String    @id @default(cuid())
   userId         String    @unique
   slug           String    @unique
-  groomName      String
-  brideName      String
-  groomFullName  String
-  brideFullName  String
-  groomParents   String
-  brideParents   String
+  groomName      String?
+  brideName      String?
+  groomFullName  String?
+  brideFullName  String?
+  groomParents   String?
+  brideParents   String?
   groomInstagram String?
   brideInstagram String?
-  weddingDate    DateTime
-  weddingTime    String
-  venueName      String
-  venueAddress   String
+  weddingDate    DateTime?
+  weddingTime    String?
+  venueName      String?
+  venueAddress   String?
   coverImage     String?   @db.Text
   quote          String?   @db.Text
   loveStory      String?   @db.Text
@@ -61,7 +63,28 @@ model WeddingSite {
   @@map("wedding_sites")
 }
 
+/// ============================================
+///    PAYMENT
+///    ============================================
+model Payment {
+  id        String        @id @default(cuid())
+  userId    String
+  amount    Int
+  method    String        @default("QRIS")
+  status    PaymentStatus @default(PENDING)
+  paidAt    DateTime?
+  createdAt DateTime      @default(now())
+  user      User          @relation(fields: [userId], references: [id])
+
+  @@map("payments")
+}
+
 enum Role {
   SUPER_ADMIN
   USER
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
 }
