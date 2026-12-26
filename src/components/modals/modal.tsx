@@ -32,19 +32,26 @@ export default function Modal({ title, onClose, children }: ModalProps) {
   return (
     <MotionConfig reducedMotion="user">
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-        {/* Overlay: fade in */}
+        {/* Overlay: fade masuk & keluar */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           className="absolute inset-0 bg-black/50 backdrop-blur-sm"
           onClick={onClose}
         />
 
-        {/* Konten modal: slide dari bawah */}
+        {/* Konten modal: slide naik & turun */}
         <motion.div
           initial={{ opacity: 0, y: 60, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{
+            opacity: 0,
+            y: 60,
+            scale: 0.96,
+            transition: { duration: 0.2, ease: "easeIn" },
+          }}
           transition={{ type: "spring", stiffness: 300, damping: 28 }}
           role="dialog"
           aria-modal="true"

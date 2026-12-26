@@ -6,8 +6,10 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Users, Plus, Loader2 } from "lucide-react";
+import { Users, Plus, Loader2, Trash2 } from "lucide-react";
+import { AnimatePresence } from "framer-motion";
 import AddCustomerModal from "@/components/modals/add-customer-modal";
+import DeleteCustomerModal from "@/components/modals/delete-customer-modal";
 
 /* ============================================
    TYPES & CONSTANTS
@@ -30,6 +32,7 @@ export default function SuperAdminCustomersPage() {
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
+  const [selected, setSelected] = useState<Customer | null>(null);
   const [listError, setListError] = useState(false);
 
   /* Fetch customer list */
@@ -88,7 +91,7 @@ export default function SuperAdminCustomersPage() {
           <table className="w-full text-left text-sm">
             <thead className="bg-gray-50 text-gray-600">
               <tr>
-                {["Nama", "Username", "Role", "Dibuat"].map((head) => (
+                {["Nama", "Username", "Role", "Dibuat", "Aksi"].map((head) => (
                   <th key={head} className="px-6 py-3 font-semibold">
                     {head}
                   </th>
@@ -114,6 +117,16 @@ export default function SuperAdminCustomersPage() {
                       year: "numeric",
                     })}
                   </td>
+                  <td className="px-6 py-4">
+                    <button
+                      onClick={() => setSelected(c)}
+                      aria-label={`Hapus ${c.name}`}
+                      title="Hapus"
+                      className="rounded-lg p-2 text-red-600 hover:bg-red-50"
+                    >
+                      <Trash2 size={18} />
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -121,12 +134,26 @@ export default function SuperAdminCustomersPage() {
         )}
       </div>
 
-      {open && (
-        <AddCustomerModal
-          onClose={() => setOpen(false)}
-          onCreated={fetchCustomers}
-        />
-      )}
+      <AnimatePresence>
+        {open && (
+          <AddCustomerModal
+            key="add"
+            onClose={() => setOpen(false)}
+            onCreated={fetchCustomers}
+          />
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {selected && (
+          <DeleteCustomerModal
+            key="delete"
+            customer={selected}
+            onClose={() => setSelected(null)}
+            onDeleted={fetchCustomers}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

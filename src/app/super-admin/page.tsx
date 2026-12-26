@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Users, Globe, Clock, Wallet, Plus } from "lucide-react";
 import Loading from "@/components/ui/loading";
+import { AnimatePresence } from "framer-motion";
 import AddCustomerModal from "@/components/modals/add-customer-modal";
 
 /* ============================================
@@ -175,12 +176,15 @@ export default function SuperAdminPage() {
         />
       </div>
 
-      {open && (
-        <AddCustomerModal
-          onClose={() => setOpen(false)}
-          onCreated={fetchStats}
-        />
-      )}
+      <AnimatePresence>
+        {open && (
+          <AddCustomerModal
+            key="add"
+            onClose={() => setOpen(false)}
+            onCreated={fetchStats}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
