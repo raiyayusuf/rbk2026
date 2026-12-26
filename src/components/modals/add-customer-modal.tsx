@@ -7,6 +7,7 @@
 
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
+import { toast } from "sonner";
 import Modal from "./modal";
 
 /* ============================================
@@ -53,6 +54,9 @@ export default function AddCustomerModal({
       const data = await res.json();
       if (!res.ok) return setError(data.error || "Gagal membuat customer");
 
+      toast.success("Customer berhasil dibuat", {
+        description: `${data.name} sudah bisa login.`,
+      });
       onCreated();
       onClose();
     } catch {

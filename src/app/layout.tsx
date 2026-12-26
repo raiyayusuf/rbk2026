@@ -11,6 +11,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { SessionProvider } from "@/components/providers/session-provider";
+import AppToaster from "@/components/ui/toaster";
 
 /* ============================================
    FONT CONFIGURATION
@@ -84,6 +85,8 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <SessionProvider>{children}</SessionProvider>
+        {/* Notifikasi global */}
+        <AppToaster />
       </body>
     </html>
   );
