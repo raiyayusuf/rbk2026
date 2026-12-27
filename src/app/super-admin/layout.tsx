@@ -26,7 +26,7 @@ export default function SuperAdminLayout({
         <Topbar />
 
         {/* Page Content */}
-        <main className="flex-1 px-8 pt-6 pb-12">{children}</main>
+        <main className="flex-1 px-6 pt-8 pb-12 lg:px-14">{children}</main>
       </div>
     </div>
   );

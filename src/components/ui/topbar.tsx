@@ -5,49 +5,45 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
-import { CircleUserRound } from "lucide-react";
-
-/* ============================================
-   HELPER FUNCTIONS
-   ============================================ */
-const getGreeting = () => {
-  const hour = new Date().getHours();
-  if (hour >= 4 && hour < 12) return "Good Morning!";
-  if (hour >= 12 && hour < 18) return "Good Afternoon!";
-  return "Good Evening!";
-};
+import { Bell, CircleUserRound, Search } from "lucide-react";
 
 /* ============================================
    MAIN COMPONENT
    ============================================ */
 export default function Topbar() {
   const { data: session } = useSession();
-  const [greeting, setGreeting] = useState("");
-
-  /* Sapaan diperbarui tiap menit */
-  useEffect(() => {
-    const update = () => setGreeting(getGreeting());
-    update();
-    const timer = setInterval(update, 60_000);
-    return () => clearInterval(timer);
-  }, []);
 
   return (
-    <header className="sticky top-0 z-10 ml-8 flex h-22 shrink-0 items-center justify-between gap-4 rounded-bl-[48px] bg-rabiku-blue pl-6 pr-14 text-white">
-      {/* Sapaan */}
-      <div className="min-w-0">
-        <p className="min-h-8 truncate text-2xl font-bold">{greeting}</p>
-        <p className="truncate text-sm text-white/90">Selamat Datang Admin</p>
-      </div>
+    <header className="sticky top-0 z-10 ml-2 flex h-22 shrink-0 items-center justify-between gap-4 rounded-bl-[48px] bg-rabiku-blue pl-4 pr-6 text-white lg:ml-4 lg:pl-10 lg:pr-14">
+      {/* Search bar glass */}
+      <label className="flex h-11 w-full max-w-lg items-center gap-3 rounded-full border border-white/30 bg-white/15 px-4 backdrop-blur-md focus-within:bg-white/25">
+        <Search size={20} className="shrink-0" />
+        <input
+          type="search"
+          placeholder="Search"
+          aria-label="Search"
+          className="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-white/70"
+        />
+      </label>
 
-      {/* Profil */}
-      <div className="flex shrink-0 items-center gap-3">
-        <CircleUserRound size={36} strokeWidth={1.5} />
-        <span className="text-sm font-semibold">
-          {session?.user?.name || "Super Admin"}
-        </span>
+      <div className="flex shrink-0 items-center gap-6">
+        {/* Notifikasi */}
+        <button
+          type="button"
+          aria-label="Notifikasi"
+          className="cursor-pointer rounded-full p-2 hover:bg-white/15"
+        >
+          <Bell size={22} strokeWidth={1.5} />
+        </button>
+
+        {/* Profil */}
+        <div className="flex items-center gap-3">
+          <CircleUserRound size={36} strokeWidth={1.5} />
+          <span className="text-sm font-semibold">
+            {session?.user?.name || "Super Admin"}
+          </span>
+        </div>
       </div>
     </header>
   );

@@ -8,6 +8,7 @@
 import { ReactNode, useCallback, useEffect, useState } from "react";
 import { Users, Globe, Clock, Wallet, Plus } from "lucide-react";
 import Loading from "@/components/ui/loading";
+import Greeting from "@/components/ui/greeting";
 import { AnimatePresence } from "framer-motion";
 import AddCustomerModal from "@/components/modals/add-customer-modal";
 
@@ -141,6 +142,9 @@ export default function SuperAdminPage() {
 
   return (
     <div className="space-y-6">
+      {/* Sapaan & tanggal */}
+      <Greeting />
+
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {cards.map(({ label, value, icon: Icon }) => (
