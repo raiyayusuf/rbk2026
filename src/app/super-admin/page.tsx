@@ -5,7 +5,7 @@
 
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { ReactNode, useCallback, useEffect, useState } from "react";
 import { Users, Globe, Clock, Wallet, Plus } from "lucide-react";
 import Loading from "@/components/ui/loading";
 import { AnimatePresence } from "framer-motion";
@@ -57,13 +57,18 @@ const CustomerList = ({
   title,
   data,
   empty,
+  action,
 }: {
   title: string;
   data: Customer[];
   empty: string;
+  action?: ReactNode;
 }) => (
   <section className={`${card} p-6`}>
-    <h2 className="text-lg font-bold text-gray-900 mb-2">{title}</h2>
+    <div className="mb-2 flex min-h-10 items-center justify-between gap-3">
+      <h2 className="text-lg font-bold text-gray-900">{title}</h2>
+      {action}
+    </div>
     {data.length === 0 ? (
       <p className="py-8 text-center text-sm text-gray-400">{empty}</p>
     ) : (
@@ -136,17 +141,6 @@ export default function SuperAdminPage() {
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-        <button
-          onClick={() => setOpen(true)}
-          className="flex items-center gap-2 rounded-xl bg-rabiku-blue px-4 py-2.5 text-sm font-semibold text-white hover:bg-rabiku-blue-dark"
-        >
-          <Plus size={18} /> Tambah Customer
-        </button>
-      </div>
-
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {cards.map(({ label, value, icon: Icon }) => (
@@ -173,6 +167,14 @@ export default function SuperAdminPage() {
           title="Customer Terbaru"
           data={stats.latest}
           empty="Belum ada customer"
+          action={
+            <button
+              onClick={() => setOpen(true)}
+              className="flex shrink-0 items-center gap-2 rounded-xl bg-rabiku-blue px-4 py-2 text-sm font-semibold text-white hover:bg-rabiku-blue-dark"
+            >
+              <Plus size={18} /> Tambah Customer
+            </button>
+          }
         />
       </div>
 

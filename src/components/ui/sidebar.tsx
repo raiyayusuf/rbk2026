@@ -9,7 +9,15 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { House, CircleUserRound, Palette, Music, Settings } from "lucide-react";
+import { signOut } from "next-auth/react";
+import {
+  House,
+  CircleUserRound,
+  Palette,
+  Music,
+  Settings,
+  LogOut,
+} from "lucide-react";
 
 /* ============================================
    MENU CONFIG
@@ -112,7 +120,7 @@ export default function Sidebar({ role = "SUPER_ADMIN" }: SidebarProps) {
       </div>
 
       {/* Badan biru: cuma pojok kanan atas yang bulat, nempel sampai bawah */}
-      <nav className="flex-1 overflow-y-auto overflow-x-hidden rounded-tr-[60px] bg-rabiku-blue pb-6 pt-[clamp(72px,16vh,346px)]">
+      <nav className="flex flex-1 flex-col overflow-y-auto overflow-x-hidden rounded-tr-[60px] bg-rabiku-blue pb-6 pt-[clamp(72px,16vh,346px)]">
         <ul className="space-y-1.5">
           {menus.map(({ href, label, icon: Icon }, index) => {
             /* Menu pertama (Dashboard) harus sama persis, sisanya termasuk sub-halaman */
@@ -144,6 +152,20 @@ export default function Sidebar({ role = "SUPER_ADMIN" }: SidebarProps) {
             );
           })}
         </ul>
+
+        {/* Tombol keluar */}
+        {role === "SUPER_ADMIN" && (
+          <button
+            type="button"
+            onClick={() => signOut({ callbackUrl: "/login" })}
+            aria-label="Keluar"
+            title={collapsed ? "Keluar" : undefined}
+            className="ml-4.5 mt-auto flex h-14 shrink-0 cursor-pointer items-center gap-4 rounded-l-full pl-5 font-medium text-white/80 outline-none hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rabiku-pink"
+          >
+            <LogOut size={24} strokeWidth={1.5} className="shrink-0" />
+            {!collapsed && <span className="text-base">Keluar</span>}
+          </button>
+        )}
       </nav>
     </aside>
   );
