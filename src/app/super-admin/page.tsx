@@ -148,8 +148,11 @@ export default function SuperAdminPage() {
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {cards.map(({ label, value, icon: Icon }) => (
-          <div key={label} className={`${card} flex items-center gap-4 p-4`}>
-            <div className="rounded-xl bg-rabiku-blue/10 p-3 text-rabiku-blue">
+          <div
+            key={label}
+            className={`${card} group flex items-center gap-4 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-rabiku-blue/40 hover:shadow-[0_10px_30px_rgba(22,89,160,0.18)] motion-reduce:hover:translate-y-0`}
+          >
+            <div className="rounded-xl bg-rabiku-blue/10 p-3 text-rabiku-blue transition-colors duration-300 group-hover:bg-rabiku-blue group-hover:text-white">
               <Icon size={24} />
             </div>
             <div>

@@ -17,7 +17,7 @@ export default function Topbar() {
   return (
     <header className="sticky top-0 z-10 ml-2 flex h-22 shrink-0 items-center justify-between gap-4 rounded-bl-[48px] bg-rabiku-blue pl-4 pr-6 text-white lg:ml-4 lg:pl-10 lg:pr-14">
       {/* Search bar glass */}
-      <label className="flex h-11 w-full max-w-lg items-center gap-3 rounded-full border border-white/30 bg-white/15 px-4 backdrop-blur-md focus-within:bg-white/25">
+      <label className="flex h-11 w-full max-w-lg cursor-text items-center gap-3 rounded-full border border-white/30 bg-white/15 px-4 backdrop-blur-md transition-all duration-300 hover:border-white/60 hover:bg-white/20 hover:shadow-lg hover:shadow-black/15 focus-within:border-white/80 focus-within:bg-white/25">
         <Search size={20} className="shrink-0" />
         <input
           type="search"
