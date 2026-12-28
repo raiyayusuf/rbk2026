@@ -7,7 +7,17 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { Parisienne } from "next/font/google";
 import { motion } from "framer-motion";
+
+/* ============================================
+   FONT SCRIPT
+   ============================================ */
+const scriptFont = Parisienne({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
 
 /* ============================================
    ANIMATION VARIANTS
@@ -65,7 +75,11 @@ export default function Hero() {
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
               Buat Undangan Digital Impianmu dengan{" "}
               <span className="text-rabiku-blue">Sentuhan</span>{" "}
-              <span className="text-rabiku-pink">Elegan</span>
+              <span
+                className={`${scriptFont.className} text-[1.3em] font-normal leading-none text-rabiku-pink`}
+              >
+                Elegan
+              </span>
             </h1>
 
             <motion.p
