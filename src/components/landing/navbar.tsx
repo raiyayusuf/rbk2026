@@ -5,43 +5,41 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X, LogIn } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import {
+  LogIn,
+  Palette,
+  SquareText,
+  MessageCircleHeart,
+  CircleQuestionMark,
+} from "lucide-react";
 
 /* ============================================
    NAVIGATION LINKS
    ============================================ */
 const navLinks = [
-  { href: "#themes", label: "Tema" },
-  { href: "#benefits", label: "Tentang" },
-  { href: "#testimonials", label: "Testimonial" },
-  { href: "#faq", label: "FAQ" },
+  { href: "#themes", label: "Tema", icon: Palette },
+  { href: "#benefits", label: "Tentang", icon: SquareText },
+  { href: "#testimonials", label: "Testimonial", icon: MessageCircleHeart },
+  { href: "#faq", label: "FAQ", icon: CircleQuestionMark },
 ];
+
+/* ============================================
+   GLASS BOTTOM NAVBAR
+   bg-white/xx = ketebalan warna, backdrop-blur-xx = tingkat blur
+   ============================================ */
+const glass = {
+  normal: "border-white/60 bg-white/55",
+  onFooter: "border-white/30 bg-white/10",
+};
 
 /* ============================================
    NAV BUTTON COMPONENT
    ============================================ */
-const NavButton = ({
-  children,
-  mobile = false,
-}: {
-  children: React.ReactNode;
-  mobile?: boolean;
-}) => (
-  <button
-    className={`
-      inline-flex items-center justify-center gap-2.5
-      border-2 border-rabiku-blue text-rabiku-blue bg-white
-      hover:bg-rabiku-blue hover:text-white hover:border-rabiku-blue
-      rounded-xl font-semibold transition-all duration-200
-      focus:outline-none
-      shadow-md hover:shadow-rabiku-blue/25 cursor-pointer
-      ${mobile ? "w-full px-7 py-3.5 text-base min-h-12.5" : "px-7 py-3 text-sm min-h-12 min-w-30"}
-    `}
-  >
+const NavButton = ({ children }: { children: React.ReactNode }) => (
+  <button className="inline-flex min-h-12 min-w-30 cursor-pointer items-center justify-center gap-2.5 rounded-xl border-2 border-rabiku-blue bg-white px-7 py-3 text-sm font-semibold text-rabiku-blue shadow-md transition-all duration-200 hover:border-rabiku-blue hover:bg-rabiku-blue hover:text-white hover:shadow-rabiku-blue/25 focus:outline-none">
     {children}
   </button>
 );
@@ -50,185 +48,72 @@ const NavButton = ({
    NAVBAR COMPONENT
    ============================================ */
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
   const [activeLink, setActiveLink] = useState("");
+  const [onFooter, setOnFooter] = useState(false);
+  const bottomNavRef = useRef<HTMLElement>(null);
 
-  /* Lock Scroll When Menu Open */
+  /* ============================================
+     DETEKSI NAVBAR BAWAH MENYENTUH FOOTER
+     ============================================ */
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-    return () => {
-      document.body.style.overflow = "unset";
+    const checkFooter = () => {
+      const footer = document.querySelector("main > footer");
+      const nav = bottomNavRef.current;
+      if (!footer || !nav) return;
+
+      const { top, height } = nav.getBoundingClientRect();
+      setOnFooter(footer.getBoundingClientRect().top <= top + height / 2);
     };
-  }, [isOpen]);
+
+    checkFooter();
+    window.addEventListener("scroll", checkFooter, { passive: true });
+    window.addEventListener("resize", checkFooter);
+    return () => {
+      window.removeEventListener("scroll", checkFooter);
+      window.removeEventListener("resize", checkFooter);
+    };
+  }, []);
 
   /* ============================================
      SCROLL SPY - DETECT ACTIVE SECTION
-     LOGIKA: 2 INTERSECTION OBSERVER
-     1. Exit Observer: deteksi section yang UDAH GA KELIATAN
-     2. Enter Observer: deteksi section yang MULAI KELIATAN
      ============================================ */
   useEffect(() => {
-    const setupObservers = () => {
-      const sections = document.querySelectorAll("section[id]");
-      if (sections.length === 0) {
-        setTimeout(setupObservers, 500);
-        return;
-      }
+    const checkSection = () => {
+      const sections = navLinks
+        .map(({ href }) => document.querySelector(href))
+        .filter((el): el is Element => el !== null);
+      if (sections.length === 0) return;
 
-      /* Helper: cari section sebelumnya */
-      const getPrevSectionId = (id: string): string | null => {
-        const currentIndex = navLinks.findIndex(
-          (link) => link.href === `#${id}`,
-        );
-        if (currentIndex > 0) {
-          return navLinks[currentIndex - 1].href.replace("#", "");
-        }
-        return null;
-      };
+      const line = window.innerHeight * 0.4;
+      const isMobile = window.innerWidth < 768;
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
 
-      /* Helper: cari section berikutnya */
-      const getNextSectionId = (id: string): string | null => {
-        const currentIndex = navLinks.findIndex(
-          (link) => link.href === `#${id}`,
-        );
-        if (currentIndex < navLinks.length - 1) {
-          return navLinks[currentIndex + 1].href.replace("#", "");
-        }
-        return null;
-      };
-
-      /* Helper: cek apakah element keliatan di viewport */
-      const isElementVisible = (el: Element): boolean => {
-        const rect = el.getBoundingClientRect();
-        const windowHeight = window.innerHeight;
-        const windowWidth = window.innerWidth;
-        return (
-          rect.top < windowHeight &&
-          rect.bottom > 0 &&
-          rect.left < windowWidth &&
-          rect.right > 0
-        );
-      };
-
-      /* ============================================
-         OBSERVER 1: DETEKSI SECTION YANG UDAH GA KELIATAN
-         ============================================ */
-      const exitObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            const id = entry.target.id;
-            if (id === "hero") return;
-
-            /* Kalo section ini UDAH GA KELIATAN */
-            if (!entry.isIntersecting) {
-              const nextSectionId = getNextSectionId(id);
-              if (nextSectionId) {
-                const nextEl = document.querySelector(`#${nextSectionId}`);
-                if (nextEl && isElementVisible(nextEl)) {
-                  /* Section berikutnya KELIATAN → aktif! */
-                  setActiveLink(`#${nextSectionId}`);
-                }
-              }
-            }
+      const current = atBottom
+        ? sections[sections.length - 1]
+        : sections.findLast((el) => {
+            const limit = isMobile && el === sections[0] ? 96 : line;
+            return el.getBoundingClientRect().top <= limit;
           });
-        },
-        { threshold: 0.1 },
-      );
 
-      /* ============================================
-         OBSERVER 2: DETEKSI SECTION YANG MULAI KELIATAN
-         ============================================ */
-      const enterObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            const id = entry.target.id;
-            if (id === "hero") return;
-
-            /* Kalo section ini MULAI KELIATAN */
-            if (entry.isIntersecting) {
-              const prevSectionId = getPrevSectionId(id);
-              if (prevSectionId) {
-                const prevEl = document.querySelector(`#${prevSectionId}`);
-                if (prevEl && !isElementVisible(prevEl)) {
-                  /* Section sebelumnya UDAH GA KELIATAN → aktif! */
-                  setActiveLink(`#${id}`);
-                }
-              } else {
-                /* Kalo ga ada previous section (Tema), langsung aktif */
-                setActiveLink(`#${id}`);
-              }
-            }
-          });
-        },
-        { threshold: 0.05 },
-      );
-
-      /* Observe semua section */
-      sections.forEach((section) => {
-        exitObserver.observe(section);
-        enterObserver.observe(section);
-      });
-
-      /* ============================================
-         FALLBACK: SET ACTIVE AWAL
-         ============================================ */
-      const setInitialActive = () => {
-        const sections = document.querySelectorAll("section[id]");
-        for (const section of sections) {
-          const id = section.id;
-          if (id === "hero") continue;
-          if (isElementVisible(section)) {
-            const prevSectionId = getPrevSectionId(id);
-            if (prevSectionId) {
-              const prevEl = document.querySelector(`#${prevSectionId}`);
-              if (prevEl && !isElementVisible(prevEl)) {
-                setActiveLink(`#${id}`);
-                return;
-              }
-            } else {
-              setActiveLink(`#${id}`);
-              return;
-            }
-          }
-        }
-      };
-
-      /* Jalankan fallback */
-      const initialCheck = setTimeout(setInitialActive, 200);
-
-      return () => {
-        exitObserver.disconnect();
-        enterObserver.disconnect();
-        clearTimeout(initialCheck);
-      };
+      setActiveLink(current ? `#${current.id}` : "");
     };
 
-    const timer = setTimeout(setupObservers, 300);
-    return () => clearTimeout(timer);
+    const initialCheck = setTimeout(checkSection, 200);
+    window.addEventListener("scroll", checkSection, { passive: true });
+    window.addEventListener("resize", checkSection);
+    return () => {
+      clearTimeout(initialCheck);
+      window.removeEventListener("scroll", checkSection);
+      window.removeEventListener("resize", checkSection);
+    };
   }, []);
 
   return (
     <>
-      {/* Overlay - Blur + Gelap */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5, ease: "easeInOut" }}
-            className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
-            onClick={() => setIsOpen(false)}
-          />
-        )}
-      </AnimatePresence>
-
-      {/* Navbar - Transparan + Blur */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md shadow-sm border-b border-white/10">
+      {/* Navbar atas: glass */}
+      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/40 bg-white/60 shadow-sm backdrop-blur-xl">
         <div className="container-custom">
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
@@ -247,16 +132,16 @@ export default function Navbar() {
             {/* Desktop Menu */}
             <div className="hidden md:flex items-center justify-center gap-10 flex-1">
               {navLinks.map(({ href, label }) => {
-                const isActive = activeLink === href && activeLink !== "";
+                const isActive = activeLink === href;
                 return (
                   <Link
                     key={href}
                     href={href}
-                    onClick={() => setActiveLink(href)}
-                    className={`
-                      relative text-base font-medium transition-all duration-200
-                      ${isActive ? "text-rabiku-blue" : "text-gray-400 hover:text-rabiku-blue"}
-                    `}
+                    className={`relative text-base font-medium transition-all duration-200 ${
+                      isActive
+                        ? "text-rabiku-blue"
+                        : "text-gray-400 hover:text-rabiku-blue"
+                    }`}
                   >
                     {label}
                     {isActive && (
@@ -277,79 +162,49 @@ export default function Navbar() {
               </Link>
             </div>
 
-            {/* Mobile: Login Icon + Hamburger */}
-            <div className="flex items-center gap-1 md:hidden">
-              <Link href="/login" className="shrink-0">
-                <button
-                  className="p-2 text-rabiku-blue hover:text-rabiku-blue-dark transition-colors focus:outline-none"
-                  aria-label="Login"
-                >
-                  <LogIn size={24} />
-                </button>
-              </Link>
-
-              <button
-                className="relative p-2 text-rabiku-blue hover:text-rabiku-blue-dark transition-colors focus:outline-none"
-                onClick={() => setIsOpen(!isOpen)}
-                aria-label="Toggle menu"
-              >
-                <motion.div
-                  initial={false}
-                  animate={{ rotate: isOpen ? 90 : 0 }}
-                  transition={{ duration: 0.5, ease: "easeInOut" }}
-                  className="flex items-center justify-center"
-                >
-                  {isOpen ? <X size={24} /> : <Menu size={24} />}
-                </motion.div>
-              </button>
-            </div>
+            {/* Mobile Login */}
+            <Link
+              href="/login"
+              className="flex items-center gap-2 rounded-full bg-rabiku-pink px-5 py-2 text-sm font-semibold text-white shadow-md active:bg-rabiku-pink-dark md:hidden"
+            >
+              <span>Masuk</span>
+              <LogIn size={18} />
+            </Link>
           </div>
         </div>
+      </nav>
 
-        {/* Mobile Menu - Putih solid */}
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -30, height: 0 }}
-              animate={{ opacity: 1, y: 0, height: "auto" }}
-              exit={{ opacity: 0, y: -30, height: 0 }}
-              transition={{ duration: 0.5, ease: "easeInOut" }}
-              className="md:hidden bg-white border-t border-gray-100 shadow-lg overflow-hidden relative z-50"
-            >
-              <div className="container-custom py-4 space-y-2.5">
-                {navLinks.map(({ href, label }, index) => {
-                  const isActive = activeLink === href && activeLink !== "";
-                  return (
-                    <motion.div
-                      key={href}
-                      initial={{ opacity: 0, x: -30 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{
-                        duration: 0.4,
-                        delay: 0.1 + index * 0.08,
-                        ease: "easeOut",
-                      }}
-                    >
-                      <Link
-                        href={href}
-                        onClick={() => {
-                          setActiveLink(href);
-                          setIsOpen(false);
-                        }}
-                        className={`
-                          block text-base font-medium py-2.5 transition-colors
-                          ${isActive ? "text-rabiku-blue" : "text-gray-400 hover:text-rabiku-blue"}
-                        `}
-                      >
-                        {label}
-                      </Link>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+      {/* Mobile Bottom Navbar: glass */}
+      <nav
+        ref={bottomNavRef}
+        aria-label="Menu utama"
+        className={`fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 mx-auto max-w-md rounded-full border px-2 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.14)] backdrop-blur-xl transition-colors duration-300 md:hidden ${onFooter ? glass.onFooter : glass.normal}`}
+      >
+        <ul className="grid grid-cols-4">
+          {navLinks.map(({ href, label, icon: Icon }) => {
+            const isActive = activeLink === href;
+            return (
+              <li key={href}>
+                <Link
+                  href={href}
+                  aria-current={isActive ? "true" : undefined}
+                  className={`flex flex-col items-center gap-1 rounded-full py-1 text-[11px] font-medium transition-all duration-200 active:scale-95 ${
+                    onFooter
+                      ? isActive
+                        ? "bg-white/20 text-white"
+                        : "text-white/80"
+                      : isActive
+                        ? "text-rabiku-blue"
+                        : "text-gray-400"
+                  }`}
+                >
+                  <Icon size={22} strokeWidth={isActive ? 2.25 : 1.75} />
+                  <span>{label}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </nav>
     </>
   );

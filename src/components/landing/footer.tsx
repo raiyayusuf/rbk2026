@@ -15,6 +15,9 @@ import {
   LinkedInIcon,
 } from "@/components/ui/icons";
 
+/* ============================================
+   FOOTER DATA
+   ============================================ */
 const footerData = {
   brand: {
     name: "Rabiku.com",
@@ -42,6 +45,15 @@ const footerData = {
 const whatsappMessage =
   "Halo Admin Rabiku, saya ingin menanyakan lebih lanjut tentang pembuatan website pernikahan digital. Apakah bisa dibantu?";
 
+const linkClass =
+  "text-sm text-white/70 hover:text-white transition-colors duration-200 flex items-center gap-2";
+
+const headingClass =
+  "text-sm font-semibold text-white uppercase tracking-wider mb-4";
+
+/* ============================================
+   MAIN COMPONENT
+   ============================================ */
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -53,6 +65,7 @@ export default function Footer() {
     <footer className="bg-rabiku-blue text-white">
       <div className="container-custom">
         <div className="py-12 md:py-16 flex flex-col lg:flex-row gap-8 lg:gap-16">
+          {/* Brand */}
           <div className="lg:w-5/12">
             <Link href="/" className="inline-block mb-4">
               <Image
@@ -72,16 +85,11 @@ export default function Footer() {
             <div className="grid grid-cols-3 gap-4 w-full lg:flex lg:justify-end lg:gap-8 md:gap-12">
               {/* Tautan */}
               <div>
-                <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
-                  Tautan
-                </h3>
+                <h3 className={headingClass}>Tautan</h3>
                 <ul className="space-y-2.5">
                   {footerData.links.map((link) => (
                     <li key={link.label}>
-                      <Link
-                        href={link.href}
-                        className="text-sm text-white/70 hover:text-white transition-colors duration-200"
-                      >
+                      <Link href={link.href} className={linkClass}>
                         {link.label}
                       </Link>
                     </li>
@@ -91,16 +99,14 @@ export default function Footer() {
 
               {/* Kontak */}
               <div>
-                <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
-                  Kontak
-                </h3>
+                <h3 className={headingClass}>Kontak</h3>
                 <ul className="space-y-2.5">
                   <li>
                     <a
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-white/70 hover:text-white transition-colors duration-200 flex items-center gap-2"
+                      className={linkClass}
                     >
                       <WhatsAppIcon size={20} />
                       <span>WhatsApp</span>
@@ -111,7 +117,7 @@ export default function Footer() {
                       href={`https://www.linkedin.com/in/${footerData.social.linkedin}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-white/70 hover:text-white transition-colors duration-200 flex items-center gap-2"
+                      className={linkClass}
                     >
                       <LinkedInIcon size={20} />
                       <span>LinkedIn</span>
@@ -120,7 +126,7 @@ export default function Footer() {
                   <li>
                     <a
                       href={`mailto:${footerData.contact.email}`}
-                      className="text-sm text-white/70 hover:text-white transition-colors duration-200 flex items-center gap-2"
+                      className={linkClass}
                     >
                       <Mail size={20} />
                       <span>Email</span>
@@ -131,16 +137,14 @@ export default function Footer() {
 
               {/* Sosial Media */}
               <div>
-                <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
-                  Sosial Media
-                </h3>
+                <h3 className={headingClass}>Sosial Media</h3>
                 <ul className="space-y-2.5">
                   <li>
                     <a
                       href={`https://instagram.com/${footerData.social.instagram}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-white/70 hover:text-white transition-colors duration-200 flex items-center gap-2"
+                      className={linkClass}
                     >
                       <InstagramIcon size={20} />
                       <span>Instagram</span>
@@ -151,7 +155,7 @@ export default function Footer() {
                       href={footerData.social.youtube}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-white/70 hover:text-white transition-colors duration-200 flex items-center gap-2"
+                      className={linkClass}
                     >
                       <YouTubeIcon size={20} />
                       <span>YouTube</span>
@@ -162,7 +166,7 @@ export default function Footer() {
                       href={footerData.social.tiktok}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-white/70 hover:text-white transition-colors duration-200 flex items-center gap-2"
+                      className={linkClass}
                     >
                       <Image
                         src="/logo/tiktok/tiktok-svgrepo-com.svg"
@@ -180,7 +184,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/20 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        {/* Copyright: diberi ruang untuk navbar bawah */}
+        <div className="border-t border-white/20 pt-6 pb-28 md:pb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-white">
             &copy; {currentYear} Rabiku.com | All rights reserved.
           </p>
