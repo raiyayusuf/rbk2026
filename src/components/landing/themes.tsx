@@ -38,9 +38,9 @@ export default function Themes() {
     return themes.filter((t) => t.tema === temaValue).length;
   };
 
-  // ============================================
-  // HANDLER: BUKA TAB BARU KE HALAMAN UNDANGAN
-  // ============================================
+  /* ============================================
+     HANDLER BUKA HALAMAN UNDANGAN
+     ============================================ */
   const handleView = (theme: (typeof themes)[0]) => {
     if (!theme.slug) {
       alert(`Tema "${theme.title}" belum tersedia. Coming soon! 🚀`);
@@ -73,7 +73,13 @@ export default function Themes() {
 
         {/* Filter Desktop */}
         <div className="hidden md:block sticky top-22 z-30 -mx-4 px-4">
-          <div className="flex flex-wrap items-center justify-center gap-3 p-4 bg-gray-50/90 rounded-2xl border border-gray-100">
+          <div className="relative flex flex-wrap items-center justify-center gap-3 p-4">
+            {/* Lapisan glass */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 rounded-2xl border border-white/60 bg-white/55 shadow-[0_8px_32px_rgba(0,0,0,0.12)] ring-1 ring-gray-900/5 backdrop-blur-xl"
+            />
+
             {temaFilters.map((filter) => {
               const isActive = activeTema === filter.value;
               return (
@@ -86,8 +92,8 @@ export default function Themes() {
                     px-5 py-2.5 text-sm font-medium rounded-xl transition-all duration-300
                     ${
                       isActive
-                        ? "bg-white text-rabiku-blue shadow-md ring-2 ring-rabiku-blue/20"
-                        : "text-gray-500 hover:text-gray-700 hover:bg-white/50"
+                        ? "bg-white/80 text-rabiku-blue shadow-md ring-2 ring-rabiku-blue/20"
+                        : "text-gray-600 hover:text-gray-800 hover:bg-white/60"
                     }
                   `}
                 >
@@ -98,7 +104,7 @@ export default function Themes() {
                       ${
                         isActive
                           ? "bg-rabiku-blue/10 text-rabiku-blue"
-                          : "bg-gray-200 text-gray-400"
+                          : "bg-gray-900/5 text-gray-500"
                       }
                     `}
                   >
@@ -113,6 +119,7 @@ export default function Themes() {
               options={warnaOptions}
               value={activeWarna}
               onChange={setActiveWarna}
+              glass
             />
           </div>
         </div>
@@ -157,7 +164,7 @@ export default function Themes() {
                   image={theme.image}
                   tema={theme.tema}
                   warna={theme.warna}
-                  onView={() => handleView(theme)} // ← UBAH INI
+                  onView={() => handleView(theme)}
                   onOrder={() => console.log(`Order ${theme.title}`)}
                   onShare={() => console.log(`Share ${theme.title}`)}
                 />

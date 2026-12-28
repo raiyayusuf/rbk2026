@@ -39,7 +39,7 @@ const glass = {
    NAV BUTTON COMPONENT
    ============================================ */
 const NavButton = ({ children }: { children: React.ReactNode }) => (
-  <button className="inline-flex min-h-12 min-w-30 cursor-pointer items-center justify-center gap-2.5 rounded-xl border-2 border-rabiku-blue bg-white px-7 py-3 text-sm font-semibold text-rabiku-blue shadow-md transition-all duration-200 hover:border-rabiku-blue hover:bg-rabiku-blue hover:text-white hover:shadow-rabiku-blue/25 focus:outline-none">
+  <button className="inline-flex min-h-12 min-w-30 cursor-pointer items-center justify-center gap-2 rounded-full bg-rabiku-pink px-7 py-3 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-rabiku-pink/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-rabiku-pink/50 active:translate-y-0 active:bg-rabiku-pink-dark">
     {children}
   </button>
 );
@@ -156,8 +156,8 @@ export default function Navbar() {
             <div className="hidden md:flex items-center shrink-0">
               <Link href="/login">
                 <NavButton>
-                  <LogIn size={18} className="shrink-0" />
                   <span>Masuk</span>
+                  <LogIn size={18} className="shrink-0" />
                 </NavButton>
               </Link>
             </div>

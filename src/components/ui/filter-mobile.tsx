@@ -10,6 +10,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/utils";
 
+/* ============================================
+   PROPS INTERFACE
+   ============================================ */
 interface FilterMobileProps {
   temaOptions: { label: string; value: string }[];
   warnaOptions: { label: string; value: string }[];
@@ -22,6 +25,9 @@ interface FilterMobileProps {
   getTemaCount?: (value: string) => number;
 }
 
+/* ============================================
+   FILTER MOBILE COMPONENT
+   ============================================ */
 export default function FilterMobile({
   temaOptions,
   warnaOptions,
@@ -65,16 +71,16 @@ export default function FilterMobile({
 
   return (
     <>
-      {/* Filter Trigger - 1 Box dengan 3 kolom seimbang */}
+      {/* Filter Trigger */}
       <div className="relative w-full md:hidden">
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="flex items-center w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-700 hover:border-rabiku-blue/50 transition-colors"
+          className="flex items-center w-full px-4 py-3 rounded-xl border border-white/60 bg-white/55 text-sm font-medium text-gray-700 shadow-[0_8px_32px_rgba(0,0,0,0.12)] ring-1 ring-gray-900/5 backdrop-blur-xl transition-colors"
         >
           <span className="flex-1 text-center truncate">
             {selectedTemaLabel}
           </span>
-          <span className="text-gray-300 mx-1">|</span>
+          <span className="text-gray-400 mx-1">|</span>
           <span className="flex-1 text-center truncate">
             {selectedWarnaLabel}
           </span>
@@ -174,7 +180,7 @@ export default function FilterMobile({
                   </button>
                   <button
                     onClick={handleApply}
-                    className="flex-1 px-4 py-2.5 text-sm font-medium text-white bg-rabiku-blue hover:bg-rabiku-blue-dark rounded-xl transition-colors"
+                    className="flex-1 px-4 py-2.5 text-sm font-medium text-white bg-rabiku-pink active:bg-rabiku-pink-dark rounded-xl transition-colors"
                   >
                     Terapkan
                   </button>

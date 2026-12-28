@@ -10,20 +10,28 @@ import { ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/utils";
 
+/* ============================================
+   PROPS INTERFACE
+   ============================================ */
 interface DropdownProps {
   label: string;
   options: { label: string; value: string }[];
   value: string;
   onChange: (value: string) => void;
   className?: string;
+  glass?: boolean;
 }
 
+/* ============================================
+   DROPDOWN COMPONENT
+   ============================================ */
 export default function Dropdown({
   label,
   options,
   value,
   onChange,
   className,
+  glass = false,
 }: DropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -46,9 +54,15 @@ export default function Dropdown({
 
   return (
     <div ref={dropdownRef} className={cn("relative", className)}>
+      {/* Dropdown Trigger */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-xl transition-all duration-200"
+        className={cn(
+          "inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-gray-600 rounded-xl transition-all duration-200",
+          glass
+            ? "border border-white/60 bg-white/50 shadow-sm ring-1 ring-gray-900/5 hover:bg-white/80"
+            : "bg-gray-100 hover:bg-gray-200",
+        )}
       >
         <span>{selectedLabel}</span>
         <motion.div
@@ -59,6 +73,7 @@ export default function Dropdown({
         </motion.div>
       </button>
 
+      {/* Dropdown Menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -66,7 +81,12 @@ export default function Dropdown({
             animate={{ opacity: 1, y: 0, height: "auto" }}
             exit={{ opacity: 0, y: -30, height: 0 }}
             transition={{ duration: 0.5, ease: "easeInOut" }}
-            className="absolute top-full left-0 mt-2 min-w-45 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50 overflow-hidden"
+            className={cn(
+              "absolute top-full left-0 mt-2 min-w-45 rounded-xl shadow-lg border py-2 z-50 overflow-hidden",
+              glass
+                ? "border-white/60 bg-white/70 ring-1 ring-gray-900/5 backdrop-blur-xl"
+                : "border-gray-100 bg-white",
+            )}
           >
             {options.map((opt, index) => (
               <motion.button
@@ -86,7 +106,9 @@ export default function Dropdown({
                   "block w-full text-left px-5 py-2.5 text-sm transition-all duration-200",
                   value === opt.value
                     ? "text-rabiku-blue bg-rabiku-blue/10 font-semibold"
-                    : "text-gray-600 hover:bg-gray-50",
+                    : glass
+                      ? "text-gray-600 hover:bg-white/70"
+                      : "text-gray-600 hover:bg-gray-50",
                 )}
               >
                 {opt.label}
