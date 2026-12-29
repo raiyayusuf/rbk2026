@@ -5,7 +5,7 @@
 
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Palette,
   Images,
@@ -117,13 +117,58 @@ const itemCard = {
   },
 };
 
+const liquidFill = {
+  hidden: { height: "0%" },
+  visible: {
+    height: "100%",
+    transition: { duration: 2.2, ease: "easeInOut" as const },
+  },
+};
+
+const liquidWave = {
+  hidden: { x: "0%" },
+  visible: {
+    x: "-50%",
+    transition: { duration: 2.2, ease: "linear" as const },
+  },
+};
+
 /* ============================================
    BENEFITS SECTION
    ============================================ */
 export default function Benefits() {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <section className="py-16 md:py-24 bg-rabiku-pink/10" id="benefits">
-      <div className="container-custom">
+    <section
+      className="relative overflow-hidden py-16 md:py-24 bg-white"
+      id="benefits"
+    >
+      {/* Liquid Fill Background */}
+      <motion.div
+        aria-hidden="true"
+        initial={reduceMotion ? "visible" : "hidden"}
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        className="pointer-events-none absolute inset-0 opacity-10"
+      >
+        <motion.div
+          variants={liquidFill}
+          className="relative w-full bg-rabiku-pink"
+        >
+          {/* Gelombang cairan */}
+          <motion.svg
+            variants={liquidWave}
+            viewBox="0 0 1440 60"
+            preserveAspectRatio="none"
+            className="absolute left-0 top-full -mt-px h-10 w-[200%] fill-rabiku-pink md:h-16"
+          >
+            <path d="M0 0H1440V30C1320 60 1200 60 1080 30S840 0 720 30S480 60 360 30S120 0 0 30Z" />
+          </motion.svg>
+        </motion.div>
+      </motion.div>
+
+      <div className="container-custom relative">
         {/* Header */}
         <motion.div
           initial="hidden"
