@@ -8,7 +8,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Parisienne } from "next/font/google";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 
 /* ============================================
    FONT SCRIPT
@@ -85,43 +85,37 @@ const columns: HeroColumn[] = [
 /* ============================================
    SCROLLING COLUMN COMPONENT
    ============================================ */
-const ScrollingColumn = ({ direction, duration, cards }: HeroColumn) => {
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <motion.div
-      className="flex shrink-0 flex-col"
-      animate={
-        reduceMotion
-          ? undefined
-          : { y: direction === "up" ? ["0%", "-50%"] : ["-50%", "0%"] }
-      }
-      transition={{ duration, ease: "linear", repeat: Infinity }}
-    >
-      {/* Kartu digandakan */}
-      {[...cards, ...cards].map((item, index) => (
-        <div key={index} className="pb-4 lg:pb-6">
-          <div
-            className="relative aspect-9/19 w-28 overflow-hidden rounded-3xl shadow-lg lg:w-36 xl:w-48"
-            style={{
-              backgroundImage: `linear-gradient(160deg, ${item.gradient[0]}, ${item.gradient[1]})`,
-            }}
-          >
-            {item.image && (
-              <Image
-                src={item.image}
-                alt="Contoh undangan Rabiku"
-                fill
-                sizes="(max-width: 1280px) 144px, 192px"
-                className="object-cover"
-              />
-            )}
-          </div>
+const ScrollingColumn = ({ direction, duration, cards }: HeroColumn) => (
+  <div
+    className="flex shrink-0 flex-col will-change-transform motion-reduce:animate-none!"
+    style={{
+      animation: `hero-scroll ${duration}s linear infinite`,
+      animationDirection: direction === "up" ? "normal" : "reverse",
+    }}
+  >
+    {/* Kartu digandakan */}
+    {[...cards, ...cards].map((item, index) => (
+      <div key={index} className="pb-4 lg:pb-6">
+        <div
+          className="relative aspect-9/19 w-28 overflow-hidden rounded-3xl shadow-lg lg:w-36 xl:w-48"
+          style={{
+            backgroundImage: `linear-gradient(160deg, ${item.gradient[0]}, ${item.gradient[1]})`,
+          }}
+        >
+          {item.image && (
+            <Image
+              src={item.image}
+              alt="Contoh undangan Rabiku"
+              fill
+              sizes="(max-width: 1280px) 144px, 192px"
+              className="object-cover"
+            />
+          )}
         </div>
-      ))}
-    </motion.div>
-  );
-};
+      </div>
+    ))}
+  </div>
+);
 
 /* ============================================
    HERO COMPONENT
@@ -185,6 +179,9 @@ export default function Hero() {
         </motion.div>
       </div>
 
+      {/* Animasi scroll kartu */}
+      <style>{`@keyframes hero-scroll { to { transform: translateY(-50%); } }`}</style>
+
       {/* Scrolling Card Columns */}
       <motion.div
         aria-hidden="true"
@@ -193,7 +190,7 @@ export default function Hero() {
         variants={fadeInUpDelayed}
         className="relative mt-8 h-112 w-full overflow-hidden md:absolute md:inset-y-0 md:right-0 md:mt-0 md:h-auto md:w-[65%]"
       >
-        <div className="absolute inset-x-0 bottom-[20%] top-[20%] flex rotate-10 items-start justify-center gap-4 md:left-[23%] lg:gap-6">
+        <div className="absolute inset-x-0 -bottom-1/5 -top-1/5 flex rotate-10 items-start justify-center gap-4 md:left-[23%] lg:gap-6">
           {columns.map((column, index) => (
             <ScrollingColumn key={index} {...column} />
           ))}

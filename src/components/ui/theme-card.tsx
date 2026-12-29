@@ -9,6 +9,9 @@ import Image from "next/image";
 import { Eye, ShoppingCart, Share2 } from "lucide-react";
 import Button from "./button";
 
+/* ============================================
+   PROPS INTERFACE
+   ============================================ */
 interface ThemeCardProps {
   title: string;
   price: string;
@@ -20,6 +23,9 @@ interface ThemeCardProps {
   onShare?: () => void;
 }
 
+/* ============================================
+   THEME CARD COMPONENT
+   ============================================ */
 export default function ThemeCard({
   title,
   price,
@@ -49,27 +55,27 @@ export default function ThemeCard({
           src={image}
           alt={title}
           fill
-          sizes="(max-width: 768px) 50vw, 33vw"
+          sizes="(max-width: 1024px) 50vw, 25vw"
           className="object-cover group-hover:scale-105 transition-transform duration-500"
         />
         {/* Badge Tema */}
-        <span className="absolute top-3 left-3 px-3 py-1 bg-black/40 backdrop-blur-sm text-xs font-medium text-white rounded-full">
+        <span className="absolute top-3 left-3 px-3 py-1 bg-black/45 text-xs font-medium text-white rounded-full">
           {getTemaLabel(tema)}
         </span>
         {/* Badge Warna */}
-        <span className="absolute top-3 right-3 px-3 py-1 bg-black/40 backdrop-blur-sm text-xs font-medium text-white rounded-full">
+        <span className="absolute top-3 right-3 px-3 py-1 bg-black/45 text-xs font-medium text-white rounded-full">
           {warna}
         </span>
       </div>
 
       {/* Content */}
       <div className="p-4 space-y-3">
-        {/* Title + Share Icon (Mobile) */}
+        {/* Title + Share Icon */}
         <div className="flex items-start justify-between gap-2">
           <h3 className="text-sm sm:text-lg font-bold text-gray-900 truncate flex-1">
             {title}
           </h3>
-          {/* Share Icon - Muncul di mobile aja */}
+          {/* Share khusus mobile */}
           <button
             onClick={onShare}
             className="sm:hidden shrink-0 mt-1 text-gray-400 hover:text-rabiku-pink transition-colors"
@@ -81,7 +87,7 @@ export default function ThemeCard({
 
         <p className="text-base font-semibold text-rabiku-pink">{price}</p>
 
-        {/* Actions - Desktop: 3 button, Mobile: 2 button */}
+        {/* Actions */}
         <div className="flex items-center gap-1.5 sm:gap-2 pt-2 border-t border-gray-100">
           <Button
             variant="outline"
@@ -101,7 +107,7 @@ export default function ThemeCard({
             <ShoppingCart size={12} className="sm:size-4" />
             <span>Pesan</span>
           </Button>
-          {/* Share Button - Muncul di desktop aja */}
+          {/* Share khusus desktop */}
           <Button
             variant="ghost"
             size="sm"

@@ -118,9 +118,9 @@ const itemCard = {
 };
 
 const liquidFill = {
-  hidden: { height: "0%" },
+  hidden: { y: "-100%" },
   visible: {
-    height: "100%",
+    y: "0%",
     transition: { duration: 2.2, ease: "easeInOut" as const },
   },
 };
@@ -154,7 +154,7 @@ export default function Benefits() {
       >
         <motion.div
           variants={liquidFill}
-          className="relative w-full bg-rabiku-pink"
+          className="relative h-full w-full bg-rabiku-pink"
         >
           {/* Gelombang cairan */}
           <motion.svg

@@ -120,6 +120,18 @@ export default function Navbar() {
     };
   }, []);
 
+  /* ============================================
+     KLIK LOGO KEMBALI KE ATAS
+     ============================================ */
+  const scrollToTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (window.location.pathname !== "/") return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+
+    e.preventDefault();
+    window.history.replaceState(null, "", "/");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <>
       {/* Navbar atas: glass */}
@@ -127,7 +139,11 @@ export default function Navbar() {
         <div className="container-custom">
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
-            <Link href="/" className="flex items-center shrink-0">
+            <Link
+              href="/"
+              onClick={scrollToTop}
+              className="flex items-center shrink-0"
+            >
               <motion.div whileHover={jelly} transition={{ duration: 0.6 }}>
                 <Image
                   src="/logo/logo-rabiku-text-color.png"
