@@ -13,6 +13,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { User, Lock, LogIn, AlertCircle, Eye, EyeOff } from "lucide-react";
 import Loading from "@/components/ui/loading";
+import JellyWobble from "@/components/ui/jelly-wobble";
 
 /* ============================================
    ANIMATION VARIANTS
@@ -297,18 +298,20 @@ export default function LoginPage() {
           >
             <Link
               href="/"
-              className="inline-flex items-center justify-center transition-transform duration-300 hover:scale-105 active:scale-95 focus:outline-none"
+              className="inline-flex items-center justify-center focus:outline-none"
               aria-label="Kembali ke beranda"
             >
-              <Image
-                src="/logo/logo-rabiku-text-color.png"
-                alt="Rabiku.com"
-                width={200}
-                height={55}
-                className="h-auto w-32"
-                priority
-                loading="eager"
-              />
+              <JellyWobble>
+                <Image
+                  src="/logo/logo-rabiku-text-color.png"
+                  alt="Rabiku.com"
+                  width={200}
+                  height={55}
+                  className="h-auto w-32"
+                  priority
+                  loading="eager"
+                />
+              </JellyWobble>
             </Link>
           </motion.div>
         </motion.div>

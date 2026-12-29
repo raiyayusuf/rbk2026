@@ -18,6 +18,7 @@ import {
   Settings,
   LogOut,
 } from "lucide-react";
+import JellyWobble from "@/components/ui/jelly-wobble";
 
 /* ============================================
    MENU CONFIG
@@ -100,22 +101,24 @@ export default function Sidebar({ role = "SUPER_ADMIN" }: SidebarProps) {
           aria-expanded={!collapsed}
           title={collapsed ? "Buka sidebar" : "Tutup sidebar"}
         >
-          <Image
-            src={
-              collapsed
-                ? "/logo/logo-rabiku-color.png"
-                : "/logo/logo-rabiku-text-color.png"
-            }
-            alt="Rabiku.com"
-            width={collapsed ? 60 : 180}
-            height={60}
-            className={
-              collapsed
-                ? "h-auto w-10 object-contain"
-                : "h-auto w-32 object-contain"
-            }
-            priority
-          />
+          <JellyWobble>
+            <Image
+              src={
+                collapsed
+                  ? "/logo/logo-rabiku-color.png"
+                  : "/logo/logo-rabiku-text-color.png"
+              }
+              alt="Rabiku.com"
+              width={collapsed ? 60 : 180}
+              height={60}
+              className={
+                collapsed
+                  ? "h-auto w-10 object-contain"
+                  : "h-auto w-32 object-contain"
+              }
+              priority
+            />
+          </JellyWobble>
         </button>
       </div>
 
