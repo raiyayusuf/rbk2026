@@ -14,29 +14,33 @@ import WhatsAppButton from "@/components/ui/whatsapp-button";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-white [--curtain:clamp(64px,10vw,160px)]">
       <Navbar />
-      <Hero />
 
-      {/* Section Themes */}
-      <section id="themes" className="scroll-mt-2 md:scroll-mt-4">
-        <Themes />
-      </section>
+      {/* Lapisan putih (gorden) */}
+      <div className="relative z-10 bg-white md:overflow-clip md:pb-32 md:rounded-b-(--curtain) md:shadow-[0_20px_40px_rgba(0,0,0,0.18)]">
+        <Hero />
 
-      {/* Section Benefits (Tentang) */}
-      <section id="benefits" className="scroll-mt-2 md:scroll-mt-4">
-        <Benefits />
-      </section>
+        {/* Section Themes */}
+        <section id="themes" className="scroll-mt-2 md:scroll-mt-4">
+          <Themes />
+        </section>
 
-      {/* Section Testimonials */}
-      <section id="testimonials" className="scroll-mt-2 md:scroll-mt-4">
-        <Testimonials />
-      </section>
+        {/* Section Benefits (Tentang) */}
+        <section id="benefits" className="scroll-mt-2 md:scroll-mt-4">
+          <Benefits />
+        </section>
 
-      {/* Section FAQ */}
-      <section id="faq" className="scroll-mt-8 md:scroll-mt-8">
-        <FAQ />
-      </section>
+        {/* Section Testimonials */}
+        <section id="testimonials" className="scroll-mt-2 md:scroll-mt-4">
+          <Testimonials />
+        </section>
+
+        {/* Section FAQ */}
+        <section id="faq" className="scroll-mt-8 md:scroll-mt-8">
+          <FAQ />
+        </section>
+      </div>
 
       <Footer />
       <WhatsAppButton />

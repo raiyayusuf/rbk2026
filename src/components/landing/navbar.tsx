@@ -8,6 +8,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import {
   LogIn,
   Palette,
@@ -38,10 +39,19 @@ const glass = {
 /* ============================================
    NAV BUTTON COMPONENT
    ============================================ */
+const jelly = {
+  scaleX: [1, 1.16, 0.92, 1.06, 0.98, 1],
+  scaleY: [1, 0.86, 1.1, 0.95, 1.02, 1],
+};
+
 const NavButton = ({ children }: { children: React.ReactNode }) => (
-  <button className="inline-flex min-h-12 min-w-30 cursor-pointer items-center justify-center gap-2 rounded-full bg-rabiku-pink px-7 py-3 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-rabiku-pink/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-rabiku-pink/50 active:translate-y-0 active:bg-rabiku-pink-dark">
+  <motion.button
+    whileHover={jelly}
+    transition={{ duration: 0.6, ease: "easeInOut" }}
+    className="inline-flex min-h-12 min-w-30 cursor-pointer items-center justify-center gap-2 rounded-full bg-rabiku-pink px-7 py-3 text-sm font-semibold text-white shadow-md transition-[box-shadow,background-color] duration-200 hover:shadow-lg hover:shadow-rabiku-pink/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-rabiku-pink/50 active:bg-rabiku-pink-dark"
+  >
     {children}
-  </button>
+  </motion.button>
 );
 
 /* ============================================
@@ -118,15 +128,17 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
             <Link href="/" className="flex items-center shrink-0">
-              <Image
-                src="/logo/logo-rabiku-text-color.png"
-                alt="Rabiku.com"
-                width={160}
-                height={45}
-                className="h-9 w-auto object-contain"
-                priority
-                loading="eager"
-              />
+              <motion.div whileHover={jelly} transition={{ duration: 0.6 }}>
+                <Image
+                  src="/logo/logo-rabiku-text-color.png"
+                  alt="Rabiku.com"
+                  width={160}
+                  height={45}
+                  className="h-9 w-auto object-contain"
+                  priority
+                  loading="eager"
+                />
+              </motion.div>
             </Link>
 
             {/* Desktop Menu */}
