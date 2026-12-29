@@ -3,6 +3,9 @@
    DATA TESTIMONIAL RABIKU.COM
    ============================================ */
 
+/* ============================================
+   TESTIMONIAL TYPES
+   ============================================ */
 export interface Testimonial {
   id: number;
   name: string;
@@ -13,6 +16,15 @@ export interface Testimonial {
   image: string;
 }
 
+/* ============================================
+   HELPER GAMBAR DUMMY (SEMENTARA)
+   ============================================ */
+const dummyImage = (n: number) =>
+  `/dummy-image/testimonial/dummy-testimonial (${n}).jpg`;
+
+/* ============================================
+   TESTIMONIAL DATA
+   ============================================ */
 export const testimonials: Testimonial[] = [
   {
     id: 1,
@@ -21,7 +33,7 @@ export const testimonials: Testimonial[] = [
     date: "Senin, 12 Januari 2026",
     rating: 5,
     text: "Mudah dipakai, tidak perlu keahlian khusus. Tampilan sederhana, panduan jelas, cukup isi data lalu susun, siapa saja bisa membuat undangan yang rapi tanpa paham pemrograman. Sangat cocok untuk pemula.",
-    image: "/dummy-image/image-dummy-potrait.png",
+    image: dummyImage(7),
   },
   {
     id: 2,
@@ -30,7 +42,7 @@ export const testimonials: Testimonial[] = [
     date: "Minggu, 15 Maret 2026",
     rating: 5,
     text: "Website pernikahan kami jadi sangat elegan dengan Rabiku. Prosesnya cepat dan mudah, hasilnya memuaskan. Tamu undangan juga bilang tampilannya keren dan informatif.",
-    image: "/dummy-image/image-dummy-potrait.png",
+    image: dummyImage(3),
   },
   {
     id: 3,
@@ -39,7 +51,7 @@ export const testimonials: Testimonial[] = [
     date: "Sabtu, 22 Februari 2026",
     rating: 4,
     text: "Sangat membantu untuk pernikahan kami yang sederhana. Fitur RSVP dan galeri foto sangat berguna. Harga terjangkau dengan kualitas yang premium.",
-    image: "/dummy-image/image-dummy-potrait.png",
+    image: dummyImage(10),
   },
   {
     id: 4,
@@ -48,7 +60,7 @@ export const testimonials: Testimonial[] = [
     date: "Jumat, 5 Juni 2026",
     rating: 5,
     text: "Rabiku benar-benar memudahkan kami dalam membuat undangan digital. Desainnya elegan dan mudah diedit. Kami sangat merekomendasikan Rabiku untuk pasangan lain.",
-    image: "/dummy-image/image-dummy-potrait.png",
+    image: dummyImage(1),
   },
   {
     id: 5,
@@ -57,7 +69,7 @@ export const testimonials: Testimonial[] = [
     date: "Kamis, 10 April 2026",
     rating: 5,
     text: "Pelayanan yang ramah dan profesional. Website pernikahan kami jadi lebih modern dan menarik. Terima kasih Rabiku!",
-    image: "/dummy-image/image-dummy-potrait.png",
+    image: dummyImage(5),
   },
   {
     id: 6,
@@ -66,7 +78,7 @@ export const testimonials: Testimonial[] = [
     date: "Rabu, 3 Maret 2026",
     rating: 4,
     text: "Kami sangat puas dengan hasilnya. Tema yang dipilih sangat sesuai dengan konsep pernikahan kami. Semua fitur berfungsi dengan baik.",
-    image: "/dummy-image/image-dummy-potrait.png",
+    image: dummyImage(9),
   },
   {
     id: 7,
@@ -75,7 +87,7 @@ export const testimonials: Testimonial[] = [
     date: "Selasa, 18 Agustus 2026",
     rating: 5,
     text: "Rabiku memberikan pengalaman yang luar biasa. Undangan digital kami terlihat mewah dan profesional. Tamu kami juga sangat terkesan.",
-    image: "/dummy-image/image-dummy-potrait.png",
+    image: dummyImage(2),
   },
   {
     id: 8,
@@ -84,7 +96,7 @@ export const testimonials: Testimonial[] = [
     date: "Senin, 25 Oktober 2026",
     rating: 5,
     text: "Sangat direkomendasikan untuk pasangan yang ingin membuat website pernikahan dengan mudah dan hasil yang memukau. Terima kasih Rabiku!",
-    image: "/dummy-image/image-dummy-potrait.png",
+    image: dummyImage(8),
   },
   {
     id: 9,
@@ -93,7 +105,7 @@ export const testimonials: Testimonial[] = [
     date: "Minggu, 15 November 2026",
     rating: 5,
     text: "Proses pembuatan sangat mudah dan cepat. Hasil website pernikahan kami sangat elegan dan sesuai dengan keinginan kami. Pelayanan customer service juga sangat membantu.",
-    image: "/dummy-image/image-dummy-potrait.png",
+    image: dummyImage(4),
   },
   {
     id: 10,
@@ -102,6 +114,6 @@ export const testimonials: Testimonial[] = [
     date: "Sabtu, 12 Desember 2026",
     rating: 5,
     text: "Rabiku menjadi solusi terbaik untuk undangan digital kami. Desain yang elegan, fitur lengkap, dan harga yang terjangkau. Kami sangat puas!",
-    image: "/dummy-image/image-dummy-potrait.png",
+    image: dummyImage(6),
   },
 ];
