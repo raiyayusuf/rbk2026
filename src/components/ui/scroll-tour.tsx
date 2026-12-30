@@ -94,14 +94,9 @@ const ScrollTour = ({ steps, onStep, children }: ScrollTourProps) => {
     };
 
     const check = () => {
-      /* Lepas begitu navbar Testimonial aktif */
-      const next = document.getElementById("testimonials");
+      /* Lepas saat Tentang sudah hilang dari layar */
       const content = contentRef.current;
-      if (
-        content &&
-        next &&
-        next.getBoundingClientRect().top <= window.innerHeight * 0.4
-      ) {
+      if (content && wrap.getBoundingClientRect().bottom <= 0) {
         anchor.current = content.getBoundingClientRect().top;
         setDone(true);
         return;
@@ -123,10 +118,8 @@ const ScrollTour = ({ steps, onStep, children }: ScrollTourProps) => {
     if (!done || !contentRef.current) return;
     const delta =
       contentRef.current.getBoundingClientRect().top - anchor.current;
-    if (!delta) return;
-
     if (!lenis) {
-      window.scrollBy({ top: delta, behavior: "instant" });
+      if (delta) window.scrollBy({ top: delta, behavior: "instant" });
       return;
     }
 
