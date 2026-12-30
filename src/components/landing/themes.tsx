@@ -5,7 +5,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { themes, temaFilters, warnaOptions } from "@/constants/themes";
 import ThemeCard from "@/components/ui/theme-card";
@@ -20,12 +20,55 @@ const fadeInUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
 };
 
+/* Kecepatan dorong navbar, makin kecil makin pelan */
+const pushSpeed = 0.4;
+
 /* ============================================
    THEMES SECTION
    ============================================ */
 export default function Themes() {
   const [activeTema, setActiveTema] = useState("all");
   const [activeWarna, setActiveWarna] = useState("all");
+  const desktopBarRef = useRef<HTMLDivElement>(null);
+  const mobileBarRef = useRef<HTMLDivElement>(null);
+
+  /* ============================================
+     FILTER MENDORONG NAVBAR UTAMA
+     ============================================ */
+  useEffect(() => {
+    const root = document.documentElement;
+    let lastY = window.scrollY;
+    let push = 0;
+
+    const onScroll = () => {
+      const delta = window.scrollY - lastY;
+      lastY = window.scrollY;
+
+      // Pilih filter yang tampil
+      const bar = [desktopBarRef.current, mobileBarRef.current].find(
+        (el) => el && el.offsetHeight > 0,
+      );
+      const nav = document.querySelector("nav");
+      if (!bar || !nav) return;
+
+      const stickyTop = parseFloat(getComputedStyle(bar).top);
+      const isStuck = Math.abs(bar.getBoundingClientRect().top - stickyTop) < 2;
+
+      push = isStuck
+        ? Math.min(Math.max(push + delta * pushSpeed, 0), nav.offsetHeight)
+        : 0;
+
+      root.style.setProperty("--nav-push-time", isStuck ? "0s" : "0.6s");
+      root.style.setProperty("--nav-push", `${push}px`);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      root.style.removeProperty("--nav-push");
+      root.style.removeProperty("--nav-push-time");
+    };
+  }, []);
 
   const filteredThemes = themes.filter((theme) => {
     const matchTema = activeTema === "all" || theme.tema === activeTema;
@@ -72,7 +115,10 @@ export default function Themes() {
         </motion.div>
 
         {/* Filter Desktop */}
-        <div className="hidden md:block sticky top-22 z-30 -mx-4 px-4">
+        <div
+          ref={desktopBarRef}
+          className="hidden md:block sticky top-[calc(5.5rem-var(--nav-push,0px))] transition-[top] duration-(--nav-push-time) z-30 -mx-4 px-4"
+        >
           <div className="relative flex flex-wrap items-center justify-center gap-3 p-4">
             {/* Lapisan glass */}
             <div
@@ -127,7 +173,10 @@ export default function Themes() {
         <div className="hidden md:block h-4" />
 
         {/* Filter Mobile */}
-        <div className="md:hidden sticky top-16 z-30 pt-2 pb-3 -mx-4 px-4">
+        <div
+          ref={mobileBarRef}
+          className="md:hidden sticky top-[calc(4rem-var(--nav-push,0px))] transition-[top] duration-(--nav-push-time) z-30 pt-2 pb-3 -mx-4 px-4"
+        >
           <FilterMobile
             temaOptions={temaFilters}
             warnaOptions={warnaOptions}

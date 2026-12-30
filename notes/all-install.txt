@@ -56,3 +56,5 @@ npm install @prisma/adapter-mariadb mariadb
 # ============================================
 npm install -D tsx
 npm install -D dotenv
+
+npm install lenis

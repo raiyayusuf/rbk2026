@@ -150,7 +150,7 @@ export default function Navbar() {
         initial={{ y: "-100%" }}
         animate={{ y: "0%" }}
         transition={{ duration: 1.2, ease: smooth }}
-        className="fixed top-0 left-0 right-0 z-50 border-b border-white/40 bg-white/60 shadow-sm backdrop-blur-xl"
+        className="fixed top-0 left-0 right-0 z-50 border-b border-white/40 bg-white/60 shadow-sm backdrop-blur-xl -translate-y-(--nav-push) transition-[translate] duration-(--nav-push-time)"
       >
         <div className="container-custom">
           <div className="flex items-center justify-between h-16 md:h-20">
