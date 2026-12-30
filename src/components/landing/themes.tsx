@@ -7,10 +7,12 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLenis } from "lenis/react";
 import { themes, temaFilters, warnaOptions } from "@/constants/themes";
 import ThemeCard from "@/components/ui/theme-card";
 import Dropdown from "@/components/ui/dropdown";
 import FilterMobile from "@/components/ui/filter-mobile";
+import TabPill from "@/components/ui/tab-pill";
 
 /* ============================================
    ANIMATION VARIANTS
@@ -31,6 +33,37 @@ export default function Themes() {
   const [activeWarna, setActiveWarna] = useState("all");
   const desktopBarRef = useRef<HTMLDivElement>(null);
   const mobileBarRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const lenis = useLenis();
+
+  /* ============================================
+     GANTI FILTER, KEMBALI KE ATAS TEMA
+     ============================================ */
+  const changeFilter = (
+    current: string,
+    next: string,
+    setFilter: (value: string) => void,
+  ) => {
+    if (current === next) return;
+    setFilter(next);
+
+    const section = sectionRef.current;
+    const grid = gridRef.current;
+    if (!section || !grid || section.getBoundingClientRect().top >= 0) return;
+
+    // Tahan tinggi selama scroll
+    grid.style.minHeight = `${grid.offsetHeight}px`;
+    setTimeout(() => (grid.style.minHeight = ""), 1300);
+
+    if (lenis) lenis.scrollTo(section, { duration: 1.1, lock: true });
+    else section.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const changeTema = (value: string) =>
+    changeFilter(activeTema, value, setActiveTema);
+  const changeWarna = (value: string) =>
+    changeFilter(activeWarna, value, setActiveWarna);
 
   /* ============================================
      FILTER MENDORONG NAVBAR UTAMA
@@ -93,7 +126,7 @@ export default function Themes() {
   };
 
   return (
-    <section className="section-padding bg-white" id="themes">
+    <section ref={sectionRef} className="section-padding bg-white" id="themes">
       <div className="container-custom">
         {/* Header */}
         <motion.div
@@ -119,11 +152,20 @@ export default function Themes() {
           ref={desktopBarRef}
           className="hidden md:block sticky top-[calc(5.5rem-var(--nav-push,0px))] transition-[top] duration-(--nav-push-time) z-30 -mx-4 px-4"
         >
-          <div className="relative flex flex-wrap items-center justify-center gap-3 p-4">
+          <div className="relative mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-2 p-2">
             {/* Lapisan glass */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 -z-10 rounded-2xl border border-white/60 bg-white/55 shadow-[0_8px_32px_rgba(0,0,0,0.12)] ring-1 ring-gray-900/5 backdrop-blur-xl"
+              className="absolute inset-0 -z-10 rounded-4xl border border-white/60 bg-white/55 shadow-[0_8px_32px_rgba(0,0,0,0.12)] ring-1 ring-gray-900/5 backdrop-blur-xl"
+            />
+
+            {/* Pill biru meluncur */}
+            <TabPill
+              activeKey={activeTema}
+              items={temaFilters.map((filter) => ({
+                ...filter,
+                count: getTemaCount(filter.value),
+              }))}
             />
 
             {temaFilters.map((filter) => {
@@ -131,29 +173,15 @@ export default function Themes() {
               return (
                 <motion.button
                   key={filter.value}
-                  onClick={() => setActiveTema(filter.value)}
+                  onClick={() => changeTema(filter.value)}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className={`
-                    px-5 py-2.5 text-sm font-medium rounded-xl transition-all duration-300
-                    ${
-                      isActive
-                        ? "bg-white/80 text-rabiku-blue shadow-md ring-2 ring-rabiku-blue/20"
-                        : "text-gray-600 hover:text-gray-800 hover:bg-white/60"
-                    }
-                  `}
+                  data-tab={filter.value}
+                  aria-pressed={isActive}
+                  className="px-5 py-2.5 text-sm font-medium rounded-full text-gray-600 transition-colors duration-300 hover:text-gray-800 hover:bg-white/60"
                 >
                   {filter.label}
-                  <span
-                    className={`
-                      ml-1.5 px-2 py-0.5 text-xs rounded-full transition-all duration-300
-                      ${
-                        isActive
-                          ? "bg-rabiku-blue/10 text-rabiku-blue"
-                          : "bg-gray-900/5 text-gray-500"
-                      }
-                    `}
-                  >
+                  <span className="ml-1.5 px-2 py-0.5 text-xs rounded-full bg-gray-900/5 text-gray-500">
                     {getTemaCount(filter.value)}
                   </span>
                 </motion.button>
@@ -164,7 +192,7 @@ export default function Themes() {
               label="Semua Warna"
               options={warnaOptions}
               value={activeWarna}
-              onChange={setActiveWarna}
+              onChange={changeWarna}
               glass
             />
           </div>
@@ -182,8 +210,8 @@ export default function Themes() {
             warnaOptions={warnaOptions}
             activeTema={activeTema}
             activeWarna={activeWarna}
-            onTemaChange={setActiveTema}
-            onWarnaChange={setActiveWarna}
+            onTemaChange={changeTema}
+            onWarnaChange={changeWarna}
             onApply={() => {}}
             onCancel={() => {}}
             getTemaCount={getTemaCount}
@@ -191,36 +219,41 @@ export default function Themes() {
         </div>
 
         {/* Grid */}
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={`${activeTema}-${activeWarna}`}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.2 }}
-            className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
-          >
-            {filteredThemes.map((theme, index) => (
-              <motion.div
-                key={theme.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: Math.min(index, 7) * 0.04, duration: 0.3 }}
-              >
-                <ThemeCard
-                  title={theme.title}
-                  price={theme.price}
-                  image={theme.image}
-                  tema={theme.tema}
-                  warna={theme.warna}
-                  onView={() => handleView(theme)}
-                  onOrder={() => console.log(`Order ${theme.title}`)}
-                  onShare={() => console.log(`Share ${theme.title}`)}
-                />
-              </motion.div>
-            ))}
-          </motion.div>
-        </AnimatePresence>
+        <div ref={gridRef}>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={`${activeTema}-${activeWarna}`}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.2 }}
+              className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
+            >
+              {filteredThemes.map((theme, index) => (
+                <motion.div
+                  key={theme.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    delay: Math.min(index, 7) * 0.04,
+                    duration: 0.3,
+                  }}
+                >
+                  <ThemeCard
+                    title={theme.title}
+                    price={theme.price}
+                    image={theme.image}
+                    tema={theme.tema}
+                    warna={theme.warna}
+                    onView={() => handleView(theme)}
+                    onOrder={() => console.log(`Order ${theme.title}`)}
+                    onShare={() => console.log(`Share ${theme.title}`)}
+                  />
+                </motion.div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
+        </div>
 
         {/* Empty State */}
         {filteredThemes.length === 0 && (

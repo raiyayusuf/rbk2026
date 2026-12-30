@@ -11,10 +11,14 @@ import Testimonials from "@/components/landing/testimonials";
 import FAQ from "@/components/landing/faq";
 import Footer from "@/components/landing/footer";
 import WhatsAppButton from "@/components/ui/whatsapp-button";
+import SmoothScroll from "@/components/providers/smooth-scroll";
 
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-white [--curtain:clamp(64px,10vw,160px)]">
+      {/* Smooth Scroll */}
+      <SmoothScroll />
+
       <Navbar />
 
       {/* Lapisan putih (gorden) */}
