@@ -10,6 +10,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { faqs } from "@/constants/faq";
 import FAQItem from "@/components/ui/faq-item";
+import MountainWord from "@/components/ui/mountain-word";
 
 /* ============================================
    ANIMATION VARIANTS
@@ -70,7 +71,8 @@ export default function FAQ() {
             className="lg:col-span-2"
           >
             <h2 className="text-3xl md:text-4xl lg:text-4xl font-bold text-rabiku-blue leading-tight">
-              Frequently Asked Questions
+              Frequently Asked{" "}
+              <MountainWord text="Questions" className="text-rabiku-pink" />
             </h2>
             <p className="mt-3 text-base text-gray-500">
               Temukan jawaban atas pertanyaan yang paling sering ditanyakan

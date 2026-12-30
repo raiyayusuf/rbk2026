@@ -13,6 +13,7 @@ import ThemeCard from "@/components/ui/theme-card";
 import Dropdown from "@/components/ui/dropdown";
 import FilterMobile from "@/components/ui/filter-mobile";
 import TabPill from "@/components/ui/tab-pill";
+import MountainWord from "@/components/ui/mountain-word";
 
 /* ============================================
    ANIMATION VARIANTS
@@ -139,7 +140,7 @@ export default function Themes() {
           <h2 className="text-2xl md:text-4xl lg:text-4xl font-bold text-gray-900 leading-tight">
             Temukan Desain yang Menceritakan{" "}
             <span className="text-rabiku-blue">Kisah</span>{" "}
-            <span className="text-rabiku-pink">Cintamu</span>
+            <MountainWord text="Cintamu" className="text-rabiku-pink" />
           </h2>
           <p className="mt-4 text-md text-gray-500 max-w-2xl mx-auto">
             Setiap pasangan punya cerita unik. Pilih tema yang paling mewakili
