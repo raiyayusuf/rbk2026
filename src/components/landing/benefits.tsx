@@ -21,6 +21,7 @@ import {
   PencilSparkles,
 } from "lucide-react";
 import FeatureList from "@/components/ui/feature-list";
+import ScrollTour from "@/components/ui/scroll-tour";
 
 /* ============================================
    BENEFITS DATA
@@ -142,7 +143,7 @@ export default function Benefits() {
         aria-hidden="true"
         initial={reduceMotion ? "visible" : "hidden"}
         whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
+        viewport={{ once: true, amount: "some" }}
         className="pointer-events-none absolute inset-0 opacity-10"
       >
         <motion.div
@@ -180,37 +181,44 @@ export default function Benefits() {
           </p>
         </motion.div>
 
-        {/* Daftar dan Gambar */}
-        <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-12">
-          {/* Daftar Fitur */}
-          <FeatureList items={benefits} active={active} onSelect={setActive} />
+        {/* Auto buka saat scroll */}
+        <ScrollTour steps={benefits.length} onStep={setActive}>
+          {/* Daftar dan Gambar */}
+          <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-12">
+            {/* Daftar Fitur */}
+            <FeatureList
+              items={benefits}
+              active={active}
+              onSelect={setActive}
+            />
 
-          {/* Gambar Fitur */}
-          <div className="sticky top-20 z-10 order-first aspect-video overflow-hidden rounded-2xl bg-white shadow-lg lg:relative lg:top-0 lg:order-last">
-            {benefits.map(({ title, image }, i) => (
-              <motion.div
-                key={title}
-                aria-hidden={i !== active}
-                initial={false}
-                animate={{ opacity: i === active ? 1 : 0 }}
-                transition={{ duration: 0.6, ease: "easeInOut" }}
-                className="absolute inset-0"
-              >
-                <Image
-                  src={image}
-                  alt={title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 60vw"
-                  className="object-cover"
-                />
-                {/* Label dummy sementara */}
-                <span className="absolute bottom-3 left-3 rounded-full bg-white px-3 py-1 text-xs font-semibold text-gray-800 shadow">
-                  {title}
-                </span>
-              </motion.div>
-            ))}
+            {/* Gambar Fitur */}
+            <div className="sticky top-20 z-10 order-first aspect-video overflow-hidden rounded-2xl bg-white shadow-lg lg:relative lg:top-0 lg:order-last">
+              {benefits.map(({ title, image }, i) => (
+                <motion.div
+                  key={title}
+                  aria-hidden={i !== active}
+                  initial={false}
+                  animate={{ opacity: i === active ? 1 : 0 }}
+                  transition={{ duration: 0.6, ease: "easeInOut" }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={image}
+                    alt={title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 60vw"
+                    className="object-cover"
+                  />
+                  {/* Label dummy sementara */}
+                  <span className="absolute bottom-3 left-3 rounded-full bg-white px-3 py-1 text-xs font-semibold text-gray-800 shadow">
+                    {title}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
           </div>
-        </div>
+        </ScrollTour>
       </div>
     </section>
   );

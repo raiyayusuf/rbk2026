@@ -78,7 +78,7 @@ export default function FeatureList({
             className={`flex h-full w-full cursor-pointer items-start gap-3 rounded-2xl px-3 text-left ${
               onPill
                 ? "text-white"
-                : "text-rabiku-pink transition-colors duration-300 hover:bg-white/60"
+                : "text-rabiku-pink/55 transition-colors duration-300 hover:text-rabiku-pink focus-visible:text-rabiku-pink"
             }`}
           >
             {/* Ikon membesar halus */}
