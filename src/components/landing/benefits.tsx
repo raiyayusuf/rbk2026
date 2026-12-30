@@ -5,6 +5,8 @@
 
 "use client";
 
+import { useState } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   Palette,
@@ -18,70 +20,84 @@ import {
   Smartphone,
   PencilSparkles,
 } from "lucide-react";
+import FeatureList from "@/components/ui/feature-list";
 
 /* ============================================
-   BENEFITS DATA 
+   BENEFITS DATA
+   Ganti image per fitur di sini
    ============================================ */
+const dummyImage = "/dummy-image/place-holder/placeholder-image.png";
+
 const benefits = [
   {
     icon: Palette,
     title: "Tema Eksklusif",
     description:
       "Pilih dari 5 tema warna elegan yang bisa disesuaikan dengan gaya pernikahanmu.",
+    image: dummyImage,
   },
   {
     icon: Images,
     title: "Gallery Foto",
     description:
       "Share momen indahmu dengan pasangan melalui slideshow yang keren dan elegan.",
+    image: dummyImage,
   },
   {
     icon: MessageSquareHeart,
     title: "Story Cinta",
     description:
       "Ceritakan perjalanan cinta kalian dengan timeline interaktif yang romantis dan berkesan.",
+    image: dummyImage,
   },
   {
     icon: Music,
     title: "Musik Pengiring",
     description:
       "Tambahkan lagu favoritmu untuk menemani tamu saat membuka undangan digital.",
+    image: dummyImage,
   },
   {
     icon: CalendarClock,
     title: "Hitungan Mundur",
     description:
       "Jangan sampai terlewatkan momen indahmu, hitung mundur tanggal acara pernikahanmu.",
+    image: dummyImage,
   },
   {
     icon: UsersRound,
     title: "Bagikan dengan Nama Tamu",
     description:
       "Buat link undangan dengan nama tamu agar lebih eksklusif dan personal.",
+    image: dummyImage,
   },
   {
     icon: WalletMinimal,
     title: "Amplop Digital",
     description:
       "Tamu undangan bisa mengirim amplop secara digital dengan mudah dan praktis.",
+    image: dummyImage,
   },
   {
     icon: MapPinHouse,
     title: "Navigasi Lokasi",
     description:
       "All in one navigasi lengkap, agar para tamu tidak tersesat saat ke tempatmu.",
+    image: dummyImage,
   },
   {
     icon: Smartphone,
     title: "Responsive Mobile",
     description:
       "Tampilan website yang indah di semua perangkat, dari HP hingga desktop.",
+    image: dummyImage,
   },
   {
     icon: PencilSparkles,
     title: "Mudah Diedit",
     description:
       "Kustomisasi konten dengan mudah kapan saja, tanpa perlu keahlian coding.",
+    image: dummyImage,
   },
 ];
 
@@ -90,31 +106,7 @@ const benefits = [
    ============================================ */
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6 },
-  },
-};
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.2,
-    },
-  },
-};
-
-const itemCard = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5 },
-  },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
 };
 
 const liquidFill = {
@@ -138,10 +130,11 @@ const liquidWave = {
    ============================================ */
 export default function Benefits() {
   const reduceMotion = useReducedMotion();
+  const [active, setActive] = useState(0);
 
   return (
     <section
-      className="relative overflow-hidden py-16 md:py-24 bg-white"
+      className="relative overflow-clip py-16 md:py-24 bg-white"
       id="benefits"
     >
       {/* Liquid Fill Background */}
@@ -187,40 +180,37 @@ export default function Benefits() {
           </p>
         </motion.div>
 
-        {/* Benefits Grid */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={staggerContainer}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6"
-        >
-          {benefits.map((benefit, index) => {
-            const Icon = benefit.icon;
-            return (
-              <motion.div
-                key={index}
-                variants={itemCard}
-                className="group bg-white rounded-2xl p-4 sm:p-6 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-gray-100 flex items-start gap-4 sm:flex-col sm:items-center sm:text-center"
-              >
-                {/* Icon - Kiri di mobile, atas di desktop */}
-                <div className="inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-rabiku-pink/10 text-rabiku-pink group-hover:bg-rabiku-pink group-hover:text-white transition-all duration-300 shrink-0">
-                  <Icon size={28} className="md:size-10" />
-                </div>
+        {/* Daftar dan Gambar */}
+        <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-12">
+          {/* Daftar Fitur */}
+          <FeatureList items={benefits} active={active} onSelect={setActive} />
 
-                {/* Content */}
-                <div className="flex-1 sm:text-center">
-                  <h3 className="text-sm sm:text-base font-semibold text-gray-800 mb-1 sm:mb-2">
-                    {benefit.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-gray-500 leading-relaxed">
-                    {benefit.description}
-                  </p>
-                </div>
+          {/* Gambar Fitur */}
+          <div className="sticky top-20 z-10 order-first aspect-video overflow-hidden rounded-2xl bg-white shadow-lg lg:relative lg:top-0 lg:order-last">
+            {benefits.map(({ title, image }, i) => (
+              <motion.div
+                key={title}
+                aria-hidden={i !== active}
+                initial={false}
+                animate={{ opacity: i === active ? 1 : 0 }}
+                transition={{ duration: 0.6, ease: "easeInOut" }}
+                className="absolute inset-0"
+              >
+                <Image
+                  src={image}
+                  alt={title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 60vw"
+                  className="object-cover"
+                />
+                {/* Label dummy sementara */}
+                <span className="absolute bottom-3 left-3 rounded-full bg-white px-3 py-1 text-xs font-semibold text-gray-800 shadow">
+                  {title}
+                </span>
               </motion.div>
-            );
-          })}
-        </motion.div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
