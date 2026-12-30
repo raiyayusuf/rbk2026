@@ -5,10 +5,10 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Parisienne } from "next/font/google";
-import { motion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 
 /* ============================================
    FONT SCRIPT
@@ -22,15 +22,21 @@ const scriptFont = Parisienne({
 /* ============================================
    ANIMATION VARIANTS
    ============================================ */
-const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-};
+const smooth: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-const fadeInUpDelayed = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.2 } },
-};
+/* Jarak awal kartu dari posisi normal */
+const introOffset = 85;
+/* Lama intro kartu (detik) */
+const introTime = 3.5;
+
+/* Tinggi naik (px): huruf di-hover, tetangga, tetangga kedua */
+const lift = [-14, -7, -2];
+
+/* ============================================
+   TITLE ANIMATION DATA
+   ============================================ */
+const titleWords = "Buat Undangan Digital Impianmu dengan".split(" ");
+const mountainLetters = "Sentuhan".split("");
 
 /* ============================================
    SCROLLING CARD DATA
@@ -85,37 +91,103 @@ const columns: HeroColumn[] = [
 /* ============================================
    SCROLLING COLUMN COMPONENT
    ============================================ */
-const ScrollingColumn = ({ direction, duration, cards }: HeroColumn) => (
-  <div
-    className="flex shrink-0 flex-col will-change-transform motion-reduce:animate-none!"
-    style={{
-      animation: `hero-scroll ${duration}s linear infinite`,
-      animationDirection: direction === "up" ? "normal" : "reverse",
-    }}
-  >
-    {/* Kartu digandakan */}
-    {[...cards, ...cards].map((item, index) => (
-      <div key={index} className="pb-4 lg:pb-6">
-        <div
-          className="relative aspect-9/19 w-28 overflow-hidden rounded-3xl shadow-lg lg:w-36 xl:w-48"
-          style={{
-            backgroundImage: `linear-gradient(160deg, ${item.gradient[0]}, ${item.gradient[1]})`,
-          }}
-        >
-          {item.image && (
-            <Image
-              src={item.image}
-              alt="Contoh undangan Rabiku"
-              fill
-              sizes="(max-width: 1280px) 144px, 192px"
-              className="object-cover"
-            />
-          )}
-        </div>
+const ScrollingColumn = ({ direction, duration, cards }: HeroColumn) => {
+  const windowRef = useRef<HTMLDivElement>(null);
+  const [endSlope, setEndSlope] = useState<number | null>(null);
+
+  // Akhir intro = kecepatan scroll
+  useEffect(() => {
+    const el = windowRef.current;
+    const track = el?.firstElementChild as HTMLElement | null;
+    if (!el || !track) return;
+
+    const distance = (el.offsetHeight * introOffset) / 100;
+    const speed = track.offsetHeight / 2 / duration;
+    setEndSlope(Math.min((speed * introTime) / distance, 1));
+  }, [duration]);
+
+  const start = `${direction === "up" ? introOffset : -introOffset}%`;
+
+  return (
+    <motion.div
+      ref={windowRef}
+      className="-mx-3 h-full overflow-hidden px-3"
+      initial={{ y: start }}
+      animate={{ y: endSlope === null ? start : "0%" }}
+      transition={{
+        duration: introTime,
+        ease: [0.25, 0.5, 0.6, 1 - 0.4 * (endSlope ?? 0)],
+      }}
+    >
+      <div
+        className="flex shrink-0 flex-col will-change-transform motion-reduce:animate-none!"
+        style={{
+          animation:
+            endSlope !== null
+              ? `hero-scroll ${duration}s linear ${introTime}s infinite ${direction === "up" ? "normal" : "reverse"}`
+              : undefined,
+        }}
+      >
+        {/* Kartu digandakan */}
+        {[...cards, ...cards].map((item, index) => (
+          <div key={index} className="pb-4 lg:pb-6">
+            <div
+              className="relative aspect-9/19 w-28 overflow-hidden rounded-3xl shadow-lg lg:w-36 xl:w-48"
+              style={{
+                backgroundImage: `linear-gradient(160deg, ${item.gradient[0]}, ${item.gradient[1]})`,
+              }}
+            >
+              {item.image && (
+                <Image
+                  src={item.image}
+                  alt="Contoh undangan Rabiku"
+                  fill
+                  sizes="(max-width: 1280px) 144px, 192px"
+                  className="object-cover"
+                />
+              )}
+            </div>
+          </div>
+        ))}
       </div>
-    ))}
-  </div>
-);
+    </motion.div>
+  );
+};
+
+/* ============================================
+   MOUNTAIN WORD COMPONENT
+   ============================================ */
+const MountainWord = () => {
+  const [hovered, setHovered] = useState<number | null>(null);
+
+  return (
+    <span
+      className="inline-block whitespace-nowrap text-rabiku-blue"
+      onMouseLeave={() => setHovered(null)}
+    >
+      {mountainLetters.map((letter, i) => (
+        <motion.span
+          key={i}
+          className="inline-block"
+          onMouseEnter={() => setHovered(i)}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.4 + i * 0.06, duration: 0.7, ease: smooth }}
+        >
+          <motion.span
+            className="inline-block"
+            animate={{
+              y: hovered === null ? 0 : (lift[Math.abs(i - hovered)] ?? 0),
+            }}
+            transition={{ type: "spring", stiffness: 260, damping: 18 }}
+          >
+            {letter}
+          </motion.span>
+        </motion.span>
+      ))}
+    </span>
+  );
+};
 
 /* ============================================
    HERO COMPONENT
@@ -147,61 +219,81 @@ export default function Hero() {
   }
 
   return (
-    <section className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-white pt-24 md:pt-20">
-      <div className="container-custom relative z-10">
-        {/* Left Side - Text Content */}
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={fadeInUp}
-          className="text-center md:w-1/2 md:pr-6 md:text-left"
-        >
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-            Buat Undangan Digital Impianmu dengan{" "}
-            <span className="text-rabiku-blue">Sentuhan</span>{" "}
-            <span
-              className={`${scriptFont.className} text-[1.3em] font-normal leading-none text-rabiku-pink`}
+    <MotionConfig reducedMotion="user">
+      <section className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-white pt-24 md:pt-20">
+        <div className="container-custom relative z-10">
+          {/* Left Side - Text Content */}
+          <div className="text-center md:w-1/2 md:pr-6 md:text-left">
+            <h1
+              aria-label="Buat Undangan Digital Impianmu dengan Sentuhan Elegan"
+              className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight"
             >
-              Elegan
-            </span>
-          </h1>
+              <span aria-hidden="true">
+                {/* Slide per kata */}
+                {titleWords.map((word, i) => (
+                  <span key={word}>
+                    <motion.span
+                      className="inline-block"
+                      initial={{ opacity: 0, x: -40 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{
+                        delay: 0.4 + i * 0.25,
+                        duration: 0.9,
+                        ease: smooth,
+                      }}
+                    >
+                      {word}
+                    </motion.span>{" "}
+                  </span>
+                ))}
+                {/* Efek gunung */}
+                <MountainWord /> {/* Fade in Elegan */}
+                <motion.span
+                  className={`${scriptFont.className} inline-block text-[1.3em] font-normal leading-none text-rabiku-pink`}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 2, duration: 1.2, ease: "easeInOut" }}
+                >
+                  Elegan
+                </motion.span>
+              </span>
+            </h1>
 
-          <motion.p
-            initial="hidden"
-            animate="visible"
-            variants={fadeInUpDelayed}
-            className="mt-4 text-sm md:text-base text-gray-500 max-w-2xl leading-relaxed md:mx-0 mx-auto"
-          >
-            Pilih dari puluhan tema eksklusif, tambahkan foto, RSVP dan nikmati
-            revisi sepuasnya. Wujudkan pernikahan impian dengan cara yang lebih
-            modern dan bermakna.
-          </motion.p>
-        </motion.div>
-      </div>
-
-      {/* Animasi scroll kartu */}
-      <style>{`@keyframes hero-scroll { to { transform: translateY(-50%); } }`}</style>
-
-      {/* Scrolling Card Columns */}
-      <motion.div
-        aria-hidden="true"
-        initial="hidden"
-        animate="visible"
-        variants={fadeInUpDelayed}
-        className="relative mt-8 h-112 w-full overflow-hidden md:absolute md:inset-y-0 md:right-0 md:mt-0 md:h-auto md:w-[65%]"
-      >
-        <div className="absolute inset-x-0 -bottom-1/5 -top-1/5 flex rotate-10 items-start justify-center gap-4 md:left-[23%] lg:gap-6">
-          {columns.map((column, index) => (
-            <ScrollingColumn key={index} {...column} />
-          ))}
+            {/* Paragraf slide up */}
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 2.4, duration: 1, ease: smooth }}
+              className="mt-4 text-sm md:text-base text-gray-500 max-w-2xl leading-relaxed md:mx-0 mx-auto"
+            >
+              Pilih dari puluhan tema eksklusif, tambahkan foto, RSVP dan
+              nikmati revisi sepuasnya. Wujudkan pernikahan impian dengan cara
+              yang lebih modern dan bermakna.
+            </motion.p>
+          </div>
         </div>
 
-        {/* Efek pudar atas */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-linear-to-b from-white via-white/70 to-transparent md:h-44" />
+        {/* Animasi scroll kartu */}
+        <style>{`@keyframes hero-scroll { to { transform: translateY(-50%); } }`}</style>
 
-        {/* Efek pudar bawah */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-white via-white/70 to-transparent md:h-44" />
-      </motion.div>
-    </section>
+        {/* Scrolling Card Columns */}
+        <div
+          aria-hidden="true"
+          className="relative mt-8 h-112 w-full overflow-hidden md:absolute md:inset-y-0 md:right-0 md:mt-0 md:h-auto md:w-[65%]"
+        >
+          <div className="absolute inset-x-0 -bottom-1/5 -top-1/5 flex rotate-10 items-start justify-center gap-4 md:left-[23%] lg:gap-6">
+            {columns.map((column, index) => (
+              <ScrollingColumn key={index} {...column} />
+            ))}
+          </div>
+
+          {/* Efek pudar atas */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-linear-to-b from-white via-white/70 to-transparent md:h-44" />
+
+          {/* Efek pudar bawah */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-white via-white/70 to-transparent md:h-44" />
+        </div>
+      </section>
+    </MotionConfig>
   );
 }

@@ -8,7 +8,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import {
   LogIn,
   Palette,
@@ -35,6 +35,17 @@ const glass = {
   normal: "border-white/60 bg-white/55",
   onFooter: "border-white/30 bg-white/10",
 };
+
+/* ============================================
+   ANIMATION INTRO
+   ============================================ */
+const smooth: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+const slideIn = (from: { x?: number; y?: number }, delay: number) => ({
+  initial: { opacity: 0, ...from },
+  animate: { opacity: 1, x: 0, y: 0 },
+  transition: { delay, duration: 1.4, ease: smooth },
+});
 
 /* ============================================
    NAV BUTTON COMPONENT
@@ -133,74 +144,90 @@ export default function Navbar() {
   };
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       {/* Navbar atas: glass */}
-      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/40 bg-white/60 shadow-sm backdrop-blur-xl">
+      <motion.nav
+        initial={{ y: "-100%" }}
+        animate={{ y: "0%" }}
+        transition={{ duration: 1.2, ease: smooth }}
+        className="fixed top-0 left-0 right-0 z-50 border-b border-white/40 bg-white/60 shadow-sm backdrop-blur-xl"
+      >
         <div className="container-custom">
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
-            <Link
-              href="/"
-              onClick={scrollToTop}
-              className="flex items-center shrink-0"
-            >
-              <motion.div whileHover={jelly} transition={{ duration: 0.6 }}>
-                <Image
-                  src="/logo/logo-rabiku-text-color.png"
-                  alt="Rabiku.com"
-                  width={160}
-                  height={45}
-                  className="h-9 w-auto object-contain"
-                  priority
-                  loading="eager"
-                />
-              </motion.div>
-            </Link>
+            <motion.div {...slideIn({ x: -80 }, 0.8)} className="shrink-0">
+              <Link
+                href="/"
+                onClick={scrollToTop}
+                className="flex items-center"
+              >
+                <motion.div whileHover={jelly} transition={{ duration: 0.6 }}>
+                  <Image
+                    src="/logo/logo-rabiku-text-color.png"
+                    alt="Rabiku.com"
+                    width={160}
+                    height={45}
+                    className="h-9 w-auto object-contain"
+                    priority
+                    loading="eager"
+                  />
+                </motion.div>
+              </Link>
+            </motion.div>
 
             {/* Desktop Menu */}
             <div className="hidden md:flex items-center justify-center gap-10 flex-1">
-              {navLinks.map(({ href, label }) => {
+              {navLinks.map(({ href, label }, i) => {
                 const isActive = activeLink === href;
                 return (
-                  <Link
+                  <motion.div
                     key={href}
-                    href={href}
-                    className={`relative text-base font-medium transition-all duration-200 ${
-                      isActive
-                        ? "text-rabiku-blue"
-                        : "text-gray-400 hover:text-rabiku-blue"
-                    }`}
+                    {...slideIn({ y: -40 }, 1.2 + i * 0.3)}
                   >
-                    {label}
-                    {isActive && (
-                      <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-rabiku-blue rounded-full" />
-                    )}
-                  </Link>
+                    <Link
+                      href={href}
+                      className={`relative text-base font-medium transition-all duration-200 ${
+                        isActive
+                          ? "text-rabiku-blue"
+                          : "text-gray-400 hover:text-rabiku-blue"
+                      }`}
+                    >
+                      {label}
+                      {isActive && (
+                        <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-rabiku-blue rounded-full" />
+                      )}
+                    </Link>
+                  </motion.div>
                 );
               })}
             </div>
 
             {/* Desktop Login */}
-            <div className="hidden md:flex items-center shrink-0">
+            <motion.div
+              {...slideIn({ x: 80 }, 2.4)}
+              className="hidden md:flex items-center shrink-0"
+            >
               <Link href="/login">
                 <NavButton>
                   <span>Masuk</span>
                   <LogIn size={18} className="shrink-0" />
                 </NavButton>
               </Link>
-            </div>
+            </motion.div>
 
             {/* Mobile Login */}
-            <Link
-              href="/login"
-              className="flex items-center gap-2 rounded-full bg-rabiku-pink px-5 py-2 text-sm font-semibold text-white shadow-md active:bg-rabiku-pink-dark md:hidden"
-            >
-              <span>Masuk</span>
-              <LogIn size={18} />
-            </Link>
+            <motion.div {...slideIn({ x: 80 }, 1.2)} className="md:hidden">
+              <Link
+                href="/login"
+                className="flex items-center gap-2 rounded-full bg-rabiku-pink px-5 py-2 text-sm font-semibold text-white shadow-md active:bg-rabiku-pink-dark"
+              >
+                <span>Masuk</span>
+                <LogIn size={18} />
+              </Link>
+            </motion.div>
           </div>
         </div>
-      </nav>
+      </motion.nav>
 
       {/* Mobile Bottom Navbar: glass */}
       <nav
@@ -234,6 +261,6 @@ export default function Navbar() {
           })}
         </ul>
       </nav>
-    </>
+    </MotionConfig>
   );
 }
