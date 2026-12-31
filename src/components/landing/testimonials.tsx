@@ -19,7 +19,10 @@ export default function Testimonials() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="flex h-svh min-h-150 flex-col justify-between overflow-hidden bg-white pt-20 pb-24 md:pt-24 md:pb-4">
-        <style>{`@keyframes wave-glide { to { transform: translateX(-50%); } }`}</style>
+        <style>{`
+          @keyframes wave-glide { to { transform: translateX(-50%); } }
+          @keyframes wave-float { 0%, 100% { translate: 0 -7px; } 50% { translate: 0 7px; } }
+        `}</style>
 
         {/* Ombak Atas */}
         <div aria-hidden>

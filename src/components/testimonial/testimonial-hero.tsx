@@ -7,12 +7,13 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, MotionConfig } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { testimonials, type Testimonial } from "@/constants/testimonials";
-import Modal from "@/components/modals/modal";
 import Stars from "@/components/ui/stars";
+import LiquidGlass from "@/components/ui/liquid-glass";
 import JellyWobble from "@/components/ui/jelly-wobble";
+import { isDarkImage } from "@/lib/image-tone";
 
 /* ============================================
    STACK LAYOUT (SESUAI FIGMA)
@@ -33,14 +34,91 @@ const average = (
 ).toLocaleString("id-ID", { maximumFractionDigits: 1 });
 
 /* ============================================
+   STACK CARD
+   ============================================ */
+interface StackCardProps {
+  item: Testimonial;
+  rotate: number;
+  open: boolean;
+  onRaise: () => void;
+  onToggle: () => void;
+}
+
+const StackCard = ({
+  item,
+  rotate,
+  open,
+  onRaise,
+  onToggle,
+}: StackCardProps) => {
+  const [dark, setDark] = useState(false);
+
+  return (
+    <motion.button
+      type="button"
+      onClick={onToggle}
+      onHoverStart={onRaise}
+      onFocus={onRaise}
+      aria-expanded={open}
+      aria-label={`Cerita ${item.couple}`}
+      initial={false}
+      animate={{ rotate: open ? 0 : rotate, scale: open ? 1.35 : 1, y: 0 }}
+      whileHover={{ rotate: 0, scale: open ? 1.35 : 1.18, y: -12 }}
+      transition={{ type: "spring", stiffness: 260, damping: 22 }}
+      className="group relative block size-full cursor-pointer overflow-hidden rounded-2xl border border-white bg-gray-100 text-left shadow-lg hover:shadow-2xl"
+    >
+      <Image
+        src={item.image}
+        alt=""
+        fill
+        loading="eager"
+        sizes="(min-width: 768px) 220px, 37vw"
+        className="object-cover"
+        onLoad={(e) => setDark(isDarkImage(e.currentTarget))}
+      />
+
+      {/* Detail dan Cerita */}
+      <LiquidGlass
+        dark={dark}
+        className={`px-2 pb-2 transition-opacity ${open ? "" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"}`}
+      >
+        <span className="block truncate text-[11px] font-semibold">
+          {item.couple}
+        </span>
+        <span className="block text-[10px]">{item.date}</span>
+        <Stars rating={item.rating} size={10} />
+        {open && (
+          <span
+            data-lenis-prevent
+            className="mt-1 block max-h-24 overflow-y-auto text-[10px] leading-snug scrollbar-hide"
+          >
+            {item.text}
+          </span>
+        )}
+      </LiquidGlass>
+    </motion.button>
+  );
+};
+
+/* ============================================
    MAIN COMPONENT
    ============================================ */
 export default function TestimonialHero() {
-  const [selected, setSelected] = useState<Testimonial | null>(null);
+  const [openId, setOpenId] = useState<number | null>(null);
+  const [order, setOrder] = useState(() => stack.map((card) => card.id));
+
+  // Card terakhir disentuh jadi paling atas
+  const raise = (id: number) =>
+    setOrder((prev) => [...prev.filter((n) => n !== id), id]);
+
+  const toggle = (id: number) => {
+    raise(id);
+    setOpenId((prev) => (prev === id ? null : id));
+  };
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="flex min-h-svh items-center overflow-hidden pt-20">
+      <section className="flex min-h-svh items-center pt-20">
         <div className="container-custom grid items-center gap-12 py-8 md:grid-cols-2">
           {/* Teks Hero */}
           <div className="text-center md:text-left">
@@ -80,57 +158,31 @@ export default function TestimonialHero() {
               if (!item) return null;
 
               return (
-                <motion.button
+                <motion.div
                   key={id}
-                  type="button"
-                  onClick={() => setSelected(item)}
-                  aria-label={`Baca cerita ${item.couple}`}
-                  initial={{ opacity: 0, y: 60, rotate: 0 }}
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                    rotate,
-                    transition: { delay: i * 0.12, duration: 0.6 },
+                  initial={{ opacity: 0, y: 60 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.12, duration: 0.6 }}
+                  style={{
+                    left: `${left}%`,
+                    top: `${top}%`,
+                    zIndex: order.indexOf(id) + 1,
                   }}
-                  whileHover={{ scale: 1.18, rotate: 0, y: -12 }}
-                  whileFocus={{ scale: 1.18, rotate: 0, y: -12 }}
-                  transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                  style={{ left: `${left}%`, top: `${top}%` }}
-                  className="group absolute aspect-3/4 w-[27%] cursor-pointer overflow-hidden rounded-2xl border-4 border-white bg-gray-100 shadow-lg hover:z-20 hover:shadow-2xl focus-visible:z-20"
+                  className="absolute aspect-3/4 w-[27%]"
                 >
-                  <Image
-                    src={item.image}
-                    alt=""
-                    fill
-                    loading="eager"
-                    sizes="(min-width: 768px) 170px, 27vw"
-                    className="object-cover"
+                  <StackCard
+                    item={item}
+                    rotate={rotate}
+                    open={openId === id}
+                    onRaise={() => raise(id)}
+                    onToggle={() => toggle(id)}
                   />
-                  <span className="absolute inset-x-0 bottom-0 bg-white/85 py-1 text-[10px] font-semibold text-gray-900 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                    {item.couple}
-                  </span>
-                </motion.button>
+                </motion.div>
               );
             })}
           </div>
         </div>
       </section>
-
-      {/* Popup Cerita */}
-      <AnimatePresence>
-        {selected && (
-          <Modal
-            title={`dari ${selected.couple}`}
-            onClose={() => setSelected(null)}
-          >
-            <Stars rating={selected.rating} size={16} />
-            <p className="mt-1 text-xs text-gray-500">{selected.date}</p>
-            <p className="mt-4 text-sm leading-relaxed text-gray-700">
-              {selected.text}
-            </p>
-          </Modal>
-        )}
-      </AnimatePresence>
     </MotionConfig>
   );
 }

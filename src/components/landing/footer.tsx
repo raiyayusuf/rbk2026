@@ -24,10 +24,10 @@ const description =
   "Platform pembuatan undangan pernikahan digital premium. Kami membantu Anda menyebarkan kabar bahagia dengan cara yang lebih elegan, cepat, dan modern.";
 
 const navLinks = [
-  { label: "Tema", href: "#themes" },
-  { label: "Tentang", href: "#benefits" },
-  { label: "Testimonial", href: "#testimonials" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Tema", href: "/#themes" },
+  { label: "Tentang", href: "/#benefits" },
+  { label: "Testimonial", href: "/#testimonials" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 const whatsappMessage =

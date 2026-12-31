@@ -1,12 +1,13 @@
 /* ============================================
    src/components/testimonial/testimonial-grid.tsx
-   GRID TESTIMONIAL 5X3 + PAGINATION
+   GRID SEMUA TESTIMONIAL
    ============================================ */
 
 "use client";
 
 import { useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
+import { ArrowUp } from "lucide-react";
 import { testimonials } from "@/constants/testimonials";
 import TestimonialCard from "@/components/ui/testimonial-card";
 import FlipCard from "@/components/ui/flip-card";
@@ -14,18 +15,17 @@ import FlipCard from "@/components/ui/flip-card";
 /* ============================================
    GRID CONFIG
    ============================================ */
-const PER_PAGE = 15;
-const STEP_MS = 120;
-const totalPages = Math.ceil(testimonials.length / PER_PAGE);
+const BATCH = 25;
+const STEP_MS = 100;
 
 /* ============================================
    MAIN COMPONENT
    ============================================ */
 export default function TestimonialGrid() {
-  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(BATCH);
   const [target, setTarget] = useState(0);
   const [shown, setShown] = useState(0);
-  const items = testimonials.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+  const hasMore = limit < testimonials.length;
 
   /* ============================================
      ANTRIAN FLIP SATU PER SATU
@@ -36,21 +36,16 @@ export default function TestimonialGrid() {
     return () => clearTimeout(timer);
   }, [shown, target]);
 
-  const goToPage = (next: number) => {
-    if (next === page) return;
-    setPage(next);
-    setTarget(0);
-    setShown(0);
+  const backToTop = () =>
     document.getElementById("cerita")?.scrollIntoView({ behavior: "smooth" });
-  };
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="cerita" className="section-padding scroll-mt-4">
+      <section id="cerita" className="section-padding">
         <div className="container-custom">
           {/* Testimonial Grid */}
           <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
-            {items.map((item, index) => (
+            {testimonials.slice(0, limit).map((item, index) => (
               <FlipCard
                 key={item.id}
                 show={index < shown}
@@ -61,22 +56,26 @@ export default function TestimonialGrid() {
             ))}
           </div>
 
-          {/* Pagination */}
-          <div className="mt-8 flex justify-center gap-2">
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+          {/* Muat Lagi atau Ke Atas */}
+          <div className="mt-10 flex justify-center">
+            {hasMore ? (
               <button
-                key={n}
                 type="button"
-                onClick={() => goToPage(n)}
-                className={`size-10 cursor-pointer rounded-lg text-sm font-medium ${
-                  n === page
-                    ? "bg-rabiku-blue text-white shadow-md"
-                    : "text-gray-600 hover:bg-gray-100"
-                }`}
+                onClick={() => setLimit((n) => n + BATCH)}
+                className="cursor-pointer text-sm font-semibold text-rabiku-blue hover:underline"
               >
-                {n}
+                Lihat cerita lainnya
               </button>
-            ))}
+            ) : (
+              <button
+                type="button"
+                onClick={backToTop}
+                aria-label="Kembali ke atas"
+                className="cursor-pointer text-rabiku-blue transition-transform hover:-translate-y-1"
+              >
+                <ArrowUp size={28} />
+              </button>
+            )}
           </div>
         </div>
       </section>

@@ -5,9 +5,12 @@
 
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import Stars from "@/components/ui/stars";
+import LiquidGlass from "@/components/ui/liquid-glass";
+import { isDarkImage } from "@/lib/image-tone";
 import type { Testimonial } from "@/constants/testimonials";
 
 /* ============================================
@@ -23,8 +26,38 @@ interface WaveRowProps {
    ============================================ */
 const PERIOD = 6;
 const DURATION = 60;
+const FLOAT_TIME = 4;
+const HEIGHT = 7;
 
 const wave = (i: number) => (1 - Math.cos((2 * Math.PI * i) / PERIOD)) / 2;
+
+/* ============================================
+   WAVE CARD
+   ============================================ */
+const WaveCard = ({ item }: { item: Testimonial }) => {
+  const [dark, setDark] = useState(false);
+
+  return (
+    <div className="relative aspect-3/4 w-[clamp(96px,13svh,132px)] overflow-hidden rounded-xl bg-gray-100 shadow-md">
+      <Image
+        src={item.image}
+        alt=""
+        fill
+        loading="eager"
+        sizes="132px"
+        className="object-cover"
+        onLoad={(e) => setDark(isDarkImage(e.currentTarget))}
+      />
+
+      {/* Identitas */}
+      <LiquidGlass dark={dark} className="px-2 pb-1.5">
+        <p className="truncate text-[10px] font-semibold">dari {item.couple}</p>
+        <p className="truncate text-[9px]">{item.date}</p>
+        <Stars rating={item.rating} size={9} />
+      </LiquidGlass>
+    </div>
+  );
+};
 
 /* ============================================
    MAIN COMPONENT
@@ -41,8 +74,9 @@ const WaveRow = ({ items, direction }: WaveRowProps) => (
     >
       {/* Track Berulang */}
       <div
-        className="flex w-max pb-[5svh] motion-reduce:animate-none!"
+        className="flex w-max pt-2 motion-reduce:animate-none!"
         style={{
+          paddingBottom: `calc(${HEIGHT}svh + 8px)`,
           animation: `wave-glide ${DURATION}s linear infinite ${direction === "left" ? "normal" : "reverse"}`,
         }}
       >
@@ -51,27 +85,18 @@ const WaveRow = ({ items, direction }: WaveRowProps) => (
             key={i}
             className="pr-3 md:pr-5"
             style={{
-              transform: `translateY(${wave(i % items.length) * 5}svh)`,
+              transform: `translateY(${wave(i % items.length) * HEIGHT}svh)`,
             }}
           >
-            <div className="relative aspect-3/4 w-[clamp(104px,15svh,150px)] overflow-hidden rounded-xl bg-gray-100 shadow-md">
-              <Image
-                src={item.image}
-                alt=""
-                fill
-                loading="eager"
-                sizes="150px"
-                className="object-cover"
-              />
-
-              {/* Identitas */}
-              <div className="absolute inset-x-1 bottom-1 rounded-lg bg-white/85 px-1.5 py-1 backdrop-blur-sm">
-                <p className="truncate text-[10px] font-semibold text-gray-900">
-                  dari {item.couple}
-                </p>
-                <p className="truncate text-[9px] text-gray-600">{item.date}</p>
-                <Stars rating={item.rating} size={9} />
-              </div>
+            {/* Efek Mengambang */}
+            <div
+              className="motion-reduce:animate-none!"
+              style={{
+                animation: `wave-float ${FLOAT_TIME}s ease-in-out infinite`,
+                animationDelay: `${-((i % PERIOD) * FLOAT_TIME) / PERIOD}s`,
+              }}
+            >
+              <WaveCard item={item} />
             </div>
           </div>
         ))}

@@ -4,9 +4,8 @@
    ============================================ */
 
 import type { Metadata } from "next";
-import Link from "next/link";
-import Image from "next/image";
-import { ArrowLeft } from "lucide-react";
+import Navbar from "@/components/landing/navbar";
+import Footer from "@/components/landing/footer";
 import TestimonialHero from "@/components/testimonial/testimonial-hero";
 import TestimonialGrid from "@/components/testimonial/testimonial-grid";
 import SmoothScroll from "@/components/providers/smooth-scroll";
@@ -19,34 +18,19 @@ export const metadata: Metadata = {
 
 export default function TestimonialPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-white [--curtain:clamp(64px,10vw,160px)]">
       {/* Smooth Scroll */}
       <SmoothScroll />
 
-      {/* Header Ringkas */}
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-white/40 bg-white/60 shadow-sm backdrop-blur-xl">
-        <div className="container-custom flex h-16 items-center justify-between md:h-20">
-          <Link href="/">
-            <Image
-              src="/logo/logo-rabiku-text-color.png"
-              alt="Rabiku.com"
-              width={160}
-              height={45}
-              className="h-9 w-auto object-contain"
-              loading="eager"
-            />
-          </Link>
-          <Link
-            href="/#testimonials"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-rabiku-blue"
-          >
-            <ArrowLeft size={18} /> Kembali
-          </Link>
-        </div>
-      </header>
+      <Navbar />
 
-      <TestimonialHero />
-      <TestimonialGrid />
+      {/* Lapisan putih (gorden) */}
+      <div className="relative z-10 bg-white md:overflow-clip md:pb-32 md:rounded-b-(--curtain) md:shadow-[0_20px_40px_rgba(0,0,0,0.18)]">
+        <TestimonialHero />
+        <TestimonialGrid />
+      </div>
+
+      <Footer />
     </main>
   );
 }

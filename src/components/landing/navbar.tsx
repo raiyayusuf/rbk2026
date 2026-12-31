@@ -8,8 +8,10 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { motion, MotionConfig } from "framer-motion";
 import {
+  ArrowLeft,
   LogIn,
   Palette,
   SquareText,
@@ -66,12 +68,33 @@ const NavButton = ({ children }: { children: React.ReactNode }) => (
 );
 
 /* ============================================
+   BACK LINK COMPONENT
+   ============================================ */
+const BackLink = () => (
+  <Link
+    href="/#testimonials"
+    aria-label="Kembali"
+    className="group flex items-center gap-1.5 text-sm font-semibold text-rabiku-blue md:w-28"
+  >
+    <ArrowLeft size={20} className="shrink-0" />
+    <span className="hidden max-w-0 -translate-x-2 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-300 group-hover:max-w-20 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:max-w-20 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 md:inline-block">
+      Kembali
+    </span>
+  </Link>
+);
+
+/* ============================================
    NAVBAR COMPONENT
    ============================================ */
 export default function Navbar() {
   const [activeLink, setActiveLink] = useState("");
   const [onFooter, setOnFooter] = useState(false);
   const bottomNavRef = useRef<HTMLElement>(null);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const currentLink =
+    pathname === "/testimonial" ? "#testimonials" : activeLink;
+  const toHref = (href: string) => (isHome ? href : `/${href}`);
 
   /* ============================================
      DETEKSI NAVBAR BAWAH MENYENTUH FOOTER
@@ -178,14 +201,14 @@ export default function Navbar() {
             {/* Desktop Menu */}
             <div className="hidden md:flex items-center justify-center gap-10 flex-1">
               {navLinks.map(({ href, label }, i) => {
-                const isActive = activeLink === href;
+                const isActive = currentLink === href;
                 return (
                   <motion.div
                     key={href}
                     {...slideIn({ y: -40 }, 1.2 + i * 0.3)}
                   >
                     <Link
-                      href={href}
+                      href={toHref(href)}
                       className={`relative text-base font-medium transition-all duration-200 ${
                         isActive
                           ? "text-rabiku-blue"
@@ -205,8 +228,9 @@ export default function Navbar() {
             {/* Desktop Login */}
             <motion.div
               {...slideIn({ x: 80 }, 2.4)}
-              className="hidden md:flex items-center shrink-0"
+              className="hidden md:flex items-center gap-2 shrink-0"
             >
+              {!isHome && <BackLink />}
               <Link href="/login">
                 <NavButton>
                   <span>Masuk</span>
@@ -216,7 +240,11 @@ export default function Navbar() {
             </motion.div>
 
             {/* Mobile Login */}
-            <motion.div {...slideIn({ x: 80 }, 1.2)} className="md:hidden">
+            <motion.div
+              {...slideIn({ x: 80 }, 1.2)}
+              className="flex items-center gap-3 md:hidden"
+            >
+              {!isHome && <BackLink />}
               <Link
                 href="/login"
                 className="flex items-center gap-2 rounded-full bg-rabiku-pink px-5 py-2 text-sm font-semibold text-white shadow-md active:bg-rabiku-pink-dark"
@@ -237,11 +265,11 @@ export default function Navbar() {
       >
         <ul className="grid grid-cols-4">
           {navLinks.map(({ href, label, icon: Icon }) => {
-            const isActive = activeLink === href;
+            const isActive = currentLink === href;
             return (
               <li key={href}>
                 <Link
-                  href={href}
+                  href={toHref(href)}
                   aria-current={isActive ? "true" : undefined}
                   className={`flex flex-col items-center gap-1 rounded-full py-1 text-[11px] font-medium transition-all duration-200 active:scale-95 ${
                     onFooter
