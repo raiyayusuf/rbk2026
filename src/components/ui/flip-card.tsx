@@ -20,6 +20,8 @@ interface FlipCardProps {
 /* ============================================
    ANIMATION VARIANTS
    ============================================ */
+const DURATION = 0.8;
+
 const fade = {
   hidden: { opacity: 0 },
   visible: { opacity: 1, transition: { duration: 0.2 } },
@@ -30,8 +32,14 @@ const flip = {
   visible: {
     y: 0,
     rotateY: 0,
-    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { duration: DURATION, ease: "easeInOut" as const },
   },
+};
+
+// Hilang tepat di tengah putaran
+const back = {
+  hidden: { opacity: 1 },
+  visible: { opacity: 0, transition: { delay: DURATION / 2, duration: 0 } },
 };
 
 /* ============================================
@@ -44,25 +52,26 @@ const FlipCard = ({ show, onEnter, children }: FlipCardProps) => (
     variants={fade}
     viewport={{ once: true, amount: 0.3 }}
     onViewportEnter={onEnter}
-    className="[perspective-[1000px]"
+    className="perspective-[1000px]"
   >
-    <motion.div variants={flip} className="relative h-full [transform-3d]">
+    <motion.div variants={flip} className="relative h-full">
       {/* Sisi Depan */}
-      <div className="h-full [backface-hidden]">{children}</div>
+      {children}
 
       {/* Sisi Belakang */}
-      <div
+      <motion.div
         aria-hidden
-        className="absolute inset-0 rounded-2xl bg-rabiku-blue [backface-hidden] transform-[rotateY(180deg)]"
+        variants={back}
+        className="pointer-events-none absolute inset-0 rounded-2xl bg-rabiku-blue"
       >
         <Image
           src="/logo/logo-rabiku-white.png"
           alt=""
           fill
           sizes="(min-width: 1024px) 25vw, 50vw"
-          className="object-contain p-10"
+          className="object-contain p-10 -scale-x-100"
         />
-      </div>
+      </motion.div>
     </motion.div>
   </motion.div>
 );

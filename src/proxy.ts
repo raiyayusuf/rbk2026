@@ -15,6 +15,7 @@ const publicRoutes = [
   "/login",
   "/review",
   "/review/thank-you",
+  "/testimonial",
   "/_next",
   "/favicon.ico",
   "/apple-icon.png",
@@ -25,7 +26,14 @@ const publicRoutes = [
 
 const publicPrefixes = ["/_next", "/logo", "/dummy-image", "/web-app-manifest"];
 
-const reservedRoutes = ["login", "review", "dashboard", "super-admin", "api"];
+const reservedRoutes = [
+  "login",
+  "review",
+  "testimonial",
+  "dashboard",
+  "super-admin",
+  "api",
+];
 
 /* ============================================
    PROXY HANDLER
