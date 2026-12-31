@@ -5,20 +5,38 @@
 
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
-import { MotionConfig } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { testimonials } from "@/constants/testimonials";
 import WaveRow from "@/components/ui/wave-row";
 import JellyWobble from "@/components/ui/jelly-wobble";
+import { useSectionSnap } from "@/hooks/useSectionSnap";
+
+/* ============================================
+   ANIMATION CONFIG
+   ============================================ */
+const slide = (y: number, delay: number) => ({
+  initial: { opacity: 0, y },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { delay, duration: 1.4, ease: [0.22, 1, 0.36, 1] as const },
+});
 
 /* ============================================
    TESTIMONIALS SECTION
    ============================================ */
 export default function Testimonials() {
+  const ref = useRef<HTMLDivElement>(null);
+  useSectionSnap(ref);
+
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex h-svh min-h-150 flex-col justify-between overflow-hidden bg-white pt-20 pb-24 md:pt-24 md:pb-4">
+      <div
+        ref={ref}
+        className="flex h-svh min-h-150 flex-col justify-between overflow-hidden bg-white pt-20 pb-24 md:pt-24 md:pb-4"
+      >
         <style>{`
           @keyframes wave-glide { to { transform: translateX(-50%); } }
           @keyframes wave-float { 0%, 100% { translate: 0 -7px; } 50% { translate: 0 7px; } }
@@ -31,17 +49,23 @@ export default function Testimonials() {
 
         {/* Judul */}
         <div className="container-custom text-center">
-          <h2 className="text-2xl md:text-4xl font-bold text-gray-900">
+          <motion.h2
+            {...slide(-40, 0.2)}
+            className="text-2xl md:text-4xl font-bold text-gray-900"
+          >
             <span className="text-rabiku-pink">Cerita </span>
             <span className="text-rabiku-blue">Bahagia </span>
             dari Mereka
-          </h2>
-          <p className="mt-2 mb-4 text-sm md:text-base text-gray-500">
+          </motion.h2>
+          <motion.p
+            {...slide(40, 0.6)}
+            className="mt-2 mb-4 text-sm md:text-base text-gray-500"
+          >
             Pengalaman pasangan yang sudah menggunakan{" "}
             <span className="text-rabiku-pink font-semibold">Rabi</span>
             <span className="text-rabiku-blue font-semibold">ku </span>
             untuk momen spesial mereka
-          </p>
+          </motion.p>
           <JellyWobble>
             <Link
               href="/testimonial"

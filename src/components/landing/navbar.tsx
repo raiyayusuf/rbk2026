@@ -74,11 +74,13 @@ const BackLink = () => (
   <Link
     href="/#testimonials"
     aria-label="Kembali"
-    className="group flex items-center gap-1.5 text-sm font-semibold text-rabiku-blue md:w-28"
+    className="group absolute top-1/2 right-full mr-2 flex -translate-y-1/2 items-center text-sm font-semibold text-rabiku-blue"
   >
     <ArrowLeft size={20} className="shrink-0" />
-    <span className="hidden max-w-0 -translate-x-2 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-300 group-hover:max-w-20 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:max-w-20 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 md:inline-block">
-      Kembali
+    <span className="hidden max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-300 group-hover:max-w-24 group-hover:opacity-100 group-focus-visible:max-w-24 group-focus-visible:opacity-100 md:block">
+      <span className="block translate-x-full pl-1.5 transition-transform duration-300 group-hover:translate-x-0 group-focus-visible:translate-x-0">
+        Kembali
+      </span>
     </span>
   </Link>
 );
@@ -228,7 +230,7 @@ export default function Navbar() {
             {/* Desktop Login */}
             <motion.div
               {...slideIn({ x: 80 }, 2.4)}
-              className="hidden md:flex items-center gap-2 shrink-0"
+              className="relative hidden md:flex items-center shrink-0"
             >
               {!isHome && <BackLink />}
               <Link href="/login">
@@ -242,7 +244,7 @@ export default function Navbar() {
             {/* Mobile Login */}
             <motion.div
               {...slideIn({ x: 80 }, 1.2)}
-              className="flex items-center gap-3 md:hidden"
+              className="relative flex items-center md:hidden"
             >
               {!isHome && <BackLink />}
               <Link

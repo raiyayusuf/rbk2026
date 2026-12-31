@@ -6,7 +6,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MotionConfig } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { testimonials } from "@/constants/testimonials";
 import TestimonialCard from "@/components/ui/testimonial-card";
@@ -17,6 +17,18 @@ import FlipCard from "@/components/ui/flip-card";
    ============================================ */
 const BATCH = 25;
 const STEP_MS = 100;
+
+// Goyang kanan kiri
+const sideWobble = {
+  x: [0, -8, 7, -4, 2, 0],
+  scaleX: [1, 1.12, 0.94, 1.05, 0.98, 1],
+};
+
+// Goyang ke atas
+const upWobble = {
+  y: [0, -10, 2, -5, 0],
+  scaleY: [1, 1.18, 0.88, 1.06, 1],
+};
 
 /* ============================================
    MAIN COMPONENT
@@ -59,22 +71,31 @@ export default function TestimonialGrid() {
           {/* Muat Lagi atau Ke Atas */}
           <div className="mt-10 flex justify-center">
             {hasMore ? (
-              <button
+              <motion.button
                 type="button"
                 onClick={() => setLimit((n) => n + BATCH)}
-                className="cursor-pointer text-sm font-semibold text-rabiku-blue hover:underline"
+                whileHover={sideWobble}
+                whileTap={sideWobble}
+                transition={{ duration: 0.6, ease: "easeInOut" }}
+                className="cursor-pointer text-sm font-semibold text-rabiku-blue"
               >
                 Lihat cerita lainnya
-              </button>
+              </motion.button>
             ) : (
-              <button
+              <motion.button
                 type="button"
                 onClick={backToTop}
                 aria-label="Kembali ke atas"
-                className="cursor-pointer text-rabiku-blue transition-transform hover:-translate-y-1"
+                animate={upWobble}
+                transition={{
+                  duration: 0.9,
+                  repeat: Infinity,
+                  repeatDelay: 0.6,
+                }}
+                className="cursor-pointer text-rabiku-blue"
               >
                 <ArrowUp size={28} />
-              </button>
+              </motion.button>
             )}
           </div>
         </div>

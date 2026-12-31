@@ -13,7 +13,6 @@ import { testimonials, type Testimonial } from "@/constants/testimonials";
 import Stars from "@/components/ui/stars";
 import LiquidGlass from "@/components/ui/liquid-glass";
 import JellyWobble from "@/components/ui/jelly-wobble";
-import { isDarkImage } from "@/lib/image-tone";
 
 /* ============================================
    STACK LAYOUT (SESUAI FIGMA)
@@ -51,8 +50,6 @@ const StackCard = ({
   onRaise,
   onToggle,
 }: StackCardProps) => {
-  const [dark, setDark] = useState(false);
-
   return (
     <motion.button
       type="button"
@@ -65,37 +62,38 @@ const StackCard = ({
       animate={{ rotate: open ? 0 : rotate, scale: open ? 1.35 : 1, y: 0 }}
       whileHover={{ rotate: 0, scale: open ? 1.35 : 1.18, y: -12 }}
       transition={{ type: "spring", stiffness: 260, damping: 22 }}
-      className="group relative block size-full cursor-pointer overflow-hidden rounded-2xl border border-white bg-gray-100 text-left shadow-lg hover:shadow-2xl"
+      className="group relative block size-full cursor-pointer rounded-2xl text-left shadow-lg hover:shadow-2xl"
     >
-      <Image
-        src={item.image}
-        alt=""
-        fill
-        loading="eager"
-        sizes="(min-width: 768px) 220px, 37vw"
-        className="object-cover"
-        onLoad={(e) => setDark(isDarkImage(e.currentTarget))}
-      />
+      {/* Potong Sudut */}
+      <span className="absolute inset-0 isolate block overflow-hidden rounded-2xl border border-white bg-gray-100 [clip-path:inset(0_round_1rem)]">
+        <Image
+          src={item.image}
+          alt=""
+          fill
+          loading="eager"
+          sizes="(min-width: 768px) 220px, 37vw"
+          className="object-cover"
+        />
 
-      {/* Detail dan Cerita */}
-      <LiquidGlass
-        dark={dark}
-        className={`px-2 pb-2 transition-opacity ${open ? "" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"}`}
-      >
-        <span className="block truncate text-[11px] font-semibold">
-          {item.couple}
-        </span>
-        <span className="block text-[10px]">{item.date}</span>
-        <Stars rating={item.rating} size={10} />
-        {open && (
-          <span
-            data-lenis-prevent
-            className="mt-1 block max-h-24 overflow-y-auto text-[10px] leading-snug scrollbar-hide"
-          >
-            {item.text}
+        {/* Detail dan Cerita */}
+        <LiquidGlass
+          className={`px-2 pb-2 transition-opacity ${open ? "" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"}`}
+        >
+          <span className="block truncate text-[11px] font-semibold">
+            {item.couple}
           </span>
-        )}
-      </LiquidGlass>
+          <span className="block text-[10px]">{item.date}</span>
+          <Stars rating={item.rating} size={10} />
+          {open && (
+            <span
+              data-lenis-prevent
+              className="mt-1 block max-h-24 overflow-y-auto text-[10px] leading-snug scrollbar-hide"
+            >
+              {item.text}
+            </span>
+          )}
+        </LiquidGlass>
+      </span>
     </motion.button>
   );
 };

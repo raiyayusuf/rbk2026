@@ -5,9 +5,9 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import {
   Palette,
   Images,
@@ -21,7 +21,6 @@ import {
   PencilSparkles,
 } from "lucide-react";
 import FeatureList from "@/components/ui/feature-list";
-import ScrollTour from "@/components/ui/scroll-tour";
 
 /* ============================================
    BENEFITS DATA
@@ -102,6 +101,9 @@ const benefits = [
   },
 ];
 
+/* Jeda pindah fitur (ms) */
+const INTERVAL = 5000;
+
 /* ============================================
    ANIMATION VARIANTS
    ============================================ */
@@ -132,6 +134,20 @@ const liquidWave = {
 export default function Benefits() {
   const reduceMotion = useReducedMotion();
   const [active, setActive] = useState(0);
+  const tourRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(tourRef, { amount: 0.4 });
+
+  /* ============================================
+     PINDAH FITUR OTOMATIS
+     ============================================ */
+  useEffect(() => {
+    if (!inView) return;
+    const timer = setTimeout(
+      () => setActive((i) => (i + 1) % benefits.length),
+      INTERVAL,
+    );
+    return () => clearTimeout(timer);
+  }, [active, inView]);
 
   return (
     <section
@@ -181,44 +197,41 @@ export default function Benefits() {
           </p>
         </motion.div>
 
-        {/* Auto buka saat scroll */}
-        <ScrollTour steps={benefits.length} onStep={setActive}>
-          {/* Daftar dan Gambar */}
-          <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-12">
-            {/* Daftar Fitur */}
-            <FeatureList
-              items={benefits}
-              active={active}
-              onSelect={setActive}
-            />
+        {/* Daftar dan Gambar */}
+        <div
+          ref={tourRef}
+          className="flex flex-col gap-6 lg:grid lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-12"
+        >
+          {/* Daftar Fitur */}
+          <FeatureList items={benefits} active={active} onSelect={setActive} />
 
-            {/* Gambar Fitur */}
-            <div className="sticky top-20 z-10 order-first aspect-video overflow-hidden rounded-2xl bg-white shadow-lg lg:relative lg:top-0 lg:order-last">
-              {benefits.map(({ title, image }, i) => (
-                <motion.div
-                  key={title}
-                  aria-hidden={i !== active}
-                  initial={false}
-                  animate={{ opacity: i === active ? 1 : 0 }}
-                  transition={{ duration: 0.6, ease: "easeInOut" }}
-                  className="absolute inset-0"
-                >
-                  <Image
-                    src={image}
-                    alt={title}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 60vw"
-                    className="object-cover"
-                  />
-                  {/* Label dummy sementara */}
-                  <span className="absolute bottom-3 left-3 rounded-full bg-white px-3 py-1 text-xs font-semibold text-gray-800 shadow">
-                    {title}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
+          {/* Gambar Fitur */}
+          <div className="sticky top-20 z-10 order-first aspect-video overflow-hidden rounded-2xl bg-white shadow-lg lg:relative lg:top-0 lg:order-last">
+            {benefits.map(({ title, image }, i) => (
+              <motion.div
+                key={title}
+                aria-hidden={i !== active}
+                initial={false}
+                animate={{ opacity: i === active ? 1 : 0 }}
+                transition={{ duration: 0.6, ease: "easeInOut" }}
+                className="absolute inset-0"
+              >
+                <Image
+                  src={image}
+                  alt={title}
+                  fill
+                  loading="eager"
+                  sizes="(max-width: 1024px) 100vw, 60vw"
+                  className="object-cover"
+                />
+                {/* Label dummy sementara */}
+                <span className="absolute bottom-3 left-3 rounded-full bg-white px-3 py-1 text-xs font-semibold text-gray-800 shadow">
+                  {title}
+                </span>
+              </motion.div>
+            ))}
           </div>
-        </ScrollTour>
+        </div>
       </div>
     </section>
   );
