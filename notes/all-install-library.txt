@@ -106,6 +106,19 @@ npm run build
 - Commit package.json dan package-lock.json
 - Cek versi terpasang: npm ls nama-library
 
+Keseluruhan:
+npm install prisma @prisma/client
+npm install next-auth @auth/prisma-adapter
+npm install bcryptjs
+npm install -D @types/bcryptjs
+npm install cloudinary next-cloudinary
+npm install react-hook-form zod @hookform/resolvers
+npm install react-hot-toast sonner
+npm install framer-motion
+npm install @radix-ui/react-slot class-variance-authority clsx tailwind-merge
+npm install lucide-react
+npm install lucide-react@^1.32.0
+npm install lenis
 
 ============================================================
 END OF FILE
