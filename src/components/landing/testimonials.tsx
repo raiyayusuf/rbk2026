@@ -5,14 +5,12 @@
 
 "use client";
 
-import { useRef } from "react";
 import Link from "next/link";
 import { motion, MotionConfig } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { testimonials } from "@/constants/testimonials";
 import WaveRow from "@/components/ui/wave-row";
 import JellyWobble from "@/components/ui/jelly-wobble";
-import { useSectionSnap } from "@/hooks/useSectionSnap";
 
 /* ============================================
    ANIMATION CONFIG
@@ -28,15 +26,9 @@ const slide = (y: number, delay: number) => ({
    TESTIMONIALS SECTION
    ============================================ */
 export default function Testimonials() {
-  const ref = useRef<HTMLDivElement>(null);
-  useSectionSnap(ref);
-
   return (
     <MotionConfig reducedMotion="user">
-      <div
-        ref={ref}
-        className="flex h-svh min-h-150 flex-col justify-between overflow-hidden bg-white pt-20 pb-24 md:pt-24 md:pb-4"
-      >
+      <div className="flex h-svh min-h-150 flex-col justify-between overflow-hidden bg-white pt-20 pb-24 md:pt-24 md:pb-4">
         <style>{`
           @keyframes wave-glide { to { transform: translateX(-50%); } }
           @keyframes wave-float { 0%, 100% { translate: 0 -7px; } 50% { translate: 0 7px; } }

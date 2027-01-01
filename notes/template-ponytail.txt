@@ -1,267 +1,512 @@
 ============================================================
-TEMPLATE CODING SINGKAT - Rabiku
+TEMPLATE PONYTAIL - RABIKU.COM (rbk2026)
 ============================================================
+Konsep dasar : Ponytail karya DietrichGebert (GitHub)
+Stack        : Next.js 16, TypeScript, Tailwind CSS v4, Prisma 7,
+               TiDB, NextAuth, Cloudinary, Framer Motion, Lenis,
+               lucide-react
+               (detail di bagian 18)
+Update       : 1 Januari 2027
 
-MENGAMBIL KONSEP DARI PONYTAIL DI GITHUB karya 
-DietrichGebert
+CARA PAKAI (tempel di awal chat):
+"Baca template ini, ikuti semua aturannya. Tugas gw: ..."
 
-Prinsip: 
-- Kode harus singkat, padat, dan jelas
-- Hindari duplikasi (DRY)
-- 1 komponen = 1 file
-- Props didestruktur
-- Class Tailwind rapih pake template literal
-
-============================================================
-1. KOMPONEN DASAR (Paling Singkat)
-============================================================
-
-┌─────────────────────────────────────────────────────────┐
-│  KOMPONEN CLIENT (DENGAN STATE)                        │
-├─────────────────────────────────────────────────────────┤
-│  "use client";                                         │
-│  import { useState } from "react";                     │
-│                                                        │
-│  const Component = () => {                             │
-│    const [state, setState] = useState(false);          │
-│    return <div>{/* isi */}</div>;                      │
-│  };                                                    │
-│                                                        │
-│  export default Component;                             │
-└─────────────────────────────────────────────────────────┘
-
-┌─────────────────────────────────────────────────────────┐
-│  KOMPONEN SERVER (TANPA STATE)                         │
-├─────────────────────────────────────────────────────────┤
-│  import { prisma } from "@/lib/prisma";               │
-│                                                        │
-│  const Component = async () => {                       │
-│    const data = await prisma.model.findMany();         │
-│    return <div>{/* isi */}</div>;                      │
-│  };                                                    │
-│                                                        │
-│  export default Component;                             │
-└─────────────────────────────────────────────────────────┘
-
-┌─────────────────────────────────────────────────────────┐
-│  KOMPONEN DENGAN PROPS                                 │
-├─────────────────────────────────────────────────────────┤
-│  interface Props { title: string; }                    │
-│                                                        │
-│  const Component = ({ title }: Props) => {             │
-│    return <h1>{title}</h1>;                            │
-│  };                                                    │
-│                                                        │
-│  export default Component;                             │
-└─────────────────────────────────────────────────────────┘
 
 ============================================================
-2. POLA REUSABLE COMPONENT (BUTTON, CARD, INPUT)
+0. URUTAN PRIORITAS (kalau aturan bentrok)
 ============================================================
+1. Permintaan gw di chat
+2. Fungsi benar dan aman
+3. Tampilan dan animasi yang sudah jadi
+4. Kode singkat dan rapih
 
-┌─────────────────────────────────────────────────────────┐
-│  BUTTON REUSABLE                                       │
-├─────────────────────────────────────────────────────────┤
-│  interface ButtonProps {                               │
-│    variant?: "primary" | "outline";                    │
-│    size?: "sm" | "md" | "lg";                          │
-│    children: React.ReactNode;                          │
-│  }                                                     │
-│                                                        │
-│  const Button = ({ variant = "primary", size = "md", children }: ButtonProps) => { │
-│    const styles = {                                    │
-│      primary: "bg-rabiku-blue text-white",             │
-│      outline: "border-2 border-rabiku-blue",           │
-│    };                                                  │
-│    const sizes = {                                     │
-│      sm: "px-4 py-2 text-sm",                          │
-│      md: "px-6 py-3 text-base",                        │
-│      lg: "px-8 py-4 text-lg",                          │
-│    };                                                  │
-│    return (                                            │
-│      <button className={`${styles[variant]} ${sizes[size]} rounded-lg`}> │
-│        {children}                                      │
-│      </button>                                         │
-│    );                                                  │
-│  };                                                    │
-│                                                        │
-│  export default Button;                                │
-└─────────────────────────────────────────────────────────┘
+"Singkat" artinya tidak ada kode mubazir,
+BUKAN mengurangi fitur, animasi, atau detail desain.
+
+Kalau isi template beda dengan file di repo, file repo yang
+dipakai, lalu kasih tau gw bedanya.
+
 
 ============================================================
-3. POLA HALAMAN (PAGE)
+1. TANGGA KEPUTUSAN (sebelum nulis kode)
 ============================================================
+1. Apakah ini diminta? Kalau tidak, jangan dibuat.
+2. Sudah ada di project? Pakai ulang.
+3. Bisa pakai HTML / CSS / Tailwind saja? Pakai itu.
+4. Bisa pakai library yang sudah terpasang? Pakai itu.
+5. Baru bikin kode baru, sesedikit yang cukup.
+6. Library baru: tanya dulu, jelaskan alasannya.
 
-┌─────────────────────────────────────────────────────────┐
-│  HALAMAN PUBLIK                                        │
-├─────────────────────────────────────────────────────────┤
-│  import Component from "@/components/component";       │
-│                                                        │
-│  export default function Page() {                      │
-│    return (                                            │
-│      <main className="min-h-screen">                   │
-│        <Component />                                   │
-│      </main>                                           │
-│    );                                                  │
-│  }                                                     │
-└─────────────────────────────────────────────────────────┘
-
-┌─────────────────────────────────────────────────────────┐
-│  HALAMAN DINAMIS (DENGAN PARAMS)                       │
-├─────────────────────────────────────────────────────────┤
-│  interface Props { params: { slug: string } }          │
-│                                                        │
-│  export default async function Page({ params }: Props) { │
-│    const { slug } = await params;                     │
-│    return <div>{slug}</div>;                           │
-│  }                                                     │
-└─────────────────────────────────────────────────────────┘
 
 ============================================================
-4. POLA LAYOUT
+2. ZONA LINDUNG ANIMASI (JANGAN DIPANGKAS)
 ============================================================
+Efek di bawah ini sengaja dibuat. Jangan dihapus, diganti,
+dipercepat, atau "disederhanakan" tanpa gw minta.
 
-┌─────────────────────────────────────────────────────────┐
-│  LAYOUT DASAR                                          │
-├─────────────────────────────────────────────────────────┤
-│  export default function Layout({ children }: { children: React.ReactNode }) { │
-│    return (                                            │
-│      <html lang="id">                                  │
-│        <body className="bg-white text-gray-900">       │
-│          <Navbar />                                    │
-│          {children}                                    │
-│          <Footer />                                    │
-│        </body>                                         │
-│      </html>                                           │
-│    );                                                  │
-│  }                                                     │
-└─────────────────────────────────────────────────────────┘
+hero.tsx
+  - Judul: slide per kata, huruf "Sentuhan" (gunung), fade "Elegan"
+  - Kolom kartu: masuk cepat, melambat halus ke kecepatan scroll
+    (kiri & kanan dari bawah, tengah dari atas)
 
-============================================================
-5. POLA UTILITY FUNCTIONS
-============================================================
+navbar.tsx
+  - Intro: bg turun, logo dari kiri, menu turun satu-satu
+  - Jelly wobble logo dan tombol Masuk
+  - Navbar terdorong filter Tema (variabel --nav-push)
+  - Tombol kembali: lingkaran memanjang + wobble ke kiri
 
-┌─────────────────────────────────────────────────────────┐
-│  UTILITY FUNCTIONS                                     │
-├─────────────────────────────────────────────────────────┤
-│  export const cn = (...classes: string[]) =>           │
-│    classes.filter(Boolean).join(" ");                  │
-│                                                        │
-│  export const formatDate = (date: Date) =>             │
-│    date.toLocaleDateString("id-ID");                   │
-│                                                        │
-│  export const generateSlug = (text: string) =>         │
-│    text.toLowerCase().replace(/\s+/g, "-");            │
-└─────────────────────────────────────────────────────────┘
+themes.tsx
+  - Tab Pill Glide: depan jalan dulu, belakang nyusul
+  - Teks putih hanya di bagian yang ketiban pill
+  - Ganti filter: auto scroll ke atas section Tema
 
-============================================================
-6. POLA API ROUTE
-============================================================
+benefits.tsx
+  - Liquid fill background
+  - Box pink meluncur atas bawah, ikon membesar halus
+  - Gambar fitur cross-fade
 
-┌─────────────────────────────────────────────────────────┐
-│  API ROUTE (GET)                                       │
-├─────────────────────────────────────────────────────────┤
-│  import { NextResponse } from "next/server";           │
-│  import { prisma } from "@/lib/prisma";               │
-│                                                        │
-│  export const GET = async () => {                      │
-│    const data = await prisma.model.findMany();         │
-│    return NextResponse.json(data);                     │
-│  };                                                    │
-└─────────────────────────────────────────────────────────┘
+Komponen efek (pakai ulang, jangan bikin versi baru)
+  - mountain-word.tsx : hover gunung per huruf
+  - jelly-wobble.tsx  : jelly wobble
+  - tab-pill.tsx      : pill meluncur
+  - feature-list.tsx  : daftar fitur + pill vertikal
+  - footer.tsx        : logo per huruf naik saat hover
 
-┌─────────────────────────────────────────────────────────┐
-│  API ROUTE (POST)                                      │
-├─────────────────────────────────────────────────────────┤
-│  export const POST = async (req: Request) => {         │
-│    const body = await req.json();                      │
-│    const data = await prisma.model.create({ data: body }); │
-│    return NextResponse.json(data, { status: 201 });    │
-│  };                                                    │
-└─────────────────────────────────────────────────────────┘
+Efek lain (flip-card, wave-row, liquid-glass, useSectionSnap,
+dll): kalau sudah jalan, biarkan.
+
+ATURAN ANIMASI
+  - Halus, tidak kedip, tidak loncat
+  - Pertahankan angka duration / delay yang sudah ada
+  - Animasikan transform, opacity, clip-path.
+    Properti lain hanya kalau memang perlu
+  - Hormati setelan "kurangi gerakan" (reducedMotion="user")
+  - Bersihkan timer, listener, observer di return useEffect
+  - Jangan menahan / membajak scroll user
+
 
 ============================================================
-7. POLA HOOKS (CUSTOM)
+3. STRUKTUR DAN PENAMAAN (ikut template-filename.txt)
 ============================================================
+src/app/                    halaman & API
+src/components/landing/     section landing page
+src/components/testimonial/ section halaman /testimonial
+src/components/modals/      modal
+src/components/ui/          komponen dipakai ulang
+src/components/wedding/     website undangan customer
+src/components/providers/   provider global
+src/constants/              data statis
+src/hooks/                  custom hook
+src/lib/                    prisma, auth, cloudinary
+src/utils/                  helper (cn)
+src/types/                  tipe TypeScript
+src/proxy.ts                proteksi route
+public/dummy-image/         place-holder/ dan testimonial/
+public/logo/                logo (rabiku-mentahan/ per huruf)
+public/themes/              gambar tema
+notes/                      catatan dan template
 
-┌─────────────────────────────────────────────────────────┐
-│  CUSTOM HOOK                                           │
-├─────────────────────────────────────────────────────────┤
-│  import { useState, useEffect } from "react";          │
-│                                                        │
-│  export const useLocalStorage = (key: string, initial: string) => { │
-│    const [value, setValue] = useState(initial);        │
-│                                                        │
-│    useEffect(() => {                                   │
-│      const stored = localStorage.getItem(key);         │
-│      if (stored) setValue(stored);                     │
-│    }, [key]);                                          │
-│                                                        │
-│    const update = (newValue: string) => {              │
-│      setValue(newValue);                               │
-│      localStorage.setItem(key, newValue);              │
-│    };                                                  │
-│                                                        │
-│    return [value, update] as const;                    │
-│  };                                                    │
-└─────────────────────────────────────────────────────────┘
+Nama file       : kebab-case        (testimonial-card.tsx)
+Nama komponen   : PascalCase        (TestimonialCard)
+Nama hook       : use + camelCase   (useSectionSnap.ts)
+File App Router : huruf kecil       (page.tsx, layout.tsx)
 
-============================================================
-8. POLA TYPES / INTERFACES
-============================================================
+1 file = 1 komponen utama. Helper kecil boleh satu file.
 
-┌─────────────────────────────────────────────────────────┐
-│  TYPES FILE                                            │
-├─────────────────────────────────────────────────────────┤
-│  export interface User {                               │
-│    id: string;                                         │
-│    email: string;                                      │
-│    name?: string;                                      │
-│    role: "SUPER_ADMIN" | "ADMIN";                      │
-│  }                                                     │
-│                                                        │
-│  export interface WeddingSite {                        │
-│    id: string;                                         │
-│    slug: string;                                       │
-│    groomName: string;                                  │
-│    brideName: string;                                  │
-│    theme: "COKLAT" | "BIRU" | "PINK" | "HIJAU" | "UNGU"; │
-│    isActive: boolean;                                  │
-│  }                                                     │
-└─────────────────────────────────────────────────────────┘
 
 ============================================================
-9. ATURAN PENULISAN SINGKAT
+4. KOMPONEN
 ============================================================
+- "use client" hanya kalau pakai state, effect, event,
+  atau Framer Motion
+- Props pakai interface, didestruktur di parameter
+- export default function NamaKomponen
+- Data berulang: array + map, bukan copy paste JSX
+- Nilai yang bisa dihitung jangan disimpan di state
 
-1. Destructuring props langsung di parameter
-2. Pake arrow function untuk komponen kecil
-3. Hindari inline function di JSX (kecuali simple)
-4. Pake template literal untuk class conditional
-5. Export default di akhir file
-6. Pake `cn()` utility buat gabungin class
-7. Component name = file name (PascalCase)
-8. Props pake interface, bukan type (kecuali union)
+/* ============================================
+   src/components/ui/nama-file.tsx
+   DESKRIPSI SINGKAT
+   ============================================ */
+
+"use client";
+
+interface NamaProps {
+  title: string;
+}
+
+export default function Nama({ title }: NamaProps) {
+  return <h2>{title}</h2>;
+}
+
 
 ============================================================
-10. CONTOH FULL PAGE (TERAPAN)
+5. STYLING
 ============================================================
+Warna brand (pakai class, jangan tulis hex di JSX):
+  rabiku-blue  #1659a0   (blue-dark, blue-light)
+  rabiku-pink  #fd6572   (pink-dark, pink-light)
 
-┌─────────────────────────────────────────────────────────┐
-│  src/app/page.tsx                                      │
-├─────────────────────────────────────────────────────────┤
-│  import Navbar from "@/components/layout/navbar";      │
-│  import Hero from "@/components/sections/hero";        │
-│                                                        │
-│  export default function Home() {                      │
-│    return (                                            │
-│      <main className="min-h-screen">                   │
-│        <Navbar />                                      │
-│        <Hero />                                        │
-│      </main>                                           │
-│    );                                                  │
-│  }                                                     │
-└─────────────────────────────────────────────────────────┘
+- Class kondisional: cn() dari "@/utils"
+- Mobile dulu, lalu md: dan lg:
+- Layout pakai container-custom dan section-padding
+- Hindari deteksi lebar layar pakai JS kalau bisa pakai class
+- Teks di atas gambar / glass harus tetap terbaca
+- Desain: jangan terasa generik (AI slop). Jangan tambah
+  warna, ikon, badge, atau hiasan yang tidak diminta
+- Gambar pakai next/image, isi alt dan sizes
+
+
+============================================================
+6. DATA, API, KEAMANAN
+============================================================
+- Params di Next.js 16 berupa Promise:
+
+  interface Props { params: Promise<{ slug: string }> }
+
+  export default async function Page({ params }: Props) {
+    const { slug } = await params;
+  }
+
+- API yang mengubah data WAJIB:
+  1. cek login / role
+  2. validasi input
+  3. pilih field satu per satu
+     (jangan: create({ data: body }))
+  4. try / catch + status code yang benar
+- Secret hanya di .env, jangan di-commit
+- Ubah schema atau migration: tanya dulu
+
+
+============================================================
+7. KOMENTAR (ikut template-comment.txt)
+============================================================
+1. Awal file : path + deskripsi (WAJIB)
+2. Blok besar: /* JUDUL KAPITAL */
+3. Inline    : {/* 2-5 kata */}
+Tidak ada kode mati yang dikomentari.
+
+
+============================================================
+8. ATURAN KERJA CLAUDE
+============================================================
+- Kerjakan yang diminta saja
+- Minta file yang dibutuhkan, jangan menebak isinya
+- Pakai versi file terbaru dari gw
+- Kasih FULL CODE, bukan potongan
+- Sebut file mana yang ditimpa / dibuat dan lokasinya
+- Ubah sesedikit mungkin, bagian lain tetap utuh
+- Jangan rusak function atau logic lain
+- Kalau target tidak jelas, tanya 1 pertanyaan
+- Jujur kalau belum dites
+- Ada masalah di luar tugas: sebutkan, jangan langsung diubah
+- Jawaban santai, bahasa Indonesia, tidak bertele-tele
+- Gw pakai beberapa akun: kalau ada fitur / keputusan baru,
+  catat di template ini biar sinkron
+
+ALUR MINTA EDIT / BUAT FILE BARU
+  1. Gw jabarin maunya apa, lalu kirim structure project
+  2. Claude sebutkan nama file (lengkap dengan path) yang
+     perlu gw kirim, jangan langsung menebak
+  3. Gw kirim filenya, bisa satu per satu
+  4. Claude cek dulu, baru kasih full code
+  5. Claude sebut file mana ditimpa / baru dan lokasinya
+  6. Gw coba di browser, lalu lapor hasil / bug
+  7. Kalau sudah oke, gw minta commit (format bagian 10)
+
+
+============================================================
+9. CEK SEBELUM SELESAI
+============================================================
+[ ] Sesuai permintaan, tidak melenceng
+[ ] Animasi lama masih utuh
+[ ] Tidak ada import / variabel nganggur
+[ ] Aman di HP dan desktop
+[ ] Tidak ada error TypeScript (npm run build)
+
+
+============================================================
+10. SAVE KE GITHUB
+============================================================
+Sebelum mulai kerja (gw pindah-pindah Windows dan Mac):
+
+git pull origin main
+npm install
+
+Selesai kerja:
+
+git add .
+git status
+git commit -m "feat(scope): pesan singkat"
+git push origin main
+
+Kalau gw minta commit, SELALU kasih empat baris itu, urut:
+add, status, commit, push. Contoh:
+
+git add .
+git status
+git commit -m "feat(landing): add curtain footer, interactive logo, and jelly navbar"
+git push origin main
+
+Tipe: feat, fix, style, perf, refactor, docs, chore
+Cek git status: pastikan file yang masuk memang sengaja.
+
+
+============================================================
+11. PROGRESS TESTIMONIAL (per 1 Januari 2027)
+============================================================
+LANDING (section #testimonials)
+  - Grid + pagination lama diganti section 1 layar
+  - 2 ombak card: atas ke kiri, bawah ke kanan, muter terus
+  - Tengah: "Cerita Bahagia dari Mereka" + tombol
+    "Baca Semua Cerita" (jelly wobble) ke /testimonial
+  - Scroll biasa (sekali-scroll-pindah DILEPAS untuk
+    dibandingkan)
+
+HALAMAN /testimonial (tidak ada di menu navbar)
+  - Navbar sama seperti landing + tombol Kembali
+  - Hero 1 layar: kiri teks & rating, kanan 7 card bertumpuk
+  - Grid semua testimoni
+  - Footer
+
+SECTION TENTANG
+  - Auto buka saat scroll diganti timer 5 detik per fitur
+  - Status: kode sudah dikirim, belum dikonfirmasi dipasang
+
+
+============================================================
+12. PETA FILE TESTIMONIAL
+============================================================
+src/app/testimonial/page.tsx           halaman testimonial
+src/components/landing/testimonials.tsx       section ombak
+src/components/testimonial/testimonial-hero.tsx
+src/components/testimonial/testimonial-grid.tsx
+src/components/ui/testimonial-card.tsx        card grid
+src/components/ui/wave-row.tsx                1 baris ombak
+src/components/ui/flip-card.tsx               animasi flip
+src/components/ui/liquid-glass.tsx            kaca gelap
+src/components/ui/stars.tsx                   rating bintang
+src/constants/testimonials.ts                 48 data
+src/hooks/useSectionSnap.ts          disimpan, tidak dipakai
+
+Ikut diubah: navbar.tsx, footer.tsx, proxy.ts, benefits.tsx
+Dihapus kalau sudah tidak di-import:
+  src/lib/image-tone.ts, src/components/ui/scroll-tour.tsx
+
+
+============================================================
+13. TAMBAHAN ZONA LINDUNG (ANGKA JANGAN DIUBAH)
+============================================================
+testimonials.tsx
+  - Tinggi h-svh, min-h-150
+  - Judul turun dari atas (y -40, delay 0.2, durasi 1.4)
+  - Kalimat naik dari bawah (y 40, delay 0.6, durasi 1.4)
+  - Animasi jalan sekali saat section kelihatan
+
+wave-row.tsx
+  - 18 card per baris, digandakan untuk loop
+  - Intro geser 2.4 dtk, loop 60 dtk
+  - Gelombang: periode 6 card, tinggi 7svh
+  - Floating naik turun 7px, 4 dtk, bergiliran
+  - Lebar card clamp(104px, 15svh, 150px)
+  - Isi: "dari ...", tanggal, bintang (tanpa panah)
+  - Berhenti (pause) saat di luar layar
+  - Tanpa backdrop blur (biar scroll tidak patah)
+
+testimonial-hero.tsx
+  - Card id 2, 14, 21, 26, 31, 39, 42
+  - Border putih tipis
+  - Hover: nama, tanggal, bintang, card naik (scale 1.18)
+  - Klik: cerita muncul DI DALAM card (1.35), bukan modal
+  - Card yang terakhir di-hover / klik tetap paling atas,
+    sudut miring kembali seperti awal
+  - Rating dan jumlah pasangan dihitung otomatis dari data
+
+testimonial-grid.tsx
+  - 5 kolom desktop, 3 tablet, 2 HP
+  - Muncul 25 dulu, tanpa pagination
+  - "Lihat cerita lainnya": tanpa underline, goyang
+    kanan kiri
+  - Data habis: panah ke atas yang loncat terus, balik ke
+    awal grid (bawah hero, bukan ke hero)
+  - Flip berurutan, jeda 100ms
+
+flip-card.tsx
+  - Dari bawah (y 80), rotateY -180 ke 0, 0.8 dtk
+  - Sisi belakang biru berlogo, hilang di tengah putaran
+
+navbar.tsx
+  - Tombol Kembali hanya di luar halaman "/"
+  - Panah nempel di kiri tombol Masuk; saat hover teks
+    "Kembali" muncul dari arah tombol, panah terdorong kiri
+  - Di luar "/", link menu jadi "/#section"
+
+benefits.tsx
+  - Timer 5 dtk, jalan hanya saat section kelihatan
+  - Klik fitur: hitungan mulai lagi dari situ
+
+
+============================================================
+14. SELERA DESAIN GW
+============================================================
+- Profesional dan modern, bukan template AI slop
+- Card: sudut rounded, foto dan lapisan blur ikut terpotong
+- Teks di atas foto: liquid glass GELAP (tidak hitam pekat),
+  teks putih, TANPA box / border
+- Border foto tipis, jangan tebal
+- Tanggal tanpa nama hari (contoh: 12 Januari 2026)
+- Tombol teks: warna biru, tanpa box, tanpa underline
+- Tombol utama: pink solid (Masuk, Terapkan)
+- Hover: JANGAN munculkan background putih transparan.
+  Item tidak aktif teksnya pudar (pink/55), hover warna penuh
+- Font script (Parisienne) cuma buat satu kata aksen,
+  harus tetap terbaca
+- Efek suka: jelly wobble, gunung, slide pelan, floating,
+  glass, card naik dikit saat hover
+- Tampilan HP section testimonial: dibahas nanti
+
+
+============================================================
+15. PELAJARAN TEKNIS
+============================================================
+Tampilan
+- Jangan andalkan backface-visibility untuk flip; di sini
+  sisi belakang nyangkut di depan
+- Sudut yang bocor: pakai clip-path: inset(0 round ...) di
+  wrapper dalam, shadow di wrapper luar
+- backdrop-blur di dalam parent yang juga backdrop-blur tidak
+  ngeblur. Taruh lapisan glass sebagai elemen terpisah
+  (absolute inset-0 -z-10)
+- Saran warning Tailwind bisa ngilangin tanda minus
+  (-top-[20%] jadi top-[20%]). Cek setelah diganti
+
+Performa
+- backdrop-blur di banyak elemen bergerak = scroll patah
+- initial opacity 0 ikut di HTML server = putih sampai JS
+  jalan. Grid: AnimatePresence initial={false}
+- Delay bertingkat dibatasi (jangan index * delay tanpa batas)
+- Loop tanpa henti: utamakan CSS animation
+- Animasi tinggi (height) berat, geser pakai transform
+
+Scroll (Lenis)
+- Setting: smooth-scroll.tsx (lerp 0.08, allowNestedScroll,
+  stopInertiaOnNavigate)
+- Pindah posisi scroll lewat JS saat Lenis jalan: pakai
+  useLenis(), jangan cuma window.scrollBy
+- Auto buka fitur dengan menahan scroll (scroll-tour) sudah
+  dicoba berkali-kali: ketahan, loncat, kedip. Jangan diulang
+- Highlight navbar ikut posisi scroll, jangan di-set saat
+  klik (bikin loncat maju mundur)
+
+Project
+- Halaman publik baru: daftarkan di proxy.ts
+  (publicRoutes DAN reservedRoutes)
+- Link "#section" tidak jalan dari halaman lain, pakai
+  "/#section"
+- Error "Export ... doesn't exist" dari lucide-react setelah
+  pindah laptop: git pull lalu npm install
+
+
+============================================================
+16. BELUM BERES / PERLU DICEK
+============================================================
+[ ] 48 testimoni masih DUMMY. Ganti ulasan asli sebelum
+    rilis (bisa dikumpulkan lewat /review)
+[ ] Rating 4,8 dari 48 ikut data dummy
+[ ] Gambar fitur di Tentang masih placeholder
+[ ] Kartu hero masih gradient dummy
+[ ] Path gambar di themes.ts: gambar dummy sudah pindah ke
+    /dummy-image/place-holder/. Cek kartu Tema tidak rusak
+[ ] Sambutan "cek perkembangan Rabiku" di dashboard super
+    admin belum dikerjakan (butuh greeting.tsx)
+[ ] Filter HP: tutup popup lewat area blur, label bar ikut
+    berubah padahal belum Terapkan. Cek masih ada atau tidak
+[ ] Link TikTok dan YouTube di footer masih "#"
+[ ] Zona lindung navbar menyebut tombol kembali "lingkaran
+    memanjang + wobble". Bagian 13: panah + teks geser.
+    Cek mana yang terbaru di repo
+[ ] Cloudinary (upload gambar) belum selesai
+[ ] npm run build
+
+
+============================================================
+17. PROGRESS LANDING, LOGIN, DAN ADMIN
+============================================================
+NAVBAR
+  - Highlight ikut posisi scroll (garis 40% layar), urut,
+    tidak loncat. Di Hero tidak ada menu aktif
+  - HP: menu Tema baru aktif saat section nyampe atas
+  - HP: navbar bawah glass, berubah warna di atas footer
+  - Klik logo: scroll mulus ke paling atas
+
+HERO
+  - "Elegan" pakai font script Parisienne
+  - 3 kolom kartu seukuran HP, miring: kiri naik, tengah
+    turun, kanan naik
+  - Atas dan bawah memudar putih
+  - Gambar asli: isi field image di data kartu
+
+TEMA
+  - Desktop: bar filter dan dropdown warna glass
+    (dropdown.tsx punya prop glass)
+  - HP: bar filter glass, popup putih, tombol Terapkan pink
+  - Kartu muncul cepat, label kartu tanpa backdrop blur
+
+TENTANG
+  - Daftar fitur: tidak aktif pink pudar, hover pink penuh
+
+LOGIN DAN SIDEBAR
+  - Logo jelly wobble (jelly-wobble.tsx), termasuk logo
+    bird love saat sidebar ditutup
+
+SUPER ADMIN
+  - Topbar: search bar ada efek hover
+  - Dashboard: 4 card statistik naik saat hover, shadow biru,
+    kotak ikon jadi biru solid
+
+
+============================================================
+18. STACK LENGKAP (perintah install: all-install.txt)
+============================================================
+Inti
+  - Next.js 16.2.10 (App Router, Turbopack)
+  - React, TypeScript, Tailwind CSS v4, ESLint
+
+Database
+  - Prisma 7.8.0, @prisma/client
+  - @prisma/adapter-mariadb, mariadb
+  - TiDB (kompatibel MySQL), pengganti Neon
+
+Status fitur
+  - Cloudinary: masih dikembangkan, belum selesai
+
+Auth
+  - next-auth, @auth/prisma-adapter, bcryptjs
+
+Gambar
+  - cloudinary, next-cloudinary, next/image
+
+Form dan validasi
+  - react-hook-form, zod, @hookform/resolvers
+
+Notifikasi
+  - react-hot-toast, sonner
+
+Animasi dan scroll
+  - framer-motion, lenis
+
+UI
+  - lucide-react (v1), flowbite, flowbite-react
+  - @radix-ui/react-slot, class-variance-authority,
+    clsx, tailwind-merge
+
+Font (next/font/google)
+  - Plus Jakarta Sans, Great Vibes, Playfair Display
+  - Parisienne (kata "Elegan" di hero)
+
+Dev
+  - tsx, dotenv, @types/bcryptjs
+
 
 ============================================================
 END OF TEMPLATE

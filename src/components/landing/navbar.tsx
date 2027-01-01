@@ -69,20 +69,39 @@ const NavButton = ({ children }: { children: React.ReactNode }) => (
 
 /* ============================================
    BACK LINK COMPONENT
+   Wobble seolah terdorong ke kiri
    ============================================ */
+const pushWobble = {
+  hover: {
+    x: [0, -6, 2, -2, 0],
+    scaleX: [1, 1.12, 0.95, 1.03, 1],
+    scaleY: [1, 0.9, 1.05, 0.98, 1],
+    transition: { duration: 0.7, delay: 0.1, ease: "easeInOut" as const },
+  },
+};
+
 const BackLink = () => (
-  <Link
-    href="/#testimonials"
-    aria-label="Kembali"
-    className="group absolute top-1/2 right-full mr-2 flex -translate-y-1/2 items-center text-sm font-semibold text-rabiku-blue"
+  <motion.span
+    whileHover="hover"
+    className="absolute inset-y-0 right-full flex items-center pr-2"
   >
-    <ArrowLeft size={20} className="shrink-0" />
-    <span className="hidden max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-300 group-hover:max-w-24 group-hover:opacity-100 group-focus-visible:max-w-24 group-focus-visible:opacity-100 md:block">
-      <span className="block translate-x-full pl-1.5 transition-transform duration-300 group-hover:translate-x-0 group-focus-visible:translate-x-0">
-        Kembali
-      </span>
-    </span>
-  </Link>
+    <motion.span variants={pushWobble} className="flex origin-right">
+      <Link
+        href="/#testimonials"
+        aria-label="Kembali"
+        className="group flex h-9 min-w-9 items-center justify-center rounded-full bg-rabiku-blue px-2 text-sm font-semibold text-white shadow-md md:h-12 md:min-w-12 md:px-3.5"
+      >
+        <ArrowLeft size={20} className="shrink-0" />
+
+        {/* Teks masuk dari kanan */}
+        <span className="hidden max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-300 group-hover:max-w-24 group-hover:opacity-100 group-focus-visible:max-w-24 group-focus-visible:opacity-100 md:block">
+          <span className="block translate-x-full px-1.5 transition-transform duration-300 group-hover:translate-x-0 group-focus-visible:translate-x-0">
+            Kembali
+          </span>
+        </span>
+      </Link>
+    </motion.span>
+  </motion.span>
 );
 
 /* ============================================
