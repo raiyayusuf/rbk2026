@@ -6,10 +6,13 @@
 "use client";
 
 import { SessionProvider as NextAuthSessionProvider } from "next-auth/react";
+import IdleLogout from "@/components/providers/idle-logout";
 
 export function SessionProvider({ children }: { children: React.ReactNode }) {
   return (
-    <NextAuthSessionProvider>
+    <NextAuthSessionProvider refetchOnWindowFocus={false}>
+      {/* Pemantau aktivitas */}
+      <IdleLogout />
       {children}
     </NextAuthSessionProvider>
   );

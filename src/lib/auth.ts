@@ -6,11 +6,13 @@
 import { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
+import { SESSION_IDLE_SECONDS } from "@/constants/session";
 import { prisma } from "./prisma";
 
 export const authOptions: NextAuthOptions = {
   session: {
     strategy: "jwt",
+    maxAge: SESSION_IDLE_SECONDS,
   },
   pages: {
     signIn: "/login",
