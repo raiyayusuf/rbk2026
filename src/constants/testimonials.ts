@@ -20,7 +20,7 @@ export interface Testimonial {
    HELPER GAMBAR DUMMY (SEMENTARA)
    ============================================ */
 const dummyImage = (n: number) =>
-  `/dummy-image/testimonial/dummy-testimonial (${n}).jpg`;
+  `https://res.cloudinary.com/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}/image/upload/f_auto,q_auto,c_limit,w_800/rabiku/dummy/testimonial-${n}`;
 
 /* ============================================
    TESTIMONIAL DATA
